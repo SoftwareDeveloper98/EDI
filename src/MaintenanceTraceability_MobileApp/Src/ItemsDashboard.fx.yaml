@@ -1,0 +1,251 @@
+﻿ItemsDashboard As screen:
+    OnVisible: =
+
+    Rectangle3_4 As rectangle:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =30
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =1106
+        Width: =610
+        X: =15
+        Y: =15
+        ZIndex: =4
+
+    Image1_9 As image:
+        Height: =145
+        Image: ='Platform Logo'
+        Width: =149
+        X: =35
+        Y: =15
+        ZIndex: =6
+
+    Group8_2 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =7
+
+        Button1_8 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(244, 247, 248, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =299
+            X: =341
+            Y: =25
+            ZIndex: =5
+
+        Rectangle2_12 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            Width: =75
+            X: =565
+            Y: =25
+            ZIndex: =7
+
+        Rectangle2_11 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            Width: =157
+            X: =483
+            Y: =25
+            ZIndex: =8
+
+    Image1_10 As image:
+        Height: =114
+        Image: ='App Logo'
+        Width: =284
+        X: =356
+        Y: =48
+        ZIndex: =9
+
+    Group1_2 As group:
+        Height: =5
+        Width: =5
+        X: =-150
+        Y: =25
+        ZIndex: =10
+
+        Rectangle5_2 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            X: =490
+            Y: =110
+            ZIndex: =1
+
+        Rectangle1_13 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =133
+            Width: =450
+            X: =190
+            ZIndex: =2
+
+        Button1_29 As button:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =162
+            HoverFill: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =450
+            X: =190
+            Y: =48
+            ZIndex: =3
+
+    Arrow1_1 As arrow.backArrow:
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =78
+        OnSelect: =Back(ScreenTransition.Fade)
+        Width: =82
+        X: =54
+        Y: =1008
+        ZIndex: =18
+
+    "Gallery1 As gallery.'BrowseLayout_Vertical_TwoTextVariant_ver4.0'":
+        DelayItemLoading: =true
+        Height: =589
+        Items: |-
+            =//Filter(Devices,'Device Number' = LookUp(DevicesAnswers,'Device Number' = Device_Number.Value,Device_Number.Value))
+            
+            //Distinct(Filter(Devices,'Device Number' = LookUp(DevicesAnswers,'Device Number' = Device_Number.Value,Device_Number.Value)),'Device Number')
+            Distinct(Filter(Devices,'Device Number'=LookUp(DevicesAnswers,'Device Number'=Device_Number.Value,Device_Number.Value)),'Device Number')
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TemplatePadding: =0
+        TemplateSize: =131
+        Width: =575
+        X: =32
+        Y: =402
+        ZIndex: =19
+
+        Button4 As button:
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(244, 247, 248, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =104
+            OnSelect: =Select(Parent)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =24
+            Text: =""
+            Width: =443
+            X: =32
+            Y: =15
+            ZIndex: =1
+
+        Title2 As label:
+            Height: =35
+            OnSelect: =Select(Parent)
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Text: =ThisItem.Value
+            VerticalAlign: =VerticalAlign.Top
+            Width: =185
+            X: =233
+            Y: =34
+            ZIndex: =2
+
+        Subtitle2 As label:
+            Height: =35
+            OnSelect: =Select(Parent)
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =20
+            Text: =ThisItem.Value
+            VerticalAlign: =VerticalAlign.Top
+            Width: =185
+            X: =233
+            Y: =74
+            ZIndex: =3
+
+        NextArrow2 As icon.ChevronRight:
+            AccessibleLabel: =Self.Tooltip
+            Color: =RGBA(46, 125, 50, 1)
+            Height: =65
+            Icon: =Icon.ChevronRight
+            OnSelect: =Select(Parent)
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            PaddingTop: =10
+            TabIndex: =0
+            Tooltip: ="View item details"
+            Width: =65
+            X: =488
+            Y: =34
+            ZIndex: =4
+
+        Label4 As label:
+            Color: =RGBA(227, 154, 18, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =60
+            OnSelect: =Select(Parent)
+            Size: =23
+            Text: ="ID"
+            Width: =71
+            X: =77
+            Y: =59
+            ZIndex: =5
+
+        Label4_1 As label:
+            FontWeight: =FontWeight.Bold
+            Height: =45
+            OnSelect: =Select(Parent)
+            Size: =23
+            Text: |-
+                ="Number:"
+            Width: =156
+            X: =77
+            Y: =28
+            ZIndex: =6
+
+    Label5 As label:
+        Align: =Align.Center
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =60
+        Size: =30
+        Text: ="فحص طفاية الحريق"
+        Width: =476
+        X: =82
+        Y: =266
+        ZIndex: =20
+
+    Label5_1 As label:
+        Align: =Align.Center
+        Color: =RGBA(227, 154, 18, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =60
+        Size: =30
+        Text: =varitemdashboard
+        Width: =476
+        X: =82
+        Y: =323
+        ZIndex: =21
+

@@ -1,0 +1,785 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  question:
+    Properties:
+      LoadingSpinnerColor: =RGBA(13, 132, 120, 1)
+      OnVisible: |
+        =Set(
+            VarToggleRest,
+            false
+        );
+        UpdateContext(
+            {
+                varshiftId: Value(
+                    LookUp(
+                        Shifts,
+                        TimeValue(Now()) > TimeValue(Start) && TimeValue(Now()) < TimeValue(End)
+                    ).ID
+                )
+            }
+        );
+    Children:
+      - Rectangle3_7:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderThickness: =30
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =1106
+            Width: =610
+            X: =15
+            Y: =15
+      - Rectangle5_7:
+          Control: Rectangle@2.3.0
+          Group: Group1_8
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            X: =490
+            Y: =110
+      - Rectangle1_18:
+          Control: Rectangle@2.3.0
+          Group: Group1_8
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =133
+            Width: =450
+            X: =190
+      - Button1_35:
+          Control: Classic/Button@2.2.0
+          Group: Group1_8
+          Properties:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(95, 107, 118, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            Height: =162
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(95, 107, 118, 1)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =450
+            X: =190
+            Y: =48
+      - Rectangle2_46:
+          Control: Rectangle@2.3.0
+          Group: Group8_8
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =1
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =74
+            Width: =132
+            X: =506
+            Y: =111
+      - Button1_32:
+          Control: Classic/Button@2.2.0
+          Group: Group8_8
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(227, 154, 18, 1)
+            DisabledFill: =RGBA(255, 243, 214, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 243, 214, 1)
+            Font: =Font.'Open Sans'
+            Height: =160
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =298
+            X: =340
+            Y: =25
+      - Rectangle2_47:
+          Control: Rectangle@2.3.0
+          Group: Group8_8
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =96
+            Width: =132
+            X: =507
+            Y: =89
+      - Rectangle2_48:
+          Control: Rectangle@2.3.0
+          Group: Group8_8
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =108
+            Width: =132
+            X: =507
+            Y: =25
+      - Image1_28:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =114
+            Image: ='App Logo'
+            Width: =284
+            X: =355
+            Y: =48
+      - Image1_29:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =145
+            Image: ='Platform Logo'
+            Width: =149
+            X: =41
+            Y: =32
+      - Button2_3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Right
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            BorderThickness: =3
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            DisabledColor: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(255, 243, 214, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            Height: =59
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PaddingRight: =20
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =18
+            Text: |-
+              ="  :  " &lbldeviceTypeName.Selected.Value &
+               " رقم "
+            Width: =533
+            X: =53
+            Y: =350
+      - DeviceID:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =19
+            Text: =Text( VarDeviceInfoId)
+            Visible: |+
+              =false
+            Width: =177
+            X: =208
+            Y: =362
+      - Label5_7:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =60
+            Size: =30
+            Text: ="فحص"
+            Width: =476
+            X: =82
+            Y: =265
+      - Gallery2_2:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextVariant_ver4.0
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(15, 118, 110, 1)
+            DelayItemLoading: =true
+            Height: =542
+            Items: =Filter(Questionslist,Value(device_type.Value)=Value(lbldeviceType.Selected.Value))
+            LoadingSpinner: =LoadingSpinner.Data
+            TabIndex: =1
+            TemplateSize: =149
+            Width: =580
+            X: =30
+            Y: =441
+          Children:
+            - Subtitle3_2:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =64
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =18
+                  Text: =ThisItem.Question
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =390
+                  X: =162
+                  Y: =8
+            - TextInput1_10:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  AccessibleLabel: ="1"
+                  Align: =Align.Right
+                  BorderColor: =RGBA(95, 107, 118, 1)
+                  Default: |-
+                    =If(
+                        !IsBlank(DevicesAnswers) && Value(lbldeviceType.Selected.Value) = 3,
+                        LookUp(
+                            DevicesAnswers,
+                            Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && DateValue(Created_Date) = DateValue(Today()) && Value(Shift_ID.Id) = Value(varshiftId)
+                        ).Comment,
+                        !IsBlank(DevicesAnswers) && (Value(lbldeviceType.Selected.Value) = 2 || Value(lbldeviceType.Selected.Value) = 1),
+                        LookUp(
+                            DevicesAnswers,
+                            Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && Text(
+                                Month,
+                                "##"
+                            ) = Text(
+                                Month(Today()),
+                                "##"
+                            )
+                        ).Comment,
+                        IsBlank(DevicesAnswers),
+                        Blank(),
+                        Blank()
+                    )
+                  Font: =Font.'Open Sans'
+                  Height: =77
+                  HintText: ="تعليق "
+                  HoverBorderColor: =RGBA(95, 107, 118, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  Mode: =TextMode.MultiLine
+                  PressedBorderColor: =RGBA(95, 107, 118, 1)
+                  Reset: =VarToggleRest
+                  Size: =18
+                  Width: =532
+                  X: =20
+                  Y: =72
+            - Label3_24:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  Color: =RGBA(227, 154, 18, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =43
+                  Size: =15
+                  Text: ="نعم"
+                  Width: =58
+                  X: =104
+                  Y: =5
+            - Toggle1_10:
+                Control: Classic/Toggle@2.1.0
+                Properties:
+                  AccessibleLabel: ="1"
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  BorderStyle: =BorderStyle.None
+                  Default: |-
+                    =If(
+                        IsBlank(DevicesAnswers),
+                        false,
+                        If(
+                            LookUp(
+                                DevicesAnswers,
+                                Device_Number.Id = Value(DeviceID.Text)
+                            ).'Device_Type:Device_Name'.Value = "Fire Pumps",
+                            If(
+                                Boolean(
+                                    LookUp(
+                                        DevicesAnswers,
+                                        Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && DateValue(Created_Date) = DateValue(Today()) && Value(Shift_ID.Value)= varshiftId
+                                    ,Answer)
+                                ) = true,
+                                true,
+                                false
+                            ),
+                            If(
+                                Boolean(
+                                    LookUp(
+                                        DevicesAnswers,
+                                        Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && Month = Month(Today())
+                                    ,Answer)
+                                ) = true,
+                                true,
+                                false
+                            )
+                        )
+                    )
+                  FalseFill: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =40
+                  HoverBorderColor: =RGBA(95, 107, 118, 1)
+                  PressedBorderColor: =
+                  Reset: =VarToggleRest
+                  ShowLabel: =false
+                  TextPosition: =TextPosition.Left
+                  TrueFill: =RGBA(227, 154, 18, 1)
+                  TrueHoverFill: =RGBA(227, 154, 18, 1)
+                  Width: =80
+                  X: =42
+                  Y: =8
+            - Label3_25:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  Color: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =43
+                  Size: =15
+                  Text: ="لا"
+                  Width: =58
+                  Y: =6
+            - Label1:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =50
+                  OnSelect: =Select(Parent)
+                  Text: =ThisItem.ID
+                  Visible: =false
+                  Width: =62
+                  X: =162
+            - lblDeviceAnswerID:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =52
+                  OnSelect: =Select(Parent)
+                  Text: |-
+                    =If(
+                        !IsBlank(DevicesAnswers) && Value(lbldeviceType.Selected.Value) = 3,
+                        LookUp(
+                            DevicesAnswers,
+                            Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && DateValue(Created_Date) = DateValue(Today()) && Value(Shift_ID.Id) = Value(varshiftId)
+                        ).ID,
+                        !IsBlank(DevicesAnswers) && (Value(lbldeviceType.Selected.Value) = 2 || Value(lbldeviceType.Selected.Value) = 1),
+                        LookUp(
+                            DevicesAnswers,
+                            Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && Text(
+                                Month,
+                                "##"
+                            ) = Text(
+                                Month(Today()),
+                                "##"
+                            )
+                        ).ID,
+                        IsBlank(DevicesAnswers),
+                        0,
+                        0
+                    )
+                  Visible: =false
+                  Width: =49
+                  X: =20
+                  Y: =39
+      - Button2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Fill: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            Height: =64
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(227, 154, 18, 1)
+            OnSelect: |
+              =Button2.DisplayMode=DisplayMode.Disabled;
+              ForAll(
+                  Gallery2_2.AllItems,
+                  If(
+                      CountRows(
+                          Filter(
+                              DevicesAnswers,
+                              Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && ((Shift_ID.Id = varshiftId && DateValue(Created_Date) = DateValue(Today()) && Value(Device_Type.Id) = 3) || (Month = Month(Today()) && Value(RYear) = Value(Year(Today())) && (Value(Device_Type.Id) = 1 || Value(Device_Type.Id) = 2)))
+                          )
+                      ) > 0,
+                      Patch(
+                          DevicesAnswers,
+                          LookUp(
+                              DevicesAnswers,
+                              Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && ((Shift_ID.Id = varshiftId && DateValue(Created_Date) = DateValue(Today()) && Value(Device_Type.Id) = 3) || (Month = Month(Today()) && Value(RYear) = Value(Year(Today())) && (Value(Device_Type.Id) = 1 || Value(Device_Type.Id) = 2)))
+                          ),
+                          {
+                              'Question ID': {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(Label1.Text),
+                                  Id: Value(Label1.Text)
+                              },
+                              Answer: Toggle1_10.Value,
+                              Device_Number: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(DeviceID.Text),
+                                  Id: Value(DeviceID.Text)
+                              },
+                              Comment: If(
+                                  IsBlank(TextInput1_10.Text),
+                                  "_",
+                                  TextInput1_10.Text
+                              ),
+                              Shift_ID: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(varshiftId),
+                                  Id: Value(varshiftId)
+                              },
+                              Month: Value(
+                                  Text(
+                                      Today(),
+                                      "mm"
+                                  )
+                              ),
+                              RYear: Value(Year(Today())),
+                              Device_Type: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(lbldeviceType.Selected.Value),
+                                  Id: Value(lbldeviceType.Selected.Id)
+                              },
+                              Created_Date: Today()
+                          }
+                      );
+                      If(
+                          CountRows(
+                              Filter(
+                                  DevicesAnswersList,
+                                  Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && ((Shift_ID.Id = varshiftId && DateValue(Created_Date) = DateValue(Today()) && Value(Device_Type.Id) = 3) || (Month = Month(Today()) && Value(RYear) = Value(Year(Today())) && (Value(Device_Type.Id) = 1 || Value(Device_Type.Id) = 2)))
+                              )
+                          ) > 0,
+                          Patch(
+                              DevicesAnswersList,
+                              LookUp(
+                                  DevicesAnswersList,
+                                  Device_Number.Id = Value(DeviceID.Text) && Value('Question ID'.Value) = Value(Label1.Text) && ((Shift_ID.Id = varshiftId && DateValue(Created_Date) = DateValue(Today()) && Value(Device_Type.Id) = 3) || (Month = Month(Today()) && Value(RYear) = Value(Year(Today())) && (Value(Device_Type.Id) = 1 || Value(Device_Type.Id) = 2)))
+                              ),
+                              {
+                                  ID: Value(lblDeviceAnswerID.Text),
+                                  'Question ID': {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(Label1.Text),
+                                      Id: Value(Label1.Text)
+                                  },
+                                  Answer: Toggle1_10.Value,
+                                  Device_Number: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(DeviceID.Text),
+                                      Id: Value(DeviceID.Text)
+                                  },
+                                  Comment: If(
+                                      IsBlank(TextInput1_10.Text),
+                                      "_",
+                                      TextInput1_10.Text
+                                  ),
+                                  Shift_ID: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(varshiftId),
+                                      Id: Value(varshiftId)
+                                  },
+                                  Month: Value(
+                                      Text(
+                                          Today(),
+                                          "mm"
+                                      )
+                                  ),
+                                  RYear: Value(Year(Today())),
+                                  Device_Type: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(lbldeviceType.Selected.Value),
+                                      Id: Value(lbldeviceType.Selected.Id)
+                                  },
+                                  Created_Date: Today()
+                              }
+                          );
+                          ,
+                          Patch(
+                              DevicesAnswersList,
+                              Defaults(DevicesAnswersList),
+                              {
+                                  ID: Value(lblDeviceAnswerID.Text),
+                                  'Question ID': {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(Label1.Text),
+                                      Id: Value(Label1.Text)
+                                  },
+                                  Answer: Toggle1_10.Value,
+                                  Device_Number: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(DeviceID.Text),
+                                      Id: Value(DeviceID.Text)
+                                  },
+                                  Comment: If(
+                                      IsBlank(TextInput1_10.Text),
+                                      "_",
+                                      TextInput1_10.Text
+                                  ),
+                                  Shift_ID: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(varshiftId),
+                                      Id: Value(varshiftId)
+                                  },
+                                  Month: Value(
+                                      Text(
+                                          Today(),
+                                          "mm"
+                                      )
+                                  ),
+                                  RYear: Value(Year(Today())),
+                                  Device_Type: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                      Value: Value(lbldeviceType.Selected.Value),
+                                      Id: Value(lbldeviceType.Selected.Id)
+                                  },
+                                  Created_Date: Today()
+                              }
+                          )
+                      );
+                      ,
+                      Patch(
+                          DevicesAnswers,
+                          Defaults(DevicesAnswers),
+                          {
+                              ID: 0,
+                              'Question ID': {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(Label1.Text),
+                                  Id: Value(Label1.Text)
+                              },
+                              Answer: Toggle1_10.Value,
+                              Device_Number: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(DeviceID.Text),
+                                  Id: Value(DeviceID.Text)
+                              },
+                              Comment: If(
+                                  IsBlank(TextInput1_10.Text),
+                                  "_",
+                                  TextInput1_10.Text
+                              ),
+                              Shift_ID: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(varshiftId),
+                                  Id: Value(varshiftId)
+                              },
+                              Month: Value(
+                                  Text(
+                                      Today(),
+                                      "mm"
+                                  )
+                              ),
+                              RYear: Value(Year(Today())),
+                              Device_Type: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(lbldeviceType.Selected.Value),
+                                  Id: Value(lbldeviceType.Selected.Id)
+                              },
+                              Created_Date: Today()
+                          }
+                      );
+                      Patch(
+                          DevicesAnswersList,
+                          Defaults(DevicesAnswersList),
+                          {
+                              ID: 0,
+                              'Question ID': {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(Label1.Text),
+                                  Id: Value(Label1.Text)
+                              },
+                              Answer: Toggle1_10.Value,
+                              Device_Number: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(DeviceID.Text),
+                                  Id: Value(DeviceID.Text)
+                              },
+                              Comment: If(
+                                  IsBlank(TextInput1_10.Text),
+                                  "_",
+                                  TextInput1_10.Text
+                              ),
+                              Shift_ID: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(varshiftId),
+                                  Id: Value(varshiftId)
+                              },
+                              Month: Value(
+                                  Text(
+                                      Today(),
+                                      "mm"
+                                  )
+                              ),
+                              RYear: Value(Year(Today())),
+                              Device_Type: {
+                                  '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                  Value: Value(lbldeviceType.Selected.Value),
+                                  Id: Value(lbldeviceType.Selected.Id)
+                              },
+                              Created_Date: Today()
+                          }
+                      )
+                  )
+              );
+              ClearData("DevicesAnswers");
+              SaveData(
+                  DevicesAnswers,
+                  "DevicesAnswers"
+              );
+              ClearData("DevicesAnswersList");
+              SaveData(
+                  DevicesAnswersList,
+                  "DevicesAnswersList"
+              );
+              Notify(
+                  "تم الحفظ",
+                  NotificationType.Success
+              );
+              Set(
+                  TimerStart,
+                  true
+              );
+              Button2.DisplayMode=DisplayMode.Edit;
+              Back();
+              //Reset(Gallery2_2)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(227, 154, 18, 1)
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="حفظ"
+            Visible: =If(varitemdashboard="تم الإنتهاء من",false,true)
+            Width: =209
+            X: =372
+            Y: =1015
+      - shiftID:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Open Sans'
+            Height: =37
+            Text: |-
+              =//LookUp('Shift List',TimeValue(Now())>TimeValue(Start) &&TimeValue(Now())<TimeValue(End)).ID
+
+               //TimeValue("01/01/2000 03:00 PM")
+            Visible: =false
+            Width: =65
+            X: =82
+            Y: =203
+      - Arrow1_5:
+          Control: Arrow@2.3.0
+          Variant: BackArrow
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =78
+            OnSelect: |-
+              =Reset(Gallery2_2);
+              Set(VarToggleRest,true);
+              Navigate(Dashboard,ScreenTransition.Cover);
+            TabIndex: =1
+            Width: =82
+            X: =54
+            Y: =1008
+      - Button2_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Fill: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            Height: =64
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            OnSelect: "=ForAll(\r\n  Gallery2_2.AllItems, \r\n   Patch(\r\n        DevicesAnswers, LookUp(DevicesAnswers,Shift_ID.Value= shiftID.Text && \r\n        'Question ID'.Value=Label1.Text &&Device_Number.Value=DeviceID.Text),\r\n        {\r\n            'Question ID': {\r\n                '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                Value: Value(Label1.Text),\r\n                Id: Value(Label1.Text)\r\n            },\r\n           Answer: Toggle1_10.Value,\r\n            Device_Number: {\r\n                '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                Value: Value(DeviceID.Text),\r\n                Id: Value(DeviceID.Text)\r\n            },\r\n            Comment: TextInput1_10.Text,\r\n            Shift_ID: {\r\n                '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                Value: Value(shiftID.Text),\r\n                Id: Value(shiftID.Text)\r\n            },\r\n            Month: Value(Text(Today(), \"mm\")),\r\n            Device_Type: {\r\n                '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                Value: Value(lbldeviceType.Selected.Value),\r\n                Id: Value(lbldeviceType.Selected.Id)\r\n            },\r\n            Created_Date:Today()  \r\n        }\r\n    )\r\n    \r\n);\r\n  Notify(\r\n        \"تم الحفظ\",\r\n        NotificationType.Success\r\n    );"
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="تعديل"
+            Visible: =If(varitemdashboard="تم الإنتهاء من",true,false)
+            Width: =209
+            X: =372
+            Y: =1013
+      - Icon1_7:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(95, 107, 118, 1)
+            Height: =68
+            Icon: =Icon.Sync
+            OnSelect: "=Set(\n    varspinner,\n    true\n);\nIf(\n    Connection.Connected,\n       /* CollectionUpload.Run(\n        JSON(\n            DropColumns(\n                DevicesAnswers,\n                \"{Attachments}\",\n               \"{HasAttachments}\",\n                \"{FullPath}\",\n                \"{IsFolder}\",\n               \"{VersionNumber}\",\n                \"{Path}\",\n               \"{FilenameWithExtension}\",\n                \"ComplianceAssetId\",\n                \"Author\"\n            ),\n            JSONFormat.IgnoreBinaryData\n        )\n    );*/ \n    ForAll(\n        DevicesAnswersList,\n        If(\n            DevicesAnswersList[@ID] = 0,\n            Patch(\n                DeviceChecklistanswersProduction,\n                Defaults(DeviceChecklistanswersProduction),\n                {\n                    'Question ID': {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@'Question ID'].Value,\n                        Id: DevicesAnswersList[@'Question ID'].Id\n                    },\n                    Answer: DevicesAnswersList[@Answer],\n                    Device_Number: {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@Device_Number].Id,\n                        Id: DevicesAnswersList[@Device_Number].Id\n                    },\n                    Comment: DevicesAnswersList[@Comment],\n                    Shift_ID: {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@Shift_ID].Value,\n                        Id: DevicesAnswersList[@Shift_ID].Id\n                    },\n                    Device_Type: {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@Device_Type].Value,\n                        Id: DevicesAnswersList[@Device_Type].Id\n                    },\n                    Month: DevicesAnswersList[@Month],\n                    RYear: DevicesAnswersList[@RYear],\n                    Created_Date: DevicesAnswersList[@Created_Date]\n                }\n            ),\n            Patch(\n                DeviceChecklistanswersProduction,\n                LookUp(\n                    DeviceChecklistanswersProduction,\n                    ID = DevicesAnswersList[@ID]\n                ),\n                {\n                    Answer: DevicesAnswersList[@Answer],\n                    Comment: DevicesAnswersList[@Comment]\n                }\n            )\n        )\n    );\n    Clear(DevicesAnswers);\n    Clear(DevicesAnswersList);\n    Notify(\n        \"تم حفظ التغيرات جارى قراءة البيانات من قاعدة البيانات , برجاء الانتظار\",\n        NotificationType.Warning\n    );\n    ClearCollect(\n        Devices,\n        DropColumns(\n            Filter(\n                DeviceslistProduction,\n                Plant = User_location\n            ),\n            Attachments,\n            'Has attachments',\n            'Full Path',\n            IsFolder,\n            'Version number',\n            'Folder path',\n            'File name with extension',\n            'Compliance Asset Id',\n            'Created By',\n            'Comments associated with the content approval of this list item'\n        )\n    );\n    ClearCollect(\n        DeviceType,\n        DeviceTypeProduction\n    );\n    ClearCollect(\n        Shifts,\n        ShiftListProduction\n    );\n    ClearCollect(\n        Questionslist,\n        QuestionsProduction\n    );\n    Set(\n        varshiftId,\n        Value(\n            LookUp(\n                Shifts,\n                TimeValue(Now()) > TimeValue(Start) && TimeValue(Now()) < TimeValue(End)\n            ).ID\n        )\n    );\n    Set(\n        VarTimer,\n        false\n    );\n    Set(\n        VarDeviceInfoId,\n        \"\"\n    );\n    ClearCollect(\n        DevicesAnswersList,\n        Filter(\n            DeviceChecklistanswersProduction,\n            ID = 0\n        )\n    );\n    /*ForAll(\n        Questionslist,\n        Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && 'Question ID'.Value = Questionslist[@ID]\n            )\n        );\n    );*/\n\n\n       Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && \n                ('Question ID'.Value =1 || 'Question ID'.Value =2 || 'Question ID'.Value =3 || 'Question ID'.Value =4  ) \n            )\n        );\n            Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && ('Question ID'.Value =5 || 'Question ID'.Value =6 || 'Question ID'.Value =7||'Question ID'.Value =8 || 'Question ID'.Value =9 || 'Question ID'.Value =10 ) \n            )\n        );\n            Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && ( 'Question ID'.Value =11 || 'Question ID'.Value =12||  'Question ID'.Value =13 || 'Question ID'.Value =14||'Question ID'.Value =15 || 'Question ID'.Value =16  ) \n            )\n        );\n         Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && (  'Question ID'.Value =17 || 'Question ID'.Value =18 ||  'Question ID'.Value =19 || 'Question ID'.Value =20 || 'Question ID'.Value =21|| 'Question ID'.Value =22) \n            )\n        );\n ClearData(\"DevicesAnswersList\");\n    SaveData(\n        DevicesAnswersList,\n        \"DevicesAnswersList\"\n    );\n    ClearData(\"Questionslist\");\n    SaveData(\n        Questionslist,\n        \"Questionslist\"\n    );\n    ClearData(\"Shifts\");\n    SaveData(\n        Shifts,\n        \"Shifts\"\n    );\n    ClearData(\"Devices\");\n    SaveData(\n        Devices,\n        \"Devices\"\n    );\n    ClearData(\"DeviceType\");\n    SaveData(\n        DeviceType,\n        \"DeviceType\"\n    );\n    ClearData(\"DevicesAnswers\");\n    SaveData(\n        DevicesAnswers,\n        \"DevicesAnswers\"\n    );\n    Notify(\n        \"تم حفظ البيانات فى قاعدة البيانات\",\n        NotificationType.Success\n    );\n    Set(\n        varspinner,\n        false\n    );\n    Navigate(\n        Home,\n        ScreenTransition.Cover\n    );\n    \n);\nSet(\n    varspinner,\n    false\n);\n"
+            Width: =72
+            X: =162
+            Y: =1013
+      - lblbarcode:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Open Sans'
+            Height: =58
+            Text: =LookUp(Devices,ID=Value(DeviceID.Text),Barcode)
+            Width: =199
+            X: =82
+            Y: =354
+      - Image1_15:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =250
+            Image: =spinner
+            Visible: =varspinner
+            Width: =242
+            X: =208
+            Y: =548

@@ -1,0 +1,164 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Welcome Screen:
+    Properties:
+      Fill: =RGBA(255,255,255,1)
+      LoadingSpinnerColor: =RGBA(198, 40, 40, 1)
+      OnVisible: |-
+        =Refresh('Loan Request List');
+        Refresh(ActiveEmployeesSAPTEST);
+        Refresh(HRLoanAppAccess);
+    Children:
+      - Image2_1:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Height: =768
+            Image: ='Brand-Logo'
+            Transparency: =0.9
+            Width: =1365
+      - Label1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(46, 125, 50, 1)
+            BorderThickness: =5
+            Color: =RGBA(31, 41, 51, 1)
+            FocusedBorderThickness: =30
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =429
+            Size: =25
+            Text: |-
+              ="
+              Loan Request"
+            VerticalAlign: =VerticalAlign.Top
+            Width: =820
+            X: =279
+            Y: =186
+      - Image4:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =67
+            Image: ='app-logo'
+            Width: =167
+            X: =1161
+            Y: =28
+      - Button2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =10
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Fill: =RGBA(46, 125, 50, 1)
+            Font: =Font.'Open Sans'
+            Height: =60
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =Self.Fill
+            OnSelect: =Navigate('Create New Request',ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="Create Request"
+            Width: =276
+            X: =551
+            Y: =337
+      - Button2_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =10
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Fill: =RGBA(46, 125, 50, 1)
+            Font: =Font.'Open Sans'
+            Height: =60
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =Self.Fill
+            OnSelect: =Navigate('Requests Overview_Manager View',ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: =" Requests Overview"
+            Visible: =If(CurrentUser in Distinct(ActiveEmployeesSAPTEST,Lower(MangerEmailTxT)),true,false)
+            Width: =276
+            X: =551
+            Y: =425
+      - Button2_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =10
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Fill: =RGBA(46, 125, 50, 1)
+            Font: =Font.'Open Sans'
+            Height: =60
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =Self.Fill
+            OnSelect: |-
+              =//Navigate('Requests Overview_HR View',ScreenTransition.Fade)
+              If(
+                  LookUp(
+                      HRLoanAppAccess,
+                      'Group/Person'.Email = CurrentUser,
+                      Role.Value
+                  ) = "HR",
+                  Navigate(
+                      'Requests Overview_HR View',
+                      ScreenTransition.Fade
+                  ),
+                  LookUp(
+                      HRLoanAppAccess,
+                      'Group/Person'.Email = CurrentUser,
+                      Role.Value
+                  ) = "CEO",
+                  Navigate(
+                      'Requests Overview_CEO',
+                      ScreenTransition.Fade
+                  ),
+                  LookUp(
+                      HRLoanAppAccess,
+                      'Group/Person'.Email = CurrentUser,
+                      Role.Value
+                  ) = "Finance",
+                  Navigate(
+                      'Requests Overview_Finance View',
+                      ScreenTransition.Fade
+                  )
+              )
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="All Requests "
+            Visible: =If(CurrentUser in Distinct(HRLoanAppAccess,Lower('Group/Person'.Email)),true,false)
+            Width: =276
+            X: =551
+            Y: =509

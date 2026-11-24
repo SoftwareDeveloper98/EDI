@@ -1,0 +1,9 @@
+[
+  {
+    "IsComponentScoped": false,
+    "IsSampleData": false,
+    "IsWritable": true,
+    "Name": "FireBoxes_Ques",
+    "Type": "CollectionDataSourceInfo"
+  }
+]

@@ -1,0 +1,29 @@
+﻿App As appinfo:
+    BackEnabled: =false
+    OnStart: |-
+        =Set(
+            varDeviceNo,
+            0
+        );
+        Set(
+            VarCounter,""
+        );
+        Set(
+            varStatus,""
+        );
+        Set(UserLocation,Office365Users.UserProfile(User().Email).OfficeLocation);
+        //Office365Users.UserProfile(User().Email).OfficeLocation);
+        //Filter(Office365Groups.ListGroupMembers("00000000-0000-0000-0000-000000000001").value,mail=User().Email)
+        Set(AppUser, Lower(User().Email) in Lower(Office365Groups.ListGroupMembers("00000000-0000-0000-0000-000000000001").value.userPrincipalName));
+         Set(AppUserAdmin, Lower(User().Email) in Lower(Office365Groups.ListGroupMembers("00000000-0000-0000-0000-000000000002").value.userPrincipalName));
+         Set(AppUserSuperAdmin, Lower(User().Email ) in Lower(Office365Groups.ListGroupMembers("00000000-0000-0000-0000-000000000003").value.userPrincipalName));
+        
+         
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

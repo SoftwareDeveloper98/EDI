@@ -1,0 +1,1235 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  DeviceInformation:
+    Properties:
+      LoadingSpinnerColor: =RGBA(13, 132, 120, 1)
+      OnVisible: |
+        =     UpdateContext({
+                varshiftId:
+                Value(
+                    LookUp(
+                        Shifts,
+                        TimeValue(Now()) > TimeValue(Start) && TimeValue(Now()) < TimeValue(End)
+                    ).ID
+                )
+            });
+        If(
+            IsBlank(DevicesAnswers),
+            Set(
+                varitemdashboard,
+                "لم يتم البدء"
+            ),
+            LookUp(
+                DevicesAnswers,
+                Device_Number.Id = Value(VarDeviceInfoId) && Device_Type.Id = 3 && DateValue(Created_Date) = DateValue(Today()) && Value(Shift_ID.Id) = Value(varshiftId),
+                Device_Number.Id
+            ) > 0,
+            Set(
+                varitemdashboard,
+                "تم الإنتهاء منه"
+            ),
+            LookUp(
+                DevicesAnswers,
+                Device_Number.Id = Value(VarDeviceInfoId) && (Device_Type.Id = 1 || Device_Type.Id = 2) && Value(Month) = Value(Month(Today())),
+                Device_Number.Id
+            ) > 0,
+            Set(
+                varitemdashboard,
+                "تم الإنتهاء منه"
+            ),
+            Set(
+                varitemdashboard,
+                "لم يتم البدء"
+            )
+        );
+    Children:
+      - Rectangle3_5:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderThickness: =30
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =1106
+            Width: =610
+            X: =12
+            Y: =15
+      - Button4_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            BorderThickness: =3
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =694
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            OnSelect: =
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =40
+            RadiusBottomRight: =40
+            RadiusTopLeft: =40
+            RadiusTopRight: =40
+            Text: =""
+            Width: =551
+            X: =49
+            Y: =317
+      - Rectangle5_3:
+          Control: Rectangle@2.3.0
+          Group: Group1_3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            X: =490
+            Y: =110
+      - Rectangle1_14:
+          Control: Rectangle@2.3.0
+          Group: Group1_3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =133
+            Width: =450
+            X: =190
+      - Button1_30:
+          Control: Classic/Button@2.2.0
+          Group: Group1_3
+          Properties:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(95, 107, 118, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            Height: =162
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(95, 107, 118, 1)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =450
+            X: =190
+            Y: =48
+      - Button1_9:
+          Control: Classic/Button@2.2.0
+          Group: Group8_3
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(227, 154, 18, 1)
+            DisabledFill: =RGBA(255, 243, 214, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 243, 214, 1)
+            Font: =Font.'Open Sans'
+            Height: =160
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =299
+            X: =341
+            Y: =25
+      - Image1_11:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =145
+            Image: ='Platform Logo'
+            Width: =149
+            X: =35
+            Y: =15
+      - Rectangle2_14:
+          Control: Rectangle@2.3.0
+          Group: Group8_3
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =160
+            Width: =75
+            X: =565
+            Y: =25
+      - Rectangle2_13:
+          Control: Rectangle@2.3.0
+          Group: Group8_3
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =160
+            Width: =157
+            X: =483
+            Y: =25
+      - Image1_12:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =114
+            Image: ='App Logo'
+            Width: =284
+            X: =356
+            Y: =48
+      - Arrow1_2:
+          Control: Arrow@2.3.0
+          Variant: BackArrow
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =78
+            OnSelect: =Navigate(Dashboard,ScreenTransition.Cover)
+            TabIndex: =1
+            Width: =82
+            X: =55
+            Y: =1021
+      - Button4_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            BorderThickness: =3
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =67
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            OnSelect: =
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Text: =""
+            Width: =546
+            X: =54
+            Y: =250
+      - Label5_3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =67
+            Size: =25
+            Text: |-
+              =/*If(lbldeviceTypeName.Selected.Value="Firefighting Extinguishers",
+              " طفاية الحريق",
+              lbldeviceTypeName.Selected.Value="Fire Pumps"," طلمبات الحريق"
+              ,
+              lbldeviceTypeName.Selected.Value="Fire Boxes"," صندوق الحريق"
+              )*/lbldeviceTypeName.Selected.Value
+            Width: =211
+            X: =354
+            Y: =249
+      - Label5_4:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =50
+            Size: =25
+            Text: =varitemdashboard
+            Width: =246
+            X: =67
+            Y: =257
+      - Form2:
+          Control: Form@2.4.4
+          Variant: Classic
+          Layout: Horizontal
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            DataSource: "=Devices\r\n "
+            DefaultMode: =FormMode.View
+            Height: =623
+            Item: "=LookUp(Devices,\r\nID=Value( VarDeviceInfoId))\r\n \r\n\r\n "
+            Width: =538
+            X: =54
+            Y: =360
+          Children:
+            - DataCard4:
+                Control: TypedDataCard@1.0.7
+                Variant: BlankCard
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  Height: =85
+                  Width: =538
+                  X: =0
+                  Y: =0
+                Children:
+                  - Label3:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =64
+                        Text: ="Barcode"
+                        Width: =161
+                        X: =33
+                        Y: =14
+                  - Label3_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =64
+                        Text: =ThisItem.Barcode
+                        Width: =292
+                        X: =229
+                        Y: =14
+            - Plant_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="field_2"
+                  Default: =ThisItem.Plant
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,Plant)
+                  Height: =67
+                  MaxLength: =DataSourceInfo(Devices, DataSourceInfo.MaxLength, Plant)
+                  Required: =false
+                  Update: =DataCardValue11.Text
+                  Width: =535
+                  X: =0
+                  Y: =1
+                Children:
+                  - DataCardKey11:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Size: =20
+                        Text: ="Plant:"
+                        Width: =(Parent.Width - 60) * 0.4
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (DataCardValue11.Height / 2) - (Self.Height / 2)
+                  - DataCardValue11:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        Align: =Align.Center
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =18
+                        Tooltip: =Parent.DisplayName
+                        Width: =237
+                        X: =267
+                        Y: =10
+                  - ErrorMessage11:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue11.Y + DataCardValue11.Height
+                  - StarVisible11:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey11.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey11.Y
+            - Location 1_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="field_3"
+                  Default: =ThisItem.'Location 1'
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,'Location 1')
+                  Height: =70
+                  MaxLength: =DataSourceInfo(Devices, DataSourceInfo.MaxLength, 'Location 1')
+                  Required: =false
+                  Update: =DataCardValue12.Text
+                  Width: =538
+                  X: =0
+                  Y: =2
+                Children:
+                  - DataCardKey12:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Size: =20
+                        Text: ="Location 1:"
+                        Width: =(Parent.Width - 60) * 0.4
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (DataCardValue12.Height / 2) - (Self.Height / 2)
+                  - DataCardValue12:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        Align: =Align.Center
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =18
+                        Tooltip: =Parent.DisplayName
+                        Width: =239
+                        X: =265
+                        Y: =10
+                  - ErrorMessage12:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue12.Y + DataCardValue12.Height
+                  - StarVisible12:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey12.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey12.Y
+            - location 2_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="field_4"
+                  Default: =ThisItem.'location 2'
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,'location 2')
+                  Height: =80
+                  MaxLength: =DataSourceInfo(Devices, DataSourceInfo.MaxLength, 'location 2')
+                  Required: =false
+                  Update: =DataCardValue13.Text
+                  Visible: =If(lbldeviceTypeName.Selected.Value="طلمبات الحريق",false,true)
+                  Width: =538
+                  X: =0
+                  Y: =3
+                Children:
+                  - DataCardKey13:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Size: =20
+                        Text: ="Location 2:"
+                        Width: =(Parent.Width - 60) * 0.4
+                        Wrap: =false
+                        X: =30
+                        Y: =19
+                  - DataCardValue13:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        Align: =Align.Center
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        Height: =84
+                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        MaxLength: =Parent.MaxLength
+                        Mode: =TextMode.MultiLine
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =18
+                        Tooltip: =Parent.DisplayName
+                        Width: =349
+                        X: =180
+                  - ErrorMessage13:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue13.Y + DataCardValue13.Height
+                  - StarVisible13:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey13.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey13.Y
+            - Weight_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="field_6"
+                  Default: =ThisItem.Weight
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,Weight)
+                  Height: =90
+                  MaxLength: =DataSourceInfo(Devices, DataSourceInfo.MaxLength, Weight)
+                  Required: =false
+                  Update: =DataCardValue14.Text
+                  Visible: =If(lbldeviceTypeName.Selected.Value="صناديق الحريق"||lbldeviceTypeName.Selected.Value="طلمبات الحريق",false,true)
+                  Width: =535
+                  X: =0
+                  Y: =4
+                Children:
+                  - DataCardKey14:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Size: =20
+                        Text: ="Weight:"
+                        Width: =(Parent.Width - 60) * 0.4
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (DataCardValue14.Height / 2) - (Self.Height / 2)
+                  - DataCardValue14:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        Align: =Align.Center
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =18
+                        Tooltip: =Parent.DisplayName
+                        Width: =245
+                        X: =259
+                        Y: =10
+                  - ErrorMessage14:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue14.Y + DataCardValue14.Height
+                  - StarVisible14:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey14.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey14.Y
+            - Date of Manufacture_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicNumberEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="field_7"
+                  Default: =ThisItem.'Date of Manufacture'
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,'Date of Manufacture')
+                  Height: =74
+                  Required: =false
+                  Update: =Value(DataCardValue15.Text)
+                  Visible: =If(lbldeviceTypeName.Selected.Value="صناديق الحريق"||lbldeviceTypeName.Selected.Value="طلمبات الحريق",false,true)
+                  Width: =533
+                  X: =0
+                  Y: =5
+                Children:
+                  - DataCardKey15:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Size: =20
+                        Text: ="Date of Manufacture:"
+                        Width: =290
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (DataCardValue15.Height / 2) - (Self.Height / 2)
+                  - DataCardValue15:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        Align: =Align.Center
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        Format: =TextFormat.Number
+                        Height: =58
+                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =18
+                        Tooltip: =Parent.DisplayName
+                        Width: =187
+                        X: =DataCardKey15.X + DataCardKey15.Width
+                        Y: =10
+                  - ErrorMessage15:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue15.Y + DataCardValue15.Height
+                  - StarVisible15:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey15.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey15.Y
+            - BoxSize2.5_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicToggleEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="BoxSize2_x002e_5"
+                  Default: =ThisItem.'BoxSize2.5'
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,'BoxSize2.5')
+                  Required: =false
+                  Update: =DataCardValue2.Value
+                  Visible: =If(Value(ThisItem.Device_Type.Value)=2,true,false)
+                  Width: =535
+                  X: =0
+                  Y: =6
+                Children:
+                  - DataCardKey2:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =51
+                        Text: ="خرطوم حريق 2.5 بوصه"
+                        Width: =255
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (DataCardValue2.Height / 2) - (Self.Height / 2)
+                  - DataCardValue2:
+                      Control: Classic/Toggle@2.1.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DisplayMode: =Parent.DisplayMode
+                        FalseText: ="لا يوجد"
+                        Font: =Font.'Open Sans'
+                        Tooltip: =Parent.DisplayName
+                        TrueFill: =RGBA(13, 132, 120, 1)
+                        TrueText: ="يوجد"
+                        X: =Parent.Width  - Self.Width - 30
+                        Y: =12
+                  - ErrorMessage2:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue2.Y + DataCardValue2.Height
+                  - StarVisible2:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey2.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey2.Y
+            - BoxSize1_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicToggleEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="BoxSize1"
+                  Default: =ThisItem.BoxSize1
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,BoxSize1)
+                  Required: =false
+                  Update: =DataCardValue3.Value
+                  Visible: =If(Value(ThisItem.Device_Type.Value)=2,true,false)
+                  Width: =535
+                  X: =0
+                  Y: =7
+                Children:
+                  - DataCardKey3:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Text: ="خرطوم حريق 1 بوصه"
+                        Width: =240
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (DataCardValue3.Height / 2) - (Self.Height / 2)
+                  - DataCardValue3:
+                      Control: Classic/Toggle@2.1.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DisplayMode: =Parent.DisplayMode
+                        FalseText: ="لا يوجد"
+                        Font: =Font.'Open Sans'
+                        Tooltip: =Parent.DisplayName
+                        TrueFill: =RGBA(13, 132, 120, 1)
+                        TrueText: ="يوجد"
+                        X: =Parent.Width  - Self.Width - 30
+                        Y: =12
+                  - ErrorMessage3:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue3.Y + DataCardValue3.Height
+                  - StarVisible3:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey3.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey3.Y
+            - Device_Type:Device_Name_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicComboBoxView
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="Device_Type_x003a_Device_Name"
+                  Default: =ThisItem.'Device_Type:Device_Name'
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,'Device_Type:Device_Name')
+                  Height: =89
+                  Required: =false
+                  Update: =lbldeviceTypeName.Selected
+                  Width: =538
+                  X: =0
+                  Y: =8
+                Children:
+                  - DataCardKey4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =45
+                        Size: =20
+                        Text: ="Device Type:"
+                        Width: =(Parent.Width - 60) * 0.4
+                        Wrap: =false
+                        X: =30
+                  - lbldeviceTypeName:
+                      Control: Classic/ComboBox@2.4.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        ChevronBackground: =RGBA(13, 132, 120, 1)
+                        ChevronFill: =RGBA(255, 255, 255, 1)
+                        ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+                        ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                        DefaultSelectedItems: =Parent.Default
+                        DisplayFields: =["Value"]
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        Height: =75
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        Items: =Choices([@DeviceslistProduction].'Device_Type:Device_Name')
+                        PaddingBottom: =5
+                        PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(15, 118, 110, 1)
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(13, 132, 120, 1)
+                        Size: =18
+                        Width: =310
+                        X: =DataCardKey4.X + DataCardKey4.Width
+                        Y: =10
+                  - ErrorMessage4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =lbldeviceTypeName.Y + lbldeviceTypeName.Height
+                  - StarVisible4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey4.Y
+            - Device_Type_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicComboBoxEdit
+                Properties:
+                  BorderColor: =RGBA(15, 118, 110, 1)
+                  DataField: ="Device_Type"
+                  Default: =ThisItem.Device_Type
+                  DisplayName: =DataSourceInfo(Devices,DataSourceInfo.DisplayName,Device_Type)
+                  Required: =false
+                  Update: =lbldeviceType.Selected
+                  Visible: =false
+                  Width: =535
+                  X: =0
+                  Y: =9
+                Children:
+                  - DataCardKey5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =48
+                        Text: =Parent.DisplayName
+                        Width: =(Parent.Width - 60) * 0.4
+                        Wrap: =false
+                        X: =30
+                        Y: =10 + (lbldeviceType.Height / 2) - (Self.Height / 2)
+                  - lbldeviceType:
+                      Control: Classic/ComboBox@2.4.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: ="1"
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        ChevronBackground: =RGBA(13, 132, 120, 1)
+                        ChevronFill: =RGBA(255, 255, 255, 1)
+                        ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+                        ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                        DefaultSelectedItems: =Parent.Default
+                        DisplayFields: =["Value"]
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverFill: =RGBA(183, 224, 218, 1)
+                        Items: =Choices([@DeviceslistProduction].Device_Type)
+                        PaddingBottom: =5
+                        PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(15, 118, 110, 1)
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(13, 132, 120, 1)
+                        Tooltip: =Parent.DisplayName
+                        Width: =(Parent.Width - 60) * 0.6
+                        X: =DataCardKey5.X + DataCardKey5.Width
+                        Y: =10
+                  - ErrorMessage5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =lbldeviceType.Y + lbldeviceType.Height
+                  - StarVisible5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey5.Y
+                  - lblTracType:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(15, 118, 110, 1)
+                        Font: =Font.'Open Sans'
+                        Text: =ThisItem.'Device_Type:Traceability_Type'.Value
+                        Visible: |+
+                          =false
+      - Rectangle1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =3
+            Visible: =false
+            Width: =524
+            X: =55
+            Y: =796
+      - Rectangle1_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =3
+            Visible: =false
+            Width: =524
+            X: =58
+            Y: =710
+      - Rectangle1_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =3
+            Visible: =false
+            Width: =524
+            X: =55
+            Y: =524
+      - Rectangle1_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =3
+            Visible: =false
+            Width: =524
+            X: =55
+            Y: =617
+      - Rectangle1_5:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =3
+            Visible: =false
+            Width: =524
+            X: =57
+            Y: =886
+      - Rectangle1_6:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =3
+            Visible: =false
+            Width: =524
+            X: =55
+            Y: =433
+      - btnCheck:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Fill: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            Height: =64
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(227, 154, 18, 1)
+            OnSelect: =Navigate(question,ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(227, 154, 18, 1)
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="الفحص"
+            Visible: =true//If(varitemdashboard= "لم يتم البدء",true,false)
+            Width: =209
+            X: =372
+            Y: =1028
+      - Icon1_6:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(95, 107, 118, 1)
+            Height: =68
+            Icon: =Icon.Sync
+            OnSelect: "=Set(\n    varspinner,\n    true\n);\nIf(\n    Connection.Connected,\n       /* CollectionUpload.Run(\n        JSON(\n            DropColumns(\n                DevicesAnswers,\n                \"{Attachments}\",\n               \"{HasAttachments}\",\n                \"{FullPath}\",\n                \"{IsFolder}\",\n               \"{VersionNumber}\",\n                \"{Path}\",\n               \"{FilenameWithExtension}\",\n                \"ComplianceAssetId\",\n                \"Author\"\n            ),\n            JSONFormat.IgnoreBinaryData\n        )\n    );*/ \n    ForAll(\n        DevicesAnswersList,\n        If(\n            DevicesAnswersList[@ID] = 0,\n            Patch(\n                DeviceChecklistanswersProduction,\n                Defaults(DeviceChecklistanswersProduction),\n                {\n                    'Question ID': {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@'Question ID'].Value,\n                        Id: DevicesAnswersList[@'Question ID'].Id\n                    },\n                    Answer: DevicesAnswersList[@Answer],\n                    Device_Number: {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@Device_Number].Id,\n                        Id: DevicesAnswersList[@Device_Number].Id\n                    },\n                    Comment: DevicesAnswersList[@Comment],\n                    Shift_ID: {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@Shift_ID].Value,\n                        Id: DevicesAnswersList[@Shift_ID].Id\n                    },\n                    Device_Type: {\n                        '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                        Value: DevicesAnswersList[@Device_Type].Value,\n                        Id: DevicesAnswersList[@Device_Type].Id\n                    },\n                    Month: DevicesAnswersList[@Month],\n                    RYear: DevicesAnswersList[@RYear],\n                    Created_Date: DevicesAnswersList[@Created_Date]\n                }\n            ),\n            Patch(\n                DeviceChecklistanswersProduction,\n                LookUp(\n                    DeviceChecklistanswersProduction,\n                    ID = DevicesAnswersList[@ID]\n                ),\n                {\n                    Answer: DevicesAnswersList[@Answer],\n                    Comment: DevicesAnswersList[@Comment]\n                }\n            )\n        )\n    );\n    Clear(DevicesAnswers);\n    Clear(DevicesAnswersList);\n    Notify(\n        \"تم حفظ التغيرات جارى قراءة البيانات من قاعدة البيانات , برجاء الانتظار\",\n        NotificationType.Warning\n    );\n    ClearCollect(\n        Devices,\n        DropColumns(\n            Filter(\n                DeviceslistProduction,\n                Plant = User_location\n            ),\n            Attachments,\n            'Has attachments',\n            'Full Path',\n            IsFolder,\n            'Version number',\n            'Folder path',\n            'File name with extension',\n            'Compliance Asset Id',\n            'Created By',\n            'Comments associated with the content approval of this list item'\n        )\n    );\n    ClearCollect(\n        DeviceType,\n        DeviceTypeProduction\n    );\n    ClearCollect(\n        Shifts,\n        ShiftListProduction\n    );\n    ClearCollect(\n        Questionslist,\n        QuestionsProduction\n    );\n    Set(\n        varshiftId,\n        Value(\n            LookUp(\n                Shifts,\n                TimeValue(Now()) > TimeValue(Start) && TimeValue(Now()) < TimeValue(End)\n            ).ID\n        )\n    );\n    Set(\n        VarTimer,\n        false\n    );\n    Set(\n        VarDeviceInfoId,\n        \"\"\n    );\n    ClearCollect(\n        DevicesAnswersList,\n        Filter(\n            DeviceChecklistanswersProduction,\n            ID = 0\n        )\n    );\n    /*ForAll(\n        Questionslist,\n        Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && 'Question ID'.Value = Questionslist[@ID]\n            )\n        );\n    );*/\n\n\n       Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && \n                ('Question ID'.Value =1 || 'Question ID'.Value =2 || 'Question ID'.Value =3 || 'Question ID'.Value =4  ) \n            )\n        );\n            Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && ('Question ID'.Value =5 || 'Question ID'.Value =6 || 'Question ID'.Value =7||'Question ID'.Value =8 || 'Question ID'.Value =9 || 'Question ID'.Value =10 ) \n            )\n        );\n            Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && ( 'Question ID'.Value =11 || 'Question ID'.Value =12||  'Question ID'.Value =13 || 'Question ID'.Value =14||'Question ID'.Value =15 || 'Question ID'.Value =16  ) \n            )\n        );\n         Collect(\n            DevicesAnswers,\n            Filter(\n                    DeviceChecklistanswersProduction,\n                'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && (  'Question ID'.Value =17 || 'Question ID'.Value =18 ||  'Question ID'.Value =19 || 'Question ID'.Value =20 || 'Question ID'.Value =21|| 'Question ID'.Value =22) \n            )\n        );\n \n   ClearData(\"DevicesAnswersList\");\n    SaveData(\n        DevicesAnswersList,\n        \"DevicesAnswersList\"\n    );\n    ClearData(\"Questionslist\");\n    SaveData(\n        Questionslist,\n        \"Questionslist\"\n    );\n    ClearData(\"Shifts\");\n    SaveData(\n        Shifts,\n        \"Shifts\"\n    );\n    ClearData(\"Devices\");\n    SaveData(\n        Devices,\n        \"Devices\"\n    );\n    ClearData(\"DeviceType\");\n    SaveData(\n        DeviceType,\n        \"DeviceType\"\n    );\n    ClearData(\"DevicesAnswers\");\n    SaveData(\n        DevicesAnswers,\n        \"DevicesAnswers\"\n    );\n    Notify(\n        \"تم حفظ البيانات فى قاعدة البيانات\",\n        NotificationType.Success\n    );\n    Set(\n        varspinner,\n        false\n    );\n    Navigate(\n        Home,\n        ScreenTransition.Cover\n    );\n    \n);\nSet(\n    varspinner,\n    false\n);\n"
+            Width: =72
+            X: =158
+            Y: =1024
+      - Image1_4:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =249
+            Image: =spinner
+            Visible: =varspinner
+            Width: =281
+            X: =184
+            Y: =547

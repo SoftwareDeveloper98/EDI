@@ -1,0 +1,88 @@
+﻿{
+  "7aa59088-c29b-4814-9f3a-d6629c6a8024": {
+    "appActions": [
+      "ListGroups",
+      "ListGroupMembers"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Office 365 Groups",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/1759/1.0.1759.4274/office365groups/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_office365groups",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {},
+    "dataSources": [
+      "Office365Groups"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "7aa59088-c29b-4814-9f3a-d6629c6a8024"
+  },
+  "9baf0450-400e-4d41-9b64-4190ab29b384": {
+    "appActions": [
+      "UserProfile"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Office 365 Users",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1767/1.0.1767.4341/office365users/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_office365users",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {},
+    "dataSources": [
+      "Office365Users"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "9baf0450-400e-4d41-9b64-4190ab29b384"
+  },
+  "f799fc12-af75-431f-953f-d10217135388": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1769/1.0.1769.4352/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://[YourTenant].sharepoint.com/sites/MaintenanceTraceability": {
+        "dataSources": {
+          "Safety barrier answers list": {
+            "tableName": "56d677f7-528c-4020-a28e-3ed211a18ab7"
+          },
+          "Safety barrier devices list": {
+            "tableName": "1921b842-7553-44b1-b87e-a5187d4dc892"
+          },
+          "Safety barrier questions list": {
+            "tableName": "9664d337-3133-4b5c-9885-d45885da63de"
+          },
+          "Safety barrier type list": {
+            "tableName": "9b6e99f1-9560-4415-a6bf-89293b651543"
+          },
+          "Safety Barriers Shift List": {
+            "tableName": "579a96a6-b8f6-4b0c-84a9-177077199ea4"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "Safety barrier devices list",
+      "Safety barrier questions list",
+      "Safety barrier type list",
+      "Safety Barriers Shift List",
+      "Safety barrier answers list"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "f799fc12-af75-431f-953f-d10217135388"
+  }
+}

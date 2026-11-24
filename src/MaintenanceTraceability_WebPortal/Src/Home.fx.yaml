@@ -1,0 +1,161 @@
+﻿Home As screen:
+
+    Rectangle8_1 As rectangle:
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =372
+        Width: =1366
+        Y: =202
+        ZIndex: =1
+
+    Button1_14 As button:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =5
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =86
+        HoverFill: =RGBA(46, 125, 50, 1)
+        OnSelect: =Navigate(Dashboard,ScreenTransition.Fade)
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =30
+        Text: ="منصه العمل"
+        Width: =474
+        X: =741
+        Y: =630
+        ZIndex: =2
+
+    Label1_16 As label:
+        Align: =Align.Center
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Semibold
+        Height: =68
+        Size: =35
+        Text: ="نظام متابعة صيانة"
+        Width: =399
+        X: =483
+        Y: =476
+        ZIndex: =3
+
+    Label1_15 As label:
+        Align: =Align.Center
+        Color: =RGBA(255, 255, 255, 1)
+        DisabledColor: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Semibold
+        Height: =102
+        Size: =35
+        Text: ="اهلا بك"
+        Width: =562
+        X: =401
+        Y: =236
+        ZIndex: =4
+
+    Label1_17 As label:
+        Align: =Align.Center
+        Color: =RGBA(227, 154, 18, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =62
+        Size: =35
+        Text: ="IT Office"
+        Width: =562
+        X: =402
+        Y: =348
+        ZIndex: =5
+
+    Image1_15 As image:
+        Height: =152
+        Image: ='Platform Logo'
+        Width: =205
+        X: =17
+        Y: =6
+        ZIndex: =6
+
+    Image1_9 As image:
+        Height: =148
+        Image: ='App Logo'
+        Width: =349
+        X: =980
+        Y: =20
+        ZIndex: =12
+
+    Button1_17 As button:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =5
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =86
+        HoverFill: =RGBA(46, 125, 50, 1)
+        OnSelect: =Navigate(Counter,ScreenTransition.Fade)
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =28
+        Text: ="Dashboard"
+        Width: =474
+        X: =152
+        Y: =630
+        ZIndex: =13
+
+    Group7_1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =25
+        ZIndex: =13
+
+        Rectangle2_19 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =67
+            Width: =239
+            X: =1127
+            Y: =101
+            ZIndex: =7
+
+        Button1_7 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =144
+            HoverFill: =RGBA(244, 247, 248, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =466
+            X: =897
+            Y: =24
+            ZIndex: =8
+
+        Rectangle2_18 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =83
+            Width: =155
+            X: =1174
+            Y: =59
+            ZIndex: =9
+
+        Rectangle2_17 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =77
+            Width: =192
+            X: =1174
+            Y: =24
+            ZIndex: =10
+
+        Rectangle2_16 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =143
+            Width: =239
+            X: =1127
+            Y: =24
+            ZIndex: =11
+

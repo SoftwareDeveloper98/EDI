@@ -1,0 +1,39 @@
+# Power Platform / pac build output
+*.tmp
+*.log
+*.cache
+obj/
+bin/
+build/
+out/
+.pac/
+*.msapp.bak
+__pycache__/
+*.pyc
+
+# Environment / local configs and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+local.settings.json
+
+# Operating system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor and IDE settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

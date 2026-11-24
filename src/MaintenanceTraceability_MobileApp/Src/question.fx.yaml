@@ -1,0 +1,274 @@
+﻿question As screen:
+
+    Rectangle3_7 As rectangle:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =30
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =1106
+        Width: =610
+        X: =15
+        Y: =15
+        ZIndex: =1
+
+    Group1_8 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =-15
+        ZIndex: =5
+
+        Rectangle5_7 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            X: =490
+            Y: =110
+            ZIndex: =2
+
+        Rectangle1_18 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =133
+            Width: =450
+            X: =190
+            ZIndex: =3
+
+        Button1_35 As button:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =162
+            HoverFill: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =450
+            X: =190
+            Y: =48
+            ZIndex: =4
+
+    Group8_8 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =-15
+        ZIndex: =8
+
+        Rectangle2_46 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =74
+            Width: =132
+            X: =506
+            Y: =111
+            ZIndex: =5
+
+        Button1_32 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(244, 247, 248, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =298
+            X: =340
+            Y: =25
+            ZIndex: =6
+
+        Rectangle2_47 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =96
+            Width: =132
+            X: =507
+            Y: =89
+            ZIndex: =7
+
+        Rectangle2_48 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =108
+            Width: =132
+            X: =507
+            Y: =25
+            ZIndex: =8
+
+    Image1_28 As image:
+        Height: =114
+        Image: ='App Logo'
+        Width: =284
+        X: =355
+        Y: =48
+        ZIndex: =9
+
+    Image1_29 As image:
+        Height: =145
+        Image: ='Platform Logo'
+        Width: =149
+        X: =41
+        Y: =32
+        ZIndex: =10
+
+    Button2_3 As button:
+        BorderThickness: =5
+        DisabledBorderColor: =RGBA(62, 76, 89, 1)
+        DisabledColor: =RGBA(255, 255, 255, 1)
+        DisabledFill: =RGBA(15, 118, 110, 1)
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(15, 118, 110, 1)
+        Height: =62
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =21
+        Text: ="طفاية حريق   "
+        Width: =544
+        X: =48
+        Y: =344
+        ZIndex: =12
+
+    Label1_3 As label:
+        Align: =Align.Center
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Semibold
+        Height: =43
+        Size: =21
+        Text: ="5"
+        Width: =55
+        X: =215
+        Y: =353
+        ZIndex: =13
+
+    Label5_7 As label:
+        Align: =Align.Center
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =60
+        Size: =30
+        Text: ="فحص طفاية الحريق"
+        Width: =476
+        X: =82
+        Y: =265
+        ZIndex: =14
+
+    "Gallery2_2 As gallery.'BrowseLayout_Vertical_TwoTextVariant_ver4.0'":
+        DelayItemLoading: =true
+        Height: =598
+        Items: =Questions
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TemplatePadding: =0
+        TemplateSize: =134
+        Width: =580
+        X: =30
+        Y: =430
+        ZIndex: =15
+
+        Subtitle3_2 As label:
+            Align: =Align.Right
+            Height: =31
+            OnSelect: =Select(Parent)
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Text: =ThisItem.Question
+            VerticalAlign: =VerticalAlign.Top
+            Width: =390
+            X: =162
+            Y: =17
+            ZIndex: =2
+
+        TextInput1_10 As text:
+            Align: =Align.Right
+            BorderColor: =RGBA(62, 76, 89, 1)
+            Default: =""
+            Height: =44
+            HintText: ="تعليق "
+            HoverBorderColor: =RGBA(62, 76, 89, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedBorderColor: =RGBA(62, 76, 89, 1)
+            Size: =18
+            Width: =532
+            X: =20
+            Y: =60
+            ZIndex: =5
+
+        Label3_24 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =43
+            Size: =15
+            Text: ="نعم"
+            Width: =58
+            X: =104
+            Y: =5
+            ZIndex: =6
+
+        Toggle1_10 As toggleSwitch:
+            BorderStyle: =BorderStyle.None
+            FalseFill: =RGBA(62, 76, 89, 1)
+            Height: =40
+            HoverBorderColor: =RGBA(62, 76, 89, 1)
+            PressedBorderColor: =
+            ShowLabel: =false
+            Size: =21
+            TextPosition: =TextPosition.Left
+            TrueFill: =RGBA(15, 118, 110, 1)
+            TrueHoverFill: =RGBA(15, 118, 110, 1)
+            Width: =80
+            X: =42
+            Y: =8
+            ZIndex: =7
+
+        Label3_25 As label:
+            Align: =Align.Center
+            Color: =RGBA(62, 76, 89, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =43
+            Size: =15
+            Text: ="لا"
+            Width: =58
+            Y: =6
+            ZIndex: =8
+
+        Label1 As label:
+            Height: =50
+            OnSelect: =Select(Parent)
+            Size: =21
+            Text: =ThisItem.ID
+            Visible: =false
+            Width: =62
+            X: =162
+            ZIndex: =9
+
+    Button2 As button:
+        Height: =50
+        OnSelect: |+
+            =ForAll(Gallery2_2.AllItems,Patch(CheckListAnswers,Defaults(CheckListAnswers),{answer:Toggle1_10.Value,Commentt:TextInput1_10.Text,Question_ID:Label1.Text}));
+            
+            
+            
+        Size: =24
+        Text: ="Button"
+        Width: =185
+        X: =41
+        Y: =1061
+        ZIndex: =16
+

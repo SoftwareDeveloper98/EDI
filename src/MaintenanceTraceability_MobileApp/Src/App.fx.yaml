@@ -1,0 +1,34 @@
+App As appinfo:
+    BackEnabled: =false
+    OnStart: |+
+        =Set(User_location,Office365Users.UserProfile(User().Email).OfficeLocation);
+        Collect(Devices,Filter('Devices list',Plant="E07"));
+        //Collect(Devices,Filter('Devices list',Plant=User_location));
+        Collect(DeviceType,'Device Type');
+        Collect(DevicesAnswers,'Device Checklist answers');
+        Collect(Shifts,'Shift List');
+        Collect(Extinguishers_Ques,Filter(Questions,device_type.Value=1).Question);
+        Collect(FireBoxes_Ques,Filter(Questions,device_type.Value=2).Question);
+        Collect(FirePums_Ques,Filter(Questions,device_type.Value=3).Question);
+        Collect(CheckListAnswers,{Device_Num:"",Question_ID:"",answer:"",Commentt:"",ShiftID:"",month:""});
+        Set(VarStatus,Connection.Connected);
+        Set(VarMonth,Text(DateValue(Now()), "mm"));
+        Set(ShiftStart,'Shift List'.Start);
+        Set(ShiftEnd,'Shift List'.End);
+        Set(VarTimeNow,Text(TimeValue(Now()), "[$-en-US]hh:mm"));
+        Set(isWithinRange,false);
+        //ForAll('Shift List',If(Hour(Start)=Hour(VarTimeNow),Set(varshiftID
+        
+        
+        
+        
+        
+        
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

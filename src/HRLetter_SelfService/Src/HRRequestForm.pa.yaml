@@ -1,0 +1,3428 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  HRRequestForm:
+    Properties:
+      LoadingSpinnerColor: =RGBA(13, 132, 120, 1)
+      OnVisible: |-
+        =Set(
+            viewOtherDetails,
+            true
+        );
+        Set(
+            viewEmpDetails3,
+            true
+        );
+        ResetForm(Form1_5);
+        Reset(NameCombobox_3);
+        Set(
+            lastRequest,
+            Sum(
+                Last(
+                    Split(
+                        Last('HR Letter List').'Request ID',
+                        "-"
+                    )
+                ).Value,
+                1
+            )
+        )
+    Children:
+      - Button6_9:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            DisabledColor: =RGBA(255, 255, 255, 1)
+            DisabledFill: =RGBA(46, 125, 50, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =50
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            OnSelect: =SubmitForm(Form1_5);Notify("Your request has been submitted successfully",NotificationType.Success);Navigate(HomeScreen,ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Size: =25
+            Text: ="HR Letter Request Form"
+            Width: =1295
+            X: =71
+      - Form1_5:
+          Control: Form@2.4.4
+          Variant: Classic
+          Layout: Vertical
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            DataSource: ='HR Letter List'
+            DefaultMode: =FormMode.New
+            Height: =264
+            Item: =Defaults('HR Letter List')
+            OnSuccess: |-
+              =Notify(
+                  "Your request has been submitted successfully",
+                  NotificationType.Success,
+                  3000
+              );
+              Navigate(
+                  HomeScreen,
+                  ScreenTransition.Fade
+              )
+            Width: =1366
+            Y: =504
+          Children:
+            - Employee Name_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Employee_x0020_Name"
+                  Default: =ThisItem.'Employee Name'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Employee Name')
+                  Height: =114
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Employee Name')
+                  Required: =false
+                  Update: =DataCardValue16_5.Text
+                  Visible: =false
+                  Width: =910
+                  X: =0
+                  Y: =0
+                Children:
+                  - StarVisible16_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey16_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey16_5.Y
+                  - DataCardKey16_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue16_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =NameInput_9.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        Height: =50
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey16_5.Y + DataCardKey16_5.Height + 5
+                  - ErrorMessage16_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue16_5.Y + DataCardValue16_5.Height
+            - Code_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Code"
+                  Default: =ThisItem.Code
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Code)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Code)
+                  Required: =false
+                  Update: =DataCardValue17_5.Text
+                  Visible: =false
+                  Width: =455
+                  X: =2
+                  Y: =0
+                Children:
+                  - StarVisible17_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey17_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey17_5.Y
+                  - DataCardKey17_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue17_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =CodeInput_5.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey17_5.Y + DataCardKey17_5.Height + 5
+                  - ErrorMessage17_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue17_5.Y + DataCardValue17_5.Height
+            - Sector_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Sector"
+                  Default: =ThisItem.Sector
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Sector)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Sector)
+                  Required: =false
+                  Update: =DataCardValue18_5.Text
+                  Visible: =false
+                  Width: =455
+                  X: =0
+                  Y: =1
+                Children:
+                  - StarVisible18_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey18_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey18_5.Y
+                  - DataCardKey18_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue18_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =SectorInput_7.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey18_5.Y + DataCardKey18_5.Height + 5
+                  - ErrorMessage18_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue18_5.Y + DataCardValue18_5.Height
+            - Location_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Location"
+                  Default: =ThisItem.Location
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Location)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Location)
+                  Required: =false
+                  Update: =DataCardValue14_5.Text
+                  Visible: =false
+                  Width: =455
+                  X: =1
+                  Y: =1
+                Children:
+                  - StarVisible14_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey14_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey14_5.Y
+                  - DataCardKey14_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue14_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =LocationInput_5.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey14_5.Y + DataCardKey14_5.Height + 5
+                  - ErrorMessage14_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue14_5.Y + DataCardValue14_5.Height
+            - Level_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Level"
+                  Default: =ThisItem.Level
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Level)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Level)
+                  Required: =false
+                  Update: =DataCardValue15_5.Text
+                  Visible: =false
+                  Width: =455
+                  X: =2
+                  Y: =1
+                Children:
+                  - StarVisible15_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey15_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey15_5.Y
+                  - DataCardKey15_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue15_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =LevelInput_5.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey15_5.Y + DataCardKey15_5.Height + 5
+                  - ErrorMessage15_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue15_5.Y + DataCardValue15_5.Height
+            - DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: BlankCard
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Height: =80
+                  Width: =1365
+                  X: =0
+                  Y: =2
+                Children:
+                  - Radio1_5:
+                      Control: Classic/Radio@2.3.0
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(11, 79, 74, 1)
+                        BorderStyle: =BorderStyle.None
+                        Font: =Font.'Open Sans'
+                        Height: =90
+                        HoverColor: =RGBA(11, 79, 74, 1)
+                        Items: =["Embassy","Bank","Governmental Entity", "Other Location"]
+                        Items.Value: =Value
+                        Layout: =Layout.Horizontal
+                        LineHeight: =3
+                        PaddingLeft: =300
+                        PaddingTop: =0
+                        RadioBorderColor: =RGBA(11, 79, 74, 1)
+                        RadioSelectionFill: =RGBA(31, 41, 51, 1)
+                        RadioSize: =35
+                        Size: =18
+                        Width: =1338
+                        X: =27
+                  - Label4_4:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =36
+                        Size: =18
+                        Text: ="Choose Location"
+                        Width: =232
+                        X: =40
+                        Y: =30
+            - Job Title_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Job_x0020_Title"
+                  Default: =ThisItem.'Job Title'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Job Title')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Job Title')
+                  Required: =false
+                  Update: =DataCardValue1_8.Text
+                  Visible: =false
+                  Width: =455
+                  X: =0
+                  Y: =3
+                Children:
+                  - StarVisible1_8:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey1_8.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey1_8.Y
+                  - DataCardKey1_8:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue1_8:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =TitleInput_5.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey1_8.Y + DataCardKey1_8.Height + 5
+                  - ErrorMessage1_8:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue1_8.Y + DataCardValue1_8.Height
+            - Department_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Department"
+                  Default: =ThisItem.Department
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Department)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Department)
+                  Required: =false
+                  Update: =DataCardValue2_8.Text
+                  Visible: =false
+                  Width: =455
+                  X: =1
+                  Y: =3
+                Children:
+                  - StarVisible2_8:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey2_8.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey2_8.Y
+                  - DataCardKey2_8:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue2_8:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =DepInput_5.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey2_8.Y + DataCardKey2_8.Height + 5
+                  - ErrorMessage2_8:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue2_8.Y + DataCardValue2_8.Height
+            - HiringDate_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="HiringDate"
+                  Default: =ThisItem.HiringDate
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,HiringDate)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, HiringDate)
+                  Required: =false
+                  Update: =DataCardValue3_6.Text
+                  Visible: =false
+                  Width: =455
+                  X: =2
+                  Y: =3
+                Children:
+                  - StarVisible3_8:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey3_8.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey3_8.Y
+                  - DataCardKey3_8:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue3_6:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =HDateInput_5.SelectedDate
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey3_8.Y + DataCardKey3_8.Height + 5
+                  - ErrorMessage3_8:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue3_6.Y + DataCardValue3_6.Height
+            - Embassy Name_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Embassy_x0020_Name"
+                  Default: =ThisItem.'Embassy Name'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Embassy Name')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Embassy Name')
+                  Required: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Update: =DataCardValue11_5.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =0
+                  Y: =4
+                Children:
+                  - StarVisible11_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey11_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey11_5.Y
+                  - DataCardKey11_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue11_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey11_5.Y + DataCardKey11_5.Height + 5
+                  - ErrorMessage11_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue11_5.Y + DataCardValue11_5.Height
+            - Passport Name_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Passport_x0020_Name"
+                  Default: =ThisItem.'Passport Name'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Passport Name')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Passport Name')
+                  Required: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Update: =DataCardValue12_5.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =1
+                  Y: =4
+                Children:
+                  - StarVisible12_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey12_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey12_5.Y
+                  - DataCardKey12_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue12_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey12_5.Y + DataCardKey12_5.Height + 5
+                  - ErrorMessage12_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue12_5.Y + DataCardValue12_5.Height
+            - Passport No._DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Passport_x0020_No_x002e_"
+                  Default: =ThisItem.'Passport No.'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Passport No.')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Passport No.')
+                  Required: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Update: =DataCardValue13_5.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =2
+                  Y: =4
+                Children:
+                  - StarVisible13_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey13_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey13_5.Y
+                  - DataCardKey13_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue13_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey13_5.Y + DataCardKey13_5.Height + 5
+                  - ErrorMessage13_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue13_5.Y + DataCardValue13_5.Height
+            - Travel Date From_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Travel_x0020_Date_x0020_From"
+                  Default: =ThisItem.'Travel Date From'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Travel Date From')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Travel Date From')
+                  Required: =false
+                  Update: =DataCardValue27_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =0
+                  Y: =5
+                Children:
+                  - StarVisible27_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey27_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey27_4.Y
+                  - DataCardKey27_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DatePicker1_8:
+                      Control: Classic/DatePicker@2.6.0
+                      Properties:
+                        BorderColor: =RGBA(11, 79, 74, 1)
+                        DefaultDate: =
+                        Font: =Font.'Open Sans'
+                        Height: =43
+                        IconBackground: =RGBA(13, 132, 120, 1)
+                        IconFill: =RGBA(255, 255, 255, 1)
+                        InputTextPlaceholder: =If(IsBlank(Self.SelectedDate), "Select Date")
+                        Width: =395
+                        X: =30
+                        Y: =46
+                  - DataCardValue27_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =DatePicker1_8.SelectedDate
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Visible: =false
+                        Width: =Parent.Width - 60
+                        X: =60
+                  - ErrorMessage27_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue27_4.Y + DataCardValue27_4.Height
+            - Travel Date To_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Travel_x0020_Date_x0020_To"
+                  Default: =ThisItem.'Travel Date To'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Travel Date To')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Travel Date To')
+                  Required: =false
+                  Update: =DataCardValue28_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =1
+                  Y: =5
+                Children:
+                  - StarVisible28_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey28_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey28_4.Y
+                  - DataCardKey28_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DatePicker1_9:
+                      Control: Classic/DatePicker@2.6.0
+                      Properties:
+                        BorderColor: =RGBA(11, 79, 74, 1)
+                        DefaultDate: =
+                        Font: =Font.'Open Sans'
+                        Height: =43
+                        IconBackground: =RGBA(13, 132, 120, 1)
+                        IconFill: =RGBA(255, 255, 255, 1)
+                        InputTextPlaceholder: =If(IsBlank(Self.SelectedDate), "Select Date")
+                        Width: =395
+                        X: =30
+                        Y: =47
+                  - DataCardValue28_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =DatePicker1_9.SelectedDate
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Visible: =false
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey28_4.Y + DataCardKey28_4.Height + 5
+                  - ErrorMessage28_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue28_4.Y + DataCardValue28_4.Height
+            - Governmental Entity Name_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Governmental_x0020_Entity_x0020_"
+                  Default: =ThisItem.'Governmental Entity Name'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Governmental Entity Name')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Governmental Entity Name')
+                  Required: =If(Radio1_5.Selected.Value = "Governmental Entity",true,false)
+                  Update: =DataCardValue26_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Governmental Entity",true,false)
+                  Width: =455
+                  X: =2
+                  Y: =5
+                Children:
+                  - StarVisible26_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey26_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey26_4.Y
+                  - DataCardKey26_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue26_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey26_4.Y + DataCardKey26_4.Height + 5
+                  - ErrorMessage26_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue26_4.Y + DataCardValue26_4.Height
+            - Bank Reason_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Bank_x0020_Reason"
+                  Default: =ThisItem.'Bank Reason'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Bank Reason')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Bank Reason')
+                  Required: =If(Radio1_5.Selected.Value = "Bank",true,false)
+                  Update: =DataCardValue20_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Bank",true,false)
+                  Width: =455
+                  X: =0
+                  Y: =6
+                Children:
+                  - StarVisible20_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey20_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey20_4.Y
+                  - DataCardKey20_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue20_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey20_4.Y + DataCardKey20_4.Height + 5
+                  - ErrorMessage20_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue20_4.Y + DataCardValue20_4.Height
+            - Other Location Reason_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Other_x0020_Location_x0020_Reaso"
+                  Default: =ThisItem.'Other Location Reason'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Other Location Reason')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Other Location Reason')
+                  Required: =If(Radio1_5.Selected.Value = "Other Location",true,false)
+                  Update: =DataCardValue24_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Other Location",true,false)
+                  Width: =455
+                  X: =1
+                  Y: =6
+                Children:
+                  - StarVisible24_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey24_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey24_4.Y
+                  - DataCardKey24_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue24_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey24_4.Y + DataCardKey24_4.Height + 5
+                  - ErrorMessage24_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue24_4.Y + DataCardValue24_4.Height
+            - Gov. Entity Reason_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Gov_x002e__x0020_Entity_x0020_Re"
+                  Default: =ThisItem.'Gov. Entity Reason'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Gov. Entity Reason')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Gov. Entity Reason')
+                  Required: =If(Radio1_5.Selected.Value = "Governmental Entity",true,false)
+                  Update: =DataCardValue25_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Governmental Entity",true,false)
+                  Width: =455
+                  X: =2
+                  Y: =6
+                Children:
+                  - StarVisible25_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey25_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey25_4.Y
+                  - DataCardKey25_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue25_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey25_4.Y + DataCardKey25_4.Height + 5
+                  - ErrorMessage25_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue25_4.Y + DataCardValue25_4.Height
+            - Bank Name_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Bank_x0020_Name"
+                  Default: =ThisItem.'Bank Name'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Bank Name')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Bank Name')
+                  Required: =If(Radio1_5.Selected.Value = "Bank",true,false)
+                  Update: =DataCardValue19_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Bank",true,false)
+                  Width: =455
+                  X: =0
+                  Y: =7
+                Children:
+                  - StarVisible19_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey19_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey19_4.Y
+                  - DataCardKey19_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue19_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey19_4.Y + DataCardKey19_4.Height + 5
+                  - ErrorMessage19_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue19_4.Y + DataCardValue19_4.Height
+            - Other Location_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Other_x0020_Location"
+                  Default: =ThisItem.'Other Location'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Other Location')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Other Location')
+                  Required: =If(Radio1_5.Selected.Value = "Other Location",true,false)
+                  Update: =DataCardValue23_4.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Other Location",true,false)
+                  Width: =455
+                  X: =1
+                  Y: =7
+                Children:
+                  - StarVisible23_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey23_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey23_4.Y
+                  - DataCardKey23_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue23_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey23_4.Y + DataCardKey23_4.Height + 5
+                  - ErrorMessage23_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue23_4.Y + DataCardValue23_4.Height
+            - Reason_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                IsLocked: true
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Reason"
+                  Default: =ThisItem.Reason
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Reason)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Reason)
+                  Required: =false
+                  Update: =DataCardValue5_5.Text
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =2
+                  Y: =7
+                Children:
+                  - StarVisible5_6:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey5_6.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey5_6.Y
+                  - DataCardKey5_6:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue5_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey5_6.Y + DataCardKey5_6.Height + 5
+                  - ErrorMessage5_6:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue5_5.Y + DataCardValue5_5.Height
+            - DataCard3_4:
+                Control: TypedDataCard@1.0.7
+                Variant: BlankCard
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Height: =70
+                  Width: =1365
+                  X: =0
+                  Y: =8
+                Children:
+                  - Label2_10:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(11, 79, 74, 1)
+                        Fill: =RGBA(13, 132, 120, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =54
+                        Size: =18
+                        Text: ="Other details if required"
+                        Width: =1319
+                        X: =12
+                        Y: =6
+                  - Icon3_10:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(11, 79, 74, 1)
+                        Color: =RGBA(31, 41, 51, 1)
+                        Height: =28
+                        HoverColor: =RGBA(46, 125, 50, 1)
+                        Icon: =Icon.ChevronDown
+                        OnSelect: =If(viewOtherDetails = false,  Set(viewOtherDetails,true), Set(viewOtherDetails,false))
+                        Width: =48
+                        X: =304
+                        Y: =19
+            - Total Income Required_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(13, 132, 120, 1)
+                  BorderThickness: =1
+                  DataField: ="Total_x0020_Income_x0020_Require"
+                  Default: =ThisItem.'Total Income Required'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Total Income Required')
+                  Height: =160
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Total Income Required')
+                  Required: =false
+                  Update: =DataCardValue6_5.Text
+                  Visible: =If(viewOtherDetails = true,true,false)
+                  Width: =1365
+                  X: =0
+                  Y: =9
+                Children:
+                  - TotalIncomeRadio_4:
+                      Control: Classic/Radio@2.3.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Open Sans'
+                        Height: =Parent.Height - 50
+                        HoverColor: =RGBA(11, 79, 74, 1)
+                        Items: |
+                          =["Annual Gross Salary","Annual Net Salary"
+                          ,"Monthly Gross Salary","Total Earnings And Total Deductions",
+                          	"Previous Years Template"]
+                        Items.Value: =Value
+                        Layout: =Layout.Horizontal
+                        RadioBorderColor: =RGBA(11, 79, 74, 1)
+                        RadioSelectionFill: =RGBA(31, 41, 51, 1)
+                        Width: =951
+                        X: =384
+                        Y: =14
+                  - StarVisible6_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey6_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey6_5.Y
+                  - DataCardKey6_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Text: ="Total Income Details"
+                        Width: =313
+                        Wrap: =false
+                        X: =30
+                        Y: =46
+                  - DataCardValue6_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =TotalIncomeRadio_4.Selected.Value
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Visible: =false
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey6_5.Y + DataCardKey6_5.Height + 5
+                  - ErrorMessage6_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue6_5.Y + DataCardValue6_5.Height
+            - Social Insurance No._DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(13, 132, 120, 1)
+                  BorderThickness: =1
+                  DataField: ="Social_x0020_Insurance_x0020_No_"
+                  Default: =ThisItem.'Social Insurance No.'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Social Insurance No.')
+                  Height: =125
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Social Insurance No.')
+                  Required: =false
+                  Update: =DataCardValue21_4.Text
+                  Visible: =If(viewOtherDetails = true,true,false)
+                  Width: =1365
+                  X: =0
+                  Y: =10
+                Children:
+                  - StarVisible21_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey21_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey21_4.Y
+                  - DataCardKey21_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue21_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =SocialInsuranceRadio_4.Selected.Value
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Visible: =false
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey21_4.Y + DataCardKey21_4.Height + 5
+                  - ErrorMessage21_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue21_4.Y + DataCardValue21_4.Height
+                  - SocialInsuranceRadio_4:
+                      Control: Classic/Radio@2.3.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Open Sans'
+                        Height: =Parent.Height - 50
+                        HoverColor: =RGBA(11, 79, 74, 1)
+                        Items: =["Yes", "No"]
+                        Items.Value: =Value
+                        Layout: =Layout.Horizontal
+                        RadioBorderColor: =RGBA(11, 79, 74, 1)
+                        RadioSelectionFill: =RGBA(31, 41, 51, 1)
+                        Width: =510
+                        X: =456
+            - Other (Please Specify below)_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(13, 132, 120, 1)
+                  BorderThickness: =1
+                  DataField: ="Other_x0020__x0028_Please_x0020_"
+                  Default: =ThisItem.'Other (Please Specify below)'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Other (Please Specify below)')
+                  Height: =100
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Other (Please Specify below)')
+                  Required: =false
+                  Update: =DataCardValue22_4.Text
+                  Visible: =If(viewOtherDetails = true,true,false)
+                  Width: =1365
+                  X: =0
+                  Y: =11
+                Children:
+                  - StarVisible22_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey22_4.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey22_4.Y
+                  - DataCardKey22_4:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =60
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue22_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =OtherSpecifyRadio_4.Selected.Value
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Visible: =false
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey22_4.Y + DataCardKey22_4.Height + 5
+                  - ErrorMessage22_4:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue22_4.Y + DataCardValue22_4.Height
+                  - OtherSpecifyRadio_4:
+                      Control: Classic/Radio@2.3.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Open Sans'
+                        Height: =Parent.Height - 50
+                        HoverColor: =RGBA(11, 79, 74, 1)
+                        Items: =["Yes", "No"]
+                        Items.Value: =Value
+                        Layout: =Layout.Horizontal
+                        RadioBorderColor: =RGBA(11, 79, 74, 1)
+                        RadioSelectionFill: =RGBA(31, 41, 51, 1)
+                        Width: =280
+                        X: =456
+                        Y: =15
+            - Comment_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                IsLocked: true
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Comment"
+                  Default: =ThisItem.Comment
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Comment)
+                  Height: =200
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, Comment)
+                  Required: =false
+                  Update: =DataCardValue7_5.Text
+                  Visible: =If(OtherSpecifyRadio_4.Selected.Value = "Yes",true,false)
+                  Width: =1365
+                  X: =0
+                  Y: =12
+                Children:
+                  - StarVisible7_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey7_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey7_5.Y
+                  - DataCardKey7_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue7_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =Parent.Default
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        Height: =74
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =1236
+                        X: =30
+                        Y: =DataCardKey7_5.Y + DataCardKey7_5.Height + 5
+                  - ErrorMessage7_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue7_5.Y + DataCardValue7_5.Height
+            - RequestStatus_DataCard1_5:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="RequestStatus"
+                  Default: =ThisItem.RequestStatus
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,RequestStatus)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, RequestStatus)
+                  Required: =false
+                  Update: =DataCardValue4_5.Text
+                  Visible: =false
+                  Width: =455
+                  X: =0
+                  Y: =13
+                Children:
+                  - StarVisible4_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey4_5.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey4_5.Y
+                  - DataCardKey4_5:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue4_5:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: ="New Request"
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey4_5.Y + DataCardKey4_5.Height + 5
+                  - ErrorMessage4_5:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue4_5.Y + DataCardValue4_5.Height
+            - LocationDetails_DataCard2_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="LocationDetails"
+                  Default: =ThisItem.LocationDetails
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,LocationDetails)
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, LocationDetails)
+                  Required: =false
+                  Update: =DataCardValue1_9.Text
+                  Visible: =false
+                  Width: =455
+                  X: =1
+                  Y: =13
+                Children:
+                  - StarVisible1_9:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey1_9.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey1_9.Y
+                  - DataCardKey1_9:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue1_9:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =If(Radio1_5.Selected.Value = "Governmental Entity","Gov. Entity",Radio1_5.Selected.Value )
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey1_9.Y + DataCardKey1_9.Height + 5
+                  - ErrorMessage1_9:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue1_9.Y + DataCardValue1_9.Height
+            - Attachments_DataCard2_1:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicAttachmentsEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="{Attachments}"
+                  Default: =ThisItem.Attachments
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,Attachments)
+                  Required: =false
+                  Update: =DataCardValue1_1.Attachments
+                  Visible: =If(Radio1_5.Selected.Value = "Embassy",true,false)
+                  Width: =455
+                  X: =2
+                  Y: =13
+                Children:
+                  - DataCardKey1_1:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: ="Passport Attachment"
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue1_1:
+                      Control: Attachments@2.3.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        Height: =250
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        ItemColor: =RGBA(255, 255, 255, 1)
+                        ItemFill: =RGBA(13, 132, 120, 1)
+                        ItemHoverFill: =RGBA(221, 243, 240, 1)
+                        Items: =Parent.Default
+                        PaddingBottom: =5
+                        PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(11, 79, 74, 1)
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey1_1.Y + DataCardKey1_1.Height + 5
+                  - ErrorMessage1_1:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue1_1.Y + DataCardValue1_1.Height
+                  - StarVisible1_1:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey1_1.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey1_1.Y
+            - DataCard5_4:
+                Control: TypedDataCard@1.0.7
+                Variant: BlankCard
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Height: =100
+                  Width: =1365
+                  X: =0
+                  Y: =14
+                Children:
+                  - Button5_4:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(203, 210, 217, 1)
+                        Fill: =RGBA(46, 125, 50, 1)
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                        HoverColor: =RGBA(198, 40, 40, 1)
+                        HoverFill: =RGBA(255, 255, 255, 1)
+                        OnSelect: |
+                          =If(
+                              IsBlank(NameCombobox_3.SelectedItems) || // Always check if NameCombobox is filled
+                              (
+                                  Radio1_5.Selected.Value = "Embassy" &&
+                                  (IsBlank(DataCardValue11_5.Text) || IsBlank(DataCardValue12_5.Text) || IsBlank(DataCardValue13_5.Text))
+                              ) ||
+                              (
+                                  Radio1_5.Selected.Value = "Governmental Entity" &&
+                                  (IsBlank(DataCardValue26_4.Text) || IsBlank(DataCardValue25_4.Text))
+                              ) ||
+                              (
+                                  Radio1_5.Selected.Value = "Bank" &&
+                                  (IsBlank(DataCardValue19_4.Text) || IsBlank(DataCardValue20_4.Text))
+                              ) ||
+                              (
+                                  Radio1_5.Selected.Value = "Other Location" &&
+                                  (IsBlank(DataCardValue24_4.Text) || IsBlank(DataCardValue23_4.Text))
+                              ),
+
+                              // Show error if NameCombobox or any other required field is empty
+                              Notify("Please fill in all required fields, including Name", NotificationType.Error, 3000),
+
+                              // Only submit if NameCombobox and all conditional fields are filled
+                              SubmitForm(Form1_5)
+                          )
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =Self.Fill
+                        PressedFill: =Self.Color
+                        Text: ="Request"
+                        X: =1137
+                        Y: =(Parent.Height - Self.Height) / 2
+            - Request ID_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="Request_x0020_ID"
+                  Default: =ThisItem.'Request ID'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Request ID')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Request ID')
+                  Required: =false
+                  Update: =RequestIDValue_4.Text
+                  Visible: =false
+                  Width: =455
+                  X: =0
+                  Y: =15
+                Children:
+                  - StarVisible2_9:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey2_9.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey2_9.Y
+                  - DataCardKey2_9:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - RequestIDValue_4:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: |-
+                          =If(
+                              !IsBlank(NameCombobox_3.Selected),
+                              Left(
+                                  LookUp(
+                                      EmployeeInfo,
+                                      EmpEngName = NameCombobox_3.Selected.EmpEngName
+                                  ).ManagerMail,
+                                  Find(
+                                      "@",
+                                      LookUp(
+                                          EmployeeInfo,
+                                          EmpEngName = NameCombobox_3.Selected.EmpEngName
+                                      ).ManagerMail
+                                  ) - 1
+                              )
+                          ) & "-HRL" & "-" & lastRequest
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey2_9.Y + DataCardKey2_9.Height + 5
+                  - ErrorMessage2_9:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =RequestIDValue_4.Y + RequestIDValue_4.Height
+            - Employee Email_DataCard1_4:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="EmployeeEmail"
+                  Default: =ThisItem.'Employee Email'
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'Employee Email')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'Employee Email')
+                  Required: =false
+                  Update: =DataCardValue2_9.Text
+                  Visible: =false
+                  Width: =455
+                  X: =1
+                  Y: =15
+                Children:
+                  - StarVisible3_9:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey3_9.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey3_9.Y
+                  - DataCardKey3_9:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue2_9:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: |-
+                          =If(
+                              NameCombobox_3.Selected.EmployeeCode = "Other",
+                              LookUp(
+                                  EmployeeInfo,
+                                  EmployeeCode = CodeInput_6.Text
+                              ).Mail,
+                              LookUp(
+                                  EmployeeInfo,
+                                  EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                              ).Mail
+                          )
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey3_9.Y + DataCardKey3_9.Height + 5
+                  - ErrorMessage3_9:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue2_9.Y + DataCardValue2_9.Height
+            - SubArea_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ClassicTextualEdit
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  DataField: ="SubArea"
+                  Default: =ThisItem.SubArea
+                  DisplayName: =DataSourceInfo([@'HR Letter List'],DataSourceInfo.DisplayName,'SubArea')
+                  MaxLength: =DataSourceInfo([@'HR Letter List'], DataSourceInfo.MaxLength, 'SubArea')
+                  Required: =false
+                  Update: =DataCardValue1.Text
+                  Visible: =false
+                  Width: =455
+                  X: =2
+                  Y: =15
+                Children:
+                  - DataCardKey1:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =34
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - DataCardValue1:
+                      Control: Classic/TextInput@2.3.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                        Default: =SubAreaInput_6.Text
+                        DelayOutput: =true
+                        DisplayMode: =Parent.DisplayMode
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
+                        MaxLength: =Parent.MaxLength
+                        PaddingLeft: =5
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardKey1.Y + DataCardKey1.Height + 5
+                  - ErrorMessage1:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(198, 40, 40, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =DataCardValue1.Y + DataCardValue1.Height
+                  - StarVisible1:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(31, 41, 51, 1)
+                        Color: =RGBA(11, 79, 74, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =DataCardKey1.Height
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey1.Y
+      - Label5_4:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            Text: |-
+              ="Request ID: "& If(!IsBlank(NameCombobox_3.Selected),RequestIDValue_4.Text)
+            Visible: =If(!IsBlank(NameCombobox_3.Selected),true,false)
+            Width: =388
+            X: =978
+      - Icon1_7:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(46, 125, 50, 1)
+            Height: =50
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(HomeScreen,ScreenTransition.Fade)
+            Width: =47
+            X: =13
+            Y: =5
+      - Label2_8:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =38
+            Size: =18
+            Text: ="Employee Details"
+            Width: =445
+            X: =459
+            Y: =70
+      - Icon3_8:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            Height: =28
+            HoverColor: =RGBA(46, 125, 50, 1)
+            Icon: =Icon.ChevronDown
+            OnSelect: =If(viewEmpDetails3 = false,  Set(viewEmpDetails3,true), Set(viewEmpDetails3,false))
+            Width: =48
+            X: =791
+            Y: =75
+      - Button3_5:
+          Control: Classic/Button@2.2.0
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            BorderThickness: =4
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(13, 132, 120, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =383
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: =
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =1244
+            X: =48
+            Y: =108
+      - Icon2_3:
+          Control: Classic/Icon@2.5.0
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(11, 79, 74, 1)
+            Height: =29
+            Icon: =Icon.ClearDrawing
+            OnSelect: =Reset(NameCombobox_3);Reset(CodeInput_5);Reset(DepInput_5);Reset(TitleInput_5);Reset(SectorInput_7);Reset(HDateInput_5);Reset(LocationInput_5);Reset(LevelInput_5)
+            Tooltip: ="Clear All"
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =46
+            X: =1232
+            Y: =130
+      - Label3_40:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Name: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =136
+            Y: =159
+      - NameCombobox_3:
+          Control: Classic/ComboBox@2.4.0
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(46, 125, 50, 1)
+            BorderThickness: =1
+            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =RGBA(46, 125, 50, 1)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DefaultSelectedItems: =LookUp(EmployeeInfo, Lower(Mail) = CurrentUser)
+            DisplayFields: =["EmpEngName"]
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Lighter
+            HoverFill: =RGBA(221, 243, 240, 1)
+            InputTextPlaceholder: ="Select Employee"
+            Items: |-
+              =//MangerTeam
+              EmployeeInfo
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(46, 125, 50, 1)
+            SearchFields: =["EmpEngName"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(13, 132, 120, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =279
+            Y: =159
+      - Label3_41:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Sector: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =708
+            Y: =226
+      - SectorInput_7:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =If(
+                  NameCombobox_3.Selected.EmployeeCode = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).Sector,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).Sector
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =858
+            Y: =226
+      - CodeInput_5:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =//If(!IsBlank(NameCombobox_3.Selected),LookUp(EmployeeInfo,EmpEngName=NameCombobox_3.Selected.EmpEngName).Title)
+              If(
+                  !IsBlank(NameCombobox_3.Selected) && NameCombobox_3.Selected.EmpEngName <> "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).EmployeeCode
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =279
+            Y: =226
+      - Label3_43:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Hiring Date: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =708
+            Y: =295
+      - HDateInput_5:
+          Control: Classic/DatePicker@2.6.0
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            DefaultDate: |-
+              =
+              If(
+                  NameCombobox_3.Selected.HiringDate = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).HiringDate,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).HiringDate
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            IconBackground: =RGBA(46, 125, 50, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            InputTextPlaceholder: =//If(IsBlank(Self.SelectedDate), Text(Date(2001,12,31), Self.Format, Self.Language))
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =320
+            X: =858
+            Y: =295
+      - Label3_42:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Code: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =136
+            Y: =226
+      - Label3_44:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Department: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =136
+            Y: =295
+      - DepInput_5:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =
+              If(
+                  NameCombobox_3.Selected.Department = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).Department,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).Department
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =279
+            Y: =295
+      - Label3_45:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Location: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =708
+            Y: =363
+      - LocationInput_5:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =
+              If(
+                  NameCombobox_3.Selected.OfficeLocation = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).OfficeLocation,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).OfficeLocation
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =858
+            Y: =363
+      - Label3_46:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Job Title: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =136
+            Y: =363
+      - TitleInput_5:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =
+              If(
+                  NameCombobox_3.Selected.JobTitle = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).JobTitle,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).JobTitle
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =279
+            Y: =363
+      - Label3_47:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Level: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =125
+            X: =708
+            Y: =433
+      - LevelInput_5:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =
+              If(
+                  NameCombobox_3.Selected.EmployeeLevel = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).EmployeeLevel,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).EmployeeLevel
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =858
+            Y: =433
+      - NameInput_9:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =//If(!IsBlank(NameCombobox_3.Selected),LookUp(EmployeeInfo,EmpEngName=NameCombobox_3.Selected.EmpEngName).Title)
+              /*If(
+                  !IsBlank(NameCombobox_3.Selected) && NameCombobox_3.Selected.EmpEngName <> "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmpEmailTxT = NameCombobox_3.Selected.Mail
+                  ).EmpEngName
+              )*/
+              If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).EmpEngName,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).EmpEngName
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            Height: =42
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: |-
+              =If(
+                  viewEmpDetails3 = true && NameCombobox_3.Selected.EmpEngName = "Other",
+                  true,
+                  false
+              )
+            Width: =463
+            X: =715
+            Y: =159
+      - Label3_48:
+          Control: Label@2.5.1
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              ="Business Area: "
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            Width: =132
+            X: =129
+            Y: =433
+      - SubAreaInput_6:
+          Control: Classic/TextInput@2.3.2
+          Group: EmployeeDetailsGroup_3
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: |-
+              =
+              If(
+                  NameCombobox_3.Selected.SubArea = "Other",
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = CodeInput_5.Text
+                  ).SubArea,
+                  LookUp(
+                      EmployeeInfo,
+                      EmployeeCode = NameCombobox_3.Selected.EmployeeCode
+                  ).SubArea
+              )
+            DisplayMode: |-
+              =If(
+                  NameCombobox_3.Selected.EmpEngName = "Other",
+                  DisplayMode.Edit,
+                  DisplayMode.View
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            Visible: =If(viewEmpDetails3 = true,true,false)
+            X: =279
+            Y: =433

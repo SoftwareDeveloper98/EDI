@@ -1,0 +1,12 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: "=Set(\n    varspinner,\n    false\n);\nSet(\n    varUserEmail,\n    //\"inspector1@contoso.com\"\n    //\"inspector2@contoso.com\"\n    //\"inspector3@contoso.com\"\n    //\"inspector4@contoso.com\"\n    //\"inspector5@contoso.com\"\n//\"inspector6@contoso.com\"\nUser().Email\n);\n \nLoadData(\n    SBDevices,\n    \"SBDevices\",\n    true\n);\nLoadData(\n    SBDevicesAnswersCollectionList,\n    \"SBDevicesAnswersCollectionList\",\n    true\n);\nLoadData(\n    SBAnswersCollectionList,\n    \"SBAnswersCollectionList\",\n    true\n);\nLoadData(\n    SBquestionCollectionList,\n    \"SBquestionCollectionList\",\n    true\n);\nLoadData(\n    SBshiftCollectionList,\n    \"SBshiftCollectionList\",\n    true\n);\nLoadData(\n    User_locations,\n    \"User_locations\",\n    true\n);\nSet(\n    User_location,\n    Last(User_locations).value\n);\n"
+    Theme: =PowerAppsTheme

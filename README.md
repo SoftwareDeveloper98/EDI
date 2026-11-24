@@ -1,0 +1,87 @@
+# Enterprise Power Platform Solutions
+
+![Teal & Graphite design system](docs/assets/design-system.png)
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
+[![Power Platform](https://img.shields.io/badge/Power%20Platform-canvas%20apps-0B4F4A)](https://learn.microsoft.com/power-apps/maker/canvas-apps/)
+[![Solutions](https://img.shields.io/badge/Dataverse%20solutions-8-3E4C59)](#applications)
+[![Connectors](https://img.shields.io/badge/connectors-standard%20only-2E7D32)](#architecture)
+
+Eight Microsoft Power Platform canvas apps, packaged as importable **Dataverse solutions**, for HR self-service,
+equipment maintenance traceability and workplace safety inspection. Every app shares one design system, runs on
+standard Microsoft 365 connectors, and ships with its full Power Fx source for review and CI/CD.
+
+## Highlights
+
+* **Eight ready-to-import solutions** covering HR letters, employee loans, maintenance checklists and safety inspections.
+* **No premium licensing**: SharePoint Online, Office 365 Users, Office 365 Groups and Power Automate only.
+* **One design system**: a single token file drives colours across all apps ([details](docs/DESIGN_SYSTEM.md)).
+* **Source-controlled**: unpacked Power Fx YAML under `src/`, line endings normalised, diffs reviewable.
+* **Guarded by CI**: palette drift, package integrity and placeholder hygiene are checked on every push.
+* **Neutral branding**: generated artwork only; bring your own identity in your tenant ([guide](docs/BRANDING.md)).
+
+## Applications
+
+| Solution package | Description |
+|---|---|
+| [`HRLetterSelfService`](solutions/HRLetterSelfService_1_1_0_0.zip) | Employee HR letter generation, legal review and request management portal. Includes 3 cloud flows. |
+| [`EmployeeLoanRequest`](solutions/EmployeeLoanRequest_1_1_0_0.zip) | Loan application with a multi-tier approval matrix (Manager, HR, Finance, CEO) and CSV export. Includes 2 cloud flows. |
+| [`MaintenanceTraceabilityMobileApp`](solutions/MaintenanceTraceabilityMobileApp_1_1_0_0.zip) | Field app for equipment checklists, shift handovers and device inspection logging. |
+| [`MaintenanceTraceabilityWebPortal`](solutions/MaintenanceTraceabilityWebPortal_1_1_0_0.zip) | Web console for equipment monitoring, checklist answers and role-based access control. |
+| [`MaintenanceTraceabilityArabicEdition`](solutions/MaintenanceTraceabilityArabicEdition_1_1_0_0.zip) | Arabic, right-to-left edition of the maintenance and fire-safety inspection app. |
+| [`SafetyInspectionMobileApp`](solutions/SafetyInspectionMobileApp_1_1_0_0.zip) | Hazard logging, shift evaluations and batch answer upload. Includes 1 cloud flow. |
+| [`SafetyBarriersAdminPortal`](solutions/SafetyBarriersAdminPortal_1_1_0_0.zip) | Oversight console for safety-barrier configuration, compliance auditing and status tracking. |
+| [`SafetyBarriersInspectionApp`](solutions/SafetyBarriersInspectionApp_1_1_0_0.zip) | Mobile inspection app with barcode/QR scanning for barrier verification and field tests. |
+
+All packages are unmanaged solutions, version `1.1.0.0`.
+
+## Quick start
+
+1. Open the [Power Apps maker portal](https://make.powerapps.com) and choose your **development** environment.
+2. Go to **Solutions**, select **Import solution**, and pick a package from [`solutions/`](solutions).
+3. Create or select connections for SharePoint (and Office 365 Users / Groups where requested).
+4. Follow [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) to point the apps at your SharePoint sites, lists and security groups.
+
+Prefer the command line? See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for `pac` instructions.
+
+## Architecture
+
+| Connector | Purpose |
+|---|---|
+| SharePoint Online (`shared_sharepointonline`) | Transactional data, attachments and registries |
+| Office 365 Users (`shared_office365users`) | Profile enrichment, manager lookups, organisational hierarchy |
+| Office 365 Groups (`shared_office365groups`) | Role-based access control and administrator consoles |
+| Power Automate (`shared_logicflows`) | Cloud flows triggered from the apps, with no HTTP or third-party premium actions |
+
+Everything is cloud-native Microsoft 365: no on-premises data gateway and no premium SQL or HTTP actions.
+
+## Repository layout
+
+```text
+.
+├── solutions/    Importable Dataverse solution packages (one per app)
+├── src/          Unpacked canvas-app source: Power Fx YAML, manifests, assets
+├── design/       tokens.json, the single source of truth for colour
+├── docs/         Configuration, deployment, design system, branding, development
+├── scripts/      retheme.py, validate_repo.py, generate_palette_preview.py
+└── .github/      CI workflow, issue and pull-request templates
+```
+
+## Documentation
+
+| Guide | What it covers |
+|---|---|
+| [Configuration](docs/CONFIGURATION.md) | SharePoint sites and lists, security groups, test personas |
+| [Deployment](docs/DEPLOYMENT.md) | Importing with the maker portal or `pac` |
+| [Design system](docs/DESIGN_SYSTEM.md) | Tokens, contrast, typography, usage rules, retheming |
+| [Branding](docs/BRANDING.md) | Image resources and applying your own identity |
+| [Development](docs/DEVELOPMENT.md) | Source layout, repacking, validation, release checklist |
+
+## Contributing
+
+Contributions are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md)
+first. To report a vulnerability, follow [`SECURITY.md`](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

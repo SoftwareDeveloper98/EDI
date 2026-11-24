@@ -1,0 +1,95 @@
+﻿"'Welcome Screen' As screen":
+    OnVisible: |-
+        =Set(DevID,"0");
+        Refresh('Sample List');
+
+    Image1 As image:
+        Height: =320
+        Image: =App_Primary_Icon
+        Width: =320
+        X: =156
+        Y: =118
+        ZIndex: =1
+
+    Label1 As label:
+        Align: =Align.Center
+        Color: =RGBA(227, 154, 18, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =25
+        Text: ="نظام متابعة صيانة"
+        Width: =560
+        X: =36
+        Y: =613
+        ZIndex: =2
+
+    Button1 As button:
+        Color: =RGBA(15, 118, 110, 1)
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =70
+        HoverFill: =Self.Color
+        OnSelect: =Navigate(Dashboard);
+        Size: =24
+        Text: ="منصه العمل"
+        Width: =280
+        X: =36
+        Y: =730
+        ZIndex: =3
+
+    BarcodeScanner1 As barcodeScanner:
+        Color: =RGBA(15, 118, 110, 1)
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =70
+        HoverFill: =Self.Color
+        OnScan: |-
+            =If(IsEmpty(Filter('Sample List',BarcodeScanner1.Value = 'Device ID')),
+            
+            Notify("برجاء استخدام باركود صحيح",NotificationType.Error),Set(DevID,BarcodeScanner1.Value);
+            Navigate('Main Information'););
+        Size: =24
+        Text: ="مسح باركود"
+        Width: =280
+        X: =327
+        Y: =730
+        ZIndex: =4
+
+    Label1_1 As label:
+        Align: =Align.Center
+        Color: =RGBA(227, 154, 18, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =25
+        Text: ="اهلا بك"
+        Width: =560
+        X: =36
+        Y: =438
+        ZIndex: =5
+
+    Label1_2 As label:
+        Align: =Align.Center
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =40
+        Text: =User().FullName
+        Width: =560
+        X: =36
+        Y: =525
+        ZIndex: =6
+
+    Rectangle1 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =18
+        Width: =640
+        Y: =1118
+        ZIndex: =7
+
+    Rectangle1_1 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =18
+        Width: =640
+        ZIndex: =8
+

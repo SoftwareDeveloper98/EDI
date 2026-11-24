@@ -1,0 +1,379 @@
+﻿Dashboard As screen:
+
+    Rectangle3_3 As rectangle:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =30
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =1106
+        Width: =610
+        X: =15
+        Y: =15
+        ZIndex: =4
+
+    Image1_7 As image:
+        Height: =145
+        Image: ='Platform Logo'
+        Width: =149
+        X: =35
+        Y: =15
+        ZIndex: =6
+
+    Group8_1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =7
+
+        Button1_7 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(244, 247, 248, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =299
+            X: =341
+            Y: =25
+            ZIndex: =5
+
+        Rectangle2_9 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            Width: =75
+            X: =565
+            Y: =25
+            ZIndex: =7
+
+        Rectangle2_8 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            Width: =157
+            X: =483
+            Y: =25
+            ZIndex: =8
+
+    Image1_8 As image:
+        Height: =114
+        Image: ='App Logo'
+        Width: =284
+        X: =356
+        Y: =48
+        ZIndex: =9
+
+    Group1_1 As group:
+        Height: =5
+        Width: =5
+        X: =-150
+        Y: =25
+        ZIndex: =10
+
+        Rectangle5_1 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            X: =490
+            Y: =110
+            ZIndex: =1
+
+        Rectangle1_12 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =133
+            Width: =450
+            X: =190
+            ZIndex: =2
+
+        Button1_28 As button:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =162
+            HoverFill: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =450
+            X: =190
+            Y: =48
+            ZIndex: =3
+
+    Label3_22 As label:
+        Align: =Align.Center
+        FontWeight: =FontWeight.Semibold
+        Height: =70
+        Size: =25
+        Text: ="لم يتم البدء"
+        Width: =174
+        X: =227
+        Y: =770
+        ZIndex: =13
+
+    Label3_20 As label:
+        Align: =Align.Center
+        Color: =RGBA(46, 125, 50, 1)
+        FontWeight: =FontWeight.Semibold
+        Height: =70
+        Size: =25
+        Text: ="5"
+        Width: =134
+        X: =243
+        Y: =830
+        ZIndex: =14
+
+    Icon4 As icon.BackArrow:
+        Color: =RGBA(227, 154, 18, 1)
+        Height: =60
+        HoverColor: =RGBA(46, 125, 50, 1)
+        Icon: =Icon.BackArrow
+        OnSelect: |-
+            =Navigate(ItemsDashboard,ScreenTransition.Fade);
+            Set(varitemdashboard, "لم يتم البدء");
+        Width: =70
+        X: =109
+        Y: =800
+        ZIndex: =17
+
+    Arrow1 As arrow.backArrow:
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =78
+        OnSelect: =Back(ScreenTransition.Fade)
+        Width: =82
+        X: =54
+        Y: =1008
+        ZIndex: =18
+
+    Label3_21 As label:
+        Align: =Align.Center
+        Color: =RGBA(46, 125, 50, 1)
+        FontWeight: =FontWeight.Semibold
+        Height: =70
+        Size: =25
+        Text: ="5"
+        Width: =134
+        X: =243
+        Y: =563
+        ZIndex: =21
+
+    Icon4_1 As icon.BackArrow:
+        Color: =RGBA(227, 154, 18, 1)
+        Height: =60
+        HoverColor: =RGBA(46, 125, 50, 1)
+        Icon: =Icon.BackArrow
+        OnSelect: |-
+            =Navigate(ItemsDashboard,ScreenTransition.Fade);
+            Set(varitemdashboard, "تم الإنتهاء من");
+        Width: =70
+        X: =109
+        Y: =529
+        ZIndex: =24
+
+    Label3_23 As label:
+        Align: =Align.Center
+        FontWeight: =FontWeight.Semibold
+        Height: =70
+        Size: =25
+        Text: ="تم الإنتهاء من"
+        Width: =169
+        X: =225
+        Y: =504
+        ZIndex: =27
+
+    Group2 As group:
+        Height: =5
+        Width: =5
+        X: =-5
+        Y: =-294
+        ZIndex: =28
+
+        Button2_7 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(244, 247, 248, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =60
+            HoverFill: =
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =24
+            Text: =""
+            Width: =363
+            X: =138
+            Y: =307
+            ZIndex: =10
+
+        Button2_8 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =60
+            HoverFill: =
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =24
+            Text: =""
+            Width: =83
+            X: =417
+            Y: =307
+            ZIndex: =25
+
+        Dropdown2 As dropdown:
+            BorderColor: =RGBA(62, 76, 89, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =0
+            ChevronBackground: =RGBA(15, 118, 110, 1)
+            ChevronHoverBackground: =RGBA(15, 118, 110, 1)
+            Default: ="طفاية حريق"
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =59
+            HoverBorderColor: =RGBA(15, 118, 110, 1)
+            HoverFill: =RGBA(244, 247, 248, 1)
+            Items: =DeviceType.Device_Name
+            PressedBorderColor: =RGBA(15, 118, 110, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(244, 247, 248, 1)
+            SelectionFill: =RGBA(62, 76, 89, 1)
+            Size: =23
+            Width: =322
+            X: =160
+            Y: =308
+            ZIndex: =26
+
+    Group6 As group:
+        Height: =5
+        Width: =5
+        X: =-5
+        Y: =-294
+        ZIndex: =29
+
+        Image2_5 As image:
+            Height: =160
+            Image: =images
+            Width: =173
+            X: =377
+            Y: =752
+            ZIndex: =11
+
+        Button2_5 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =10
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =172
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Width: =427
+            X: =101
+            Y: =740
+            ZIndex: =12
+
+        Button3 As button:
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(62, 76, 89, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =172
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Width: =87
+            X: =101
+            Y: =740
+            ZIndex: =15
+
+        Rectangle10 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =173
+            Width: =43
+            X: =151
+            Y: =740
+            ZIndex: =16
+
+    Group6_1 As group:
+        Height: =5
+        Width: =5
+        X: =-5
+        Y: =-294
+        ZIndex: =30
+
+        Image2_6 As image:
+            Height: =160
+            Image: =images
+            Width: =173
+            X: =377
+            Y: =485
+            ZIndex: =19
+
+        Button2_6 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =10
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =172
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Width: =427
+            X: =101
+            Y: =473
+            ZIndex: =20
+
+        Button3_1 As button:
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(62, 76, 89, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =172
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Width: =87
+            X: =101
+            Y: =473
+            ZIndex: =22
+
+        Rectangle10_1 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =173
+            Width: =43
+            X: =151
+            Y: =473
+            ZIndex: =23
+

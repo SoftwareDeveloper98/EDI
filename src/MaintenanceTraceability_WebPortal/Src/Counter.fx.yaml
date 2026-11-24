@@ -1,0 +1,1312 @@
+﻿Counter As screen:
+    LoadingSpinner: =LoadingSpinner.Data
+    OnVisible: |-
+        = 
+         ClearCollect(ListAnswer,{Device_Number:"",Shift_ID:"",Shift_ID_x003a_End:"",Shift_ID_x003a_Start:"",Device_Type:"",Device_Type_x003a_Device_Name:"",Month:"",Device_Type_x003a_Traceability_T:"",Created_Date:""});
+         
+        
+        Clear(ListAnswer);
+         
+        Set(VarSpin, false)
+         
+
+    Image1_19 As image:
+        Height: =123
+        Image: ='Platform Logo'
+        Width: =144
+        X: =38
+        ZIndex: =6
+
+    Image1_13 As image:
+        Height: =108
+        Image: ='App Logo'
+        Width: =393
+        X: =973
+        Y: =16
+        ZIndex: =12
+
+    Arrow1_4 As arrow.backArrow:
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =60
+        OnSelect: =Back(ScreenTransition.Fade)
+        Width: =60
+        X: =12
+        Y: =690
+        ZIndex: =13
+
+    Group7_5 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =25
+        ZIndex: =13
+
+        Rectangle2_35 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =49
+            Width: =239
+            X: =1127
+            Y: =75
+            ZIndex: =7
+
+        Button1_13 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =106
+            HoverFill: =RGBA(244, 247, 248, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =466
+            X: =897
+            Y: =18
+            ZIndex: =8
+
+        Rectangle2_34 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =61
+            Width: =155
+            X: =1174
+            Y: =44
+            ZIndex: =9
+
+        Rectangle2_33 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =57
+            Width: =192
+            X: =1174
+            Y: =18
+            ZIndex: =10
+
+        Rectangle2_32 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =105
+            Width: =239
+            X: =1127
+            Y: =18
+            ZIndex: =11
+
+    Button1_1 As button:
+        DisabledFill: =RGBA(244, 247, 248, 1)
+        DisplayMode: =DisplayMode.Disabled
+        Height: =603
+        Text: =""
+        Width: =404
+        X: =941
+        Y: =147
+        ZIndex: =14
+
+    Label1_12 As label:
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =56
+        Size: =14
+        Text: ="Date"
+        Width: =75
+        X: =955
+        Y: =437
+        ZIndex: =15
+
+    Label1_14 As label:
+        Color: =RGBA(46, 125, 50, 1)
+        Height: =56
+        Size: =12
+        Text: ="From"
+        Width: =75
+        X: =971
+        Y: =470
+        ZIndex: =16
+
+    Group1_6 As group:
+        Height: =5
+        Width: =5
+        X: =-150
+        Y: =25
+        ZIndex: =16
+
+        Rectangle5_5 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =61
+            Width: =358
+            X: =1008
+            Y: =77
+            ZIndex: =3
+
+        Rectangle1_16 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =82
+            Width: =1147
+            X: =219
+            ZIndex: =4
+
+        Button1_36 As button:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(62, 76, 89, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =100
+            HoverBorderColor: =RGBA(62, 76, 89, 1)
+            HoverFill: =RGBA(62, 76, 89, 1)
+            PressedFill: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =1146
+            X: =219
+            Y: =38
+            ZIndex: =5
+
+    Label1_10 As label:
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =34
+        Size: =14
+        Text: ="Device Type"
+        Width: =127
+        X: =956
+        Y: =276
+        ZIndex: =17
+
+    Button1_18 As button:
+        BorderThickness: =0
+        DisabledFill: =RGBA(255, 255, 255, 1)
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =38
+        Text: =""
+        Width: =402
+        X: =942
+        Y: =148
+        ZIndex: =21
+
+    Label1_6 As label:
+        Align: =Align.Center
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =34
+        Size: =15
+        Text: ="Filter"
+        Width: =127
+        X: =1079
+        Y: =151
+        ZIndex: =22
+
+    Label1_9 As label:
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =30
+        Size: =14
+        Text: ="checklist status"
+        Width: =179
+        X: =955
+        Y: =211
+        ZIndex: =23
+
+    Radio2_1 As radio:
+        BorderStyle: =BorderStyle.None
+        Default: =""
+        Height: =51
+        HoverColor: =RGBA(31, 41, 51, 1)
+        Items: |
+            =["الكل","تم الإنتهاء منها", "لم يتم الأنتهاء منها"]
+        Layout: =Layout.Horizontal
+        PressedColor: =RGBA(227, 154, 18, 1)
+        RadioBorderColor: =RGBA(62, 76, 89, 1)
+        RadioSelectionFill: =RGBA(227, 154, 18, 1)
+        RadioSize: =30
+        Width: =389
+        X: =956
+        Y: =225
+        ZIndex: =24
+
+    Traceability_1 As label:
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =30
+        Size: =14
+        Text: ="Traceability Type"
+        Visible: =false
+        Width: =179
+        X: =1003
+        Y: =644
+        ZIndex: =25
+
+    Label1_11 As label:
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =14
+        Text: ="Shift"
+        Width: =179
+        X: =956
+        Y: =360
+        ZIndex: =35
+
+    Label1_13 As label:
+        Color: =RGBA(46, 125, 50, 1)
+        Height: =56
+        Size: =12
+        Text: ="To"
+        Width: =75
+        X: =1148
+        Y: =466
+        ZIndex: =36
+
+    Button2_1 As button:
+        Fill: =RGBA(15, 118, 110, 1)
+        HoverFill: =RGBA(46, 125, 50, 1)
+        OnSelect: |-
+            =Set(
+                VarSpin,
+                true
+            );
+            If(
+                TextInput2_5.Text = "",
+                Clear(ListAnswer);
+                Clear(ListAnswerNotDone);
+                Notify("Please enter a plant"),
+                If(
+                    Radio2_1.SelectedText.Value = "تم الإنتهاء منها",
+                    ClearCollect(
+                        ListAnswer1,
+                        Filter(
+                            'Device Checklist answers',
+                            If(
+                                !IsBlank(Dropdown2_3.SelectedText.Value),
+                                Value(Device_Type.Value) = Value(
+                                    LookUp(
+                                        'Device Type',
+                                        Device_Name = Dropdown2_3.SelectedText.Value,
+                                        Device_ID
+                                    )
+                                ),
+                                Value(Device_Type.Value) > 0
+                            ) && ((Value(Shift_ID.Value) = Value(
+                                LookUp(
+                                    'Shift List',
+                                    Start = Dropdown2_4.SelectedText.Value,
+                                    ID
+                                )
+                            ) && Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate && Value(Device_Type.Value) = 3) || ((Value(Month) = Value(
+                                Text(
+                                    DatePicker1_3.SelectedDate,
+                                    "[$-en-US]mm"
+                                )
+                            ) || Value(Month) = Value(
+                                Text(
+                                    DatePicker1_4.SelectedDate,
+                                    "[$-en-US]mm"
+                                )
+                            )) && (Value(Device_Type.Value) = 1 || Value(Device_Type.Value) = 2))) 
+                            //&& Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate 
+            && (TextInput2_3.Text in Device_Number.Value && TextInput2_5.Text in Text('Device_Number:Plant'.Value) && TextInput2_4.Text in 'Device_Number:Barcode'.Value)
+                        )
+                    );
+                    Clear(ListAnswer);
+                    ForAll(
+                        ListAnswer1,
+                        If(
+                            CountRows(
+                                Filter(
+                                    ListAnswer,
+                                    Device_Number = Text(ListAnswer1[@Device_Number].Value) && (Shift_ID = Text(ListAnswer1[@Shift_ID].Value) || Month = Text(ListAnswer1[@Month])) && Created_Date = Text(ListAnswer1[@Created_Date])
+                                )
+                            ) = 0,
+                            Collect(
+                                ListAnswer,
+                                {
+                                    Device_Number: Text(ListAnswer1[@Device_Number].Value),
+                                    Shift_ID: Text(ListAnswer1[@Shift_ID].Value),
+                                    Shift_ID_x003a_End: Text(ListAnswer1[@'Shift_ID:End'].Value),
+                                    Shift_ID_x003a_Start: Text(ListAnswer1[@'Shift_ID:Start'].Value),
+                                    Device_Type: Text(ListAnswer1[@Device_Type].Value),
+                                    Device_Type_x003a_Device_Name: Text(ListAnswer1[@'Device_Type:Device_Name'].Value),
+                                    Month: Text(ListAnswer1[@Month]),
+                                    Device_Type_x003a_Traceability_T: Text(ListAnswer1[@'Device_Type:Traceability_Type'].Value),
+                                    Created_Date: Text(ListAnswer1[@Created_Date])
+                                }
+                            )
+                        )
+                    );
+                    ,
+                    Radio2_1.SelectedText.Value = "لم يتم الأنتهاء منها",//لم يتم الانتهاء منها
+                    Clear(ListAnswerNotDone);
+                    ClearCollect(
+                        ListAnswerNotDone,
+                        Filter(
+                            'Devices list',
+                            If(
+                                !IsBlank(Dropdown2_3.SelectedText.Value),
+                                Value(Device_Type.Value) = Value(
+                                    LookUp(
+                                        'Device Type',
+                                        Device_Name = Dropdown2_3.SelectedText.Value,
+                                        Device_ID
+                                    )
+                                ),
+                                Value(Device_Type.Value) > 0
+                            ) 
+                            && (TextInput2_3.Text in Text('Device Number') 
+                            && TextInput2_5.Text in Text(Plant) 
+                            && TextInput2_4.Text in Text(Barcode)) && Not(
+                                ID in Distinct(
+                                        Filter(
+                            'Device Checklist answers',
+                            If(
+                                !IsBlank(Dropdown2_3.SelectedText.Value),
+                                Value(Device_Type.Value) = Value(
+                                    LookUp(
+                                        'Device Type',
+                                        Device_Name = Dropdown2_3.SelectedText.Value,
+                                        Device_ID
+                                    )
+                                ),
+                                Value(Device_Type.Value) > 0
+                            ) && ((Value(Shift_ID.Value) = Value(
+                                LookUp(
+                                    'Shift List',
+                                    Start = Dropdown2_4.SelectedText.Value,
+                                    ID
+                                )
+                            ) && Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate && Value(Device_Type.Value) = 3) || ((Value(Month) = Value(
+                                Text(
+                                    DatePicker1_3.SelectedDate,
+                                    "[$-en-US]mm"
+                                )
+                            ) || Value(Month) = Value(
+                                Text(
+                                    DatePicker1_4.SelectedDate,
+                                    "[$-en-US]mm"
+                                )
+                            )) && (Value(Device_Type.Value) = 1 || Value(Device_Type.Value) = 2))) 
+                            //&& Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate 
+            && (TextInput2_3.Text in Device_Number.Value && TextInput2_5.Text in Text('Device_Number:Plant'.Value) && TextInput2_4.Text in 'Device_Number:Barcode'.Value)
+                        ),
+                                    Device_Number.Value
+                                )
+                            )
+                        )
+                    ),
+                    Clear(ListAnswerNotDone);
+                    ClearCollect(
+                        ListAnswerNotDone,
+                        Filter(
+                            'Devices list',
+                            If(
+                                !IsBlank(Dropdown2_3.SelectedText.Value),
+                                Value(Device_Type.Value) = Value(
+                                    LookUp(
+                                        'Device Type',
+                                        Device_Name = Dropdown2_3.SelectedText.Value,
+                                        Device_ID
+                                    )
+                                ),
+                                Value(Device_Type.Value) > 0
+                            ) && (TextInput2_3.Text in Text('Device Number') && TextInput2_5.Text in Text(Plant) && TextInput2_4.Text in Text(Barcode)) && Not(
+                                ID in Distinct(
+                                    Filter(
+                                        'Device Checklist answers',
+                                        If(
+                                            !IsBlank(Dropdown2_3.SelectedText.Value),
+                                            Value(Device_Type.Value) = Value(
+                                                LookUp(
+                                                    'Device Type',
+                                                    Device_Name = Dropdown2_3.SelectedText.Value,
+                                                    Device_ID
+                                                )
+                                            ),
+                                            Value(Device_Type.Value) > 0
+                                        ) && ((Value(Shift_ID.Value) = Value(
+                                            LookUp(
+                                                'Shift List',
+                                                Start = Dropdown2_4.SelectedText.Value,
+                                                ID
+                                            )
+                                        ) && Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate && Value(Device_Type.Value) = 3) || ((Value(Month) = Value(
+                                            Text(
+                                                DatePicker1_3.SelectedDate,
+                                                "[$-en-US]mm"
+                                            )
+                                        ) || Value(Month) = Value(
+                                            Text(
+                                                DatePicker1_4.SelectedDate,
+                                                "[$-en-US]mm"
+                                            )
+                                        )) && (Value(Device_Type.Value) = 1 || Value(Device_Type.Value) = 2))) 
+                                        //&& Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate 
+            && (TextInput2_3.Text in Device_Number.Value && TextInput2_5.Text in Text('Device_Number:Plant'.Value) && TextInput2_4.Text in 'Device_Number:Barcode'.Value)
+                                    ),
+                                    Device_Number.Value
+                                )
+                            )
+                        )
+                    );
+                    ClearCollect(
+                        ListAnswer1,
+                        Filter(
+                            'Device Checklist answers',
+                            If(
+                                !IsBlank(Dropdown2_3.SelectedText.Value),
+                                Value(Device_Type.Value) = Value(
+                                    LookUp(
+                                        'Device Type',
+                                        Device_Name = Dropdown2_3.SelectedText.Value,
+                                        Device_ID
+                                    )
+                                ),
+                                Value(Device_Type.Value) > 0
+                            ) && ((Value(Shift_ID.Value) = Value(
+                                LookUp(
+                                    'Shift List',
+                                    Start = Dropdown2_4.SelectedText.Value,
+                                    ID
+                                )
+                            ) && Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate && Value(Device_Type.Value) = 3) || ((Value(Month) = Value(
+                                Text(
+                                    DatePicker1_3.SelectedDate,
+                                    "[$-en-US]mm"
+                                )
+                            ) || Value(Month) = Value(
+                                Text(
+                                    DatePicker1_4.SelectedDate,
+                                    "[$-en-US]mm"
+                                )
+                            )) && (Value(Device_Type.Value) = 1 || Value(Device_Type.Value) = 2))) 
+                            //&& Created_Date >= DatePicker1_3.SelectedDate && Created_Date <= DatePicker1_4.SelectedDate 
+            && (TextInput2_3.Text in Device_Number.Value && TextInput2_5.Text in Text('Device_Number:Plant'.Value) && TextInput2_4.Text in 'Device_Number:Barcode'.Value)
+                        )
+                    );
+                    Clear(ListAnswer);
+                    ForAll(
+                        ListAnswer1,
+                        If(
+                            CountRows(
+                                Filter(
+                                    ListAnswer,
+                                    Device_Number = Text(ListAnswer1[@Device_Number].Value) && (Shift_ID = Text(ListAnswer1[@Shift_ID].Value) || Month = Text(ListAnswer1[@Month])) && Created_Date = Text(ListAnswer1[@Created_Date])
+                                )
+                            ) = 0,
+                            Collect(
+                                ListAnswer,
+                                {
+                                    Device_Number: Text(ListAnswer1[@Device_Number].Value),
+                                    Shift_ID: Text(ListAnswer1[@Shift_ID].Value),
+                                    Shift_ID_x003a_End: Text(ListAnswer1[@'Shift_ID:End'].Value),
+                                    Shift_ID_x003a_Start: Text(ListAnswer1[@'Shift_ID:Start'].Value),
+                                    Device_Type: Text(ListAnswer1[@Device_Type].Value),
+                                    Device_Type_x003a_Device_Name: Text(ListAnswer1[@'Device_Type:Device_Name'].Value),
+                                    Month: Text(ListAnswer1[@Month]),
+                                    Device_Type_x003a_Traceability_T: Text(ListAnswer1[@'Device_Type:Traceability_Type'].Value),
+                                    Created_Date: Text(ListAnswer1[@Created_Date])
+                                }
+                            )
+                        )
+                    );
+                )
+            );
+            Set(
+                VarSpin,
+                false
+            );
+            Set(
+                VarCounter,
+                Dropdown2_3.SelectedText.Value
+            );
+            Set(
+                varStatus,
+                Radio2_1.Selected.Value
+            );
+            //CountRows (ListAnswerNotDone)
+        RadiusBottomLeft: =50
+        RadiusBottomRight: =50
+        RadiusTopLeft: =50
+        RadiusTopRight: =50
+        Text: ="بحث"
+        X: =1062
+        Y: =697
+        ZIndex: =41
+
+    Button4_7 As button:
+        DisabledBorderColor: =RGBA(15, 118, 110, 1)
+        DisabledFill: =RGBA(255, 255, 255, 1)
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =33
+        HoverFill: =
+        OnSelect: =
+        PressedFill: =
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =24
+        Text: =""
+        Width: =170
+        X: =966
+        Y: =597
+        ZIndex: =42
+
+    Group1_5 As group:
+        Height: =5
+        Width: =5
+        X: =20
+        Y: =20
+        ZIndex: =42
+
+        Button1_21 As button:
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =31
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Text: =""
+            Width: =155
+            X: =970
+            Y: =514
+            ZIndex: =29
+
+        Button2_15 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =31
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Width: =44
+            X: =1085
+            Y: =515
+            ZIndex: =30
+
+        DatePicker1_3 As datepicker:
+            BorderColor: =RGBA(62, 76, 89, 1)
+            BorderStyle: =BorderStyle.None
+            CalendarHeaderFill: =RGBA(13, 132, 120, 1)
+            Height: =33
+            HoverDateFill: =RGBA(203, 210, 217, 1)
+            IconBackground: =RGBA(15, 118, 110, 1)
+            SelectedDateFill: =RGBA(13, 132, 120, 1)
+            Size: =11
+            Width: =133
+            X: =982
+            Y: =514
+            ZIndex: =31
+
+    Group6_1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =42
+
+        Button1_20 As button:
+            BorderStyle: =BorderStyle.None
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            DisabledFill: |-
+                =
+                
+                If(Dropdown2_3.Selected.Value="Fire Pumps",RGBA(255, 255, 255, 1),RGBA(244, 247, 248, 1))
+            DisplayMode: =DisplayMode.Disabled
+            Height: =33
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Text: =""
+            Width: =340
+            X: =971
+            Y: =403
+            ZIndex: =37
+
+        Button2_14 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            Color: |
+                =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =If(Dropdown2_3.Selected.Value="Fire Pumps",RGBA(15, 118, 110, 1),RGBA(203, 210, 217, 1))
+            DisabledColor: |
+                =RGBA(203, 210, 217, 1)
+            DisabledFill: =If(Dropdown2_3.Selected.Value="Fire Pumps",RGBA(15, 118, 110, 1),RGBA(203, 210, 217, 1))
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =31
+            HoverFill: =
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =24
+            Text: =""
+            Width: =35
+            X: =1274
+            Y: =404
+            ZIndex: =38
+
+        Dropdown2_4 As dropdown:
+            BorderColor: =RGBA(62, 76, 89, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =0
+            ChevronBackground: =RGBA(15, 118, 110, 1)
+            ChevronHoverBackground: =RGBA(15, 118, 110, 1)
+            Default: ="طفاية حريق"
+            DisplayMode: =If(Dropdown2_3.Selected.Value="Fire Pumps",DisplayMode.Edit,DisplayMode.Disabled)
+            Height: =33
+            HoverBorderColor: =RGBA(15, 118, 110, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            Items: |-
+                =//["12:00 AM","8:00 AM","5:00 PM"]
+                'Shift List'
+            PressedBorderColor: =RGBA(15, 118, 110, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(62, 76, 89, 1)
+            Size: =12
+            Width: =307
+            X: =987
+            Y: =403
+            ZIndex: =39
+
+    TextInput2_3 As text:
+        BorderStyle: =BorderStyle.None
+        Default: =""
+        DisabledFill: =RGBA(0, 0, 0, 0)
+        Height: =31
+        HintText: ="Device Number"
+        HoverFill: =RGBA(0, 0, 0, 0)
+        PressedFill: =
+        Size: =12
+        Width: =149
+        X: =974
+        Y: =598
+        ZIndex: =43
+
+    Button4_9 As button:
+        Color: |-
+            =//RGBA(255, 255, 255, 1)
+            If( AppUserAdmin=true,RGBA(244, 247, 248, 1),RGBA(255, 255, 255, 1))
+        DisabledBorderColor: =RGBA(15, 118, 110, 1)
+        DisabledFill: =If(AppUserAdmin=true,RGBA(244, 247, 248, 1),RGBA(255, 255, 255, 1))
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =33
+        HoverFill: =
+        OnSelect: =
+        PressedFill: =
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =24
+        Text: =""
+        Width: =170
+        X: =1055
+        Y: =639
+        ZIndex: =44
+
+    TextInput2_5 As text:
+        BorderStyle: =BorderStyle.None
+        Default: =If(AppUserAdmin=true,UserLocation)
+        DisplayMode: =If(AppUserAdmin=true,DisplayMode.Disabled,DisplayMode.Edit)
+        Height: =31
+        HintText: ="Plant"
+        HoverFill: =RGBA(0, 0, 0, 0)
+        PressedFill: =
+        Size: =12
+        Width: =140
+        X: =1069
+        Y: =640
+        ZIndex: =45
+
+    Label1_18 As label:
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =56
+        Size: =14
+        Text: ="Search"
+        Width: =75
+        X: =959
+        Y: =545
+        ZIndex: =46
+
+    Button4_8 As button:
+        DisabledBorderColor: =RGBA(15, 118, 110, 1)
+        DisabledFill: =RGBA(255, 255, 255, 1)
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =33
+        HoverFill: =
+        OnSelect: =
+        PressedFill: =
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =24
+        Text: =""
+        Width: =170
+        X: =1141
+        Y: =597
+        ZIndex: =47
+
+    TextInput2_4 As text:
+        BorderStyle: =BorderStyle.None
+        Default: =""
+        DisabledFill: =RGBA(0, 0, 0, 0)
+        Height: =31
+        HintText: ="Barcode"
+        HoverFill: =RGBA(0, 0, 0, 0)
+        PressedFill: =
+        Size: =12
+        Width: =147
+        X: =1151
+        Y: =598
+        ZIndex: =48
+
+    Traceabilitytype_1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =49
+
+        Button1_23 As button:
+            BorderStyle: =BorderStyle.None
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =35
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Text: =""
+            Visible: =false
+            Width: =304
+            X: =1023
+            Y: =682
+            ZIndex: =26
+
+        Button2_17 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =33
+            HoverFill: =
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =24
+            Text: =""
+            Visible: =false
+            Width: =32
+            X: =1293
+            Y: =683
+            ZIndex: =27
+
+        Dropdown2_5 As dropdown:
+            BorderColor: =RGBA(62, 76, 89, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =0
+            ChevronBackground: =RGBA(15, 118, 110, 1)
+            ChevronHoverBackground: =RGBA(15, 118, 110, 1)
+            Default: ="طفاية حريق"
+            Height: =35
+            HoverBorderColor: =RGBA(15, 118, 110, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            Items: =["Monthly","Shift Base"]
+            PressedBorderColor: =RGBA(15, 118, 110, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(62, 76, 89, 1)
+            Size: =12
+            Visible: =false
+            Width: =275
+            X: =1038
+            Y: =682
+            ZIndex: =28
+
+    Group4_1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =49
+
+        Button1_22 As button:
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =31
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Text: =""
+            Width: =155
+            X: =1151
+            Y: =515
+            ZIndex: =32
+
+        Button2_16 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =31
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Width: =44
+            X: =1266
+            Y: =515
+            ZIndex: =33
+
+        DatePicker1_4 As datepicker:
+            BorderColor: =RGBA(62, 76, 89, 1)
+            BorderStyle: =BorderStyle.None
+            CalendarHeaderFill: =RGBA(13, 132, 120, 1)
+            Height: =33
+            HoverDateFill: =RGBA(203, 210, 217, 1)
+            IconBackground: =RGBA(15, 118, 110, 1)
+            SelectedDateFill: =RGBA(13, 132, 120, 1)
+            Size: =11
+            Width: =133
+            X: =1163
+            Y: =514
+            ZIndex: =34
+
+    Group5_1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =49
+
+        Button1_19 As button:
+            BorderStyle: =BorderStyle.None
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Height: =35
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Text: =""
+            Width: =340
+            X: =968
+            Y: =319
+            ZIndex: =18
+
+        Button2_10 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(15, 118, 110, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =33
+            HoverFill: =
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =24
+            Text: =""
+            Width: =36
+            X: =1271
+            Y: =320
+            ZIndex: =19
+
+        Dropdown2_3 As dropdown:
+            BorderColor: =RGBA(62, 76, 89, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =0
+            ChevronBackground: =RGBA(15, 118, 110, 1)
+            ChevronHoverBackground: =RGBA(15, 118, 110, 1)
+            Default: =
+            Height: =35
+            HoverBorderColor: =RGBA(15, 118, 110, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            Items: |-
+                =//'Device Type'
+                ["","Firefighting Extinguishers","Fire Boxes","Fire Pumps"]
+            PressedBorderColor: =RGBA(15, 118, 110, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(62, 76, 89, 1)
+            Width: =307
+            X: =984
+            Y: =319
+            ZIndex: =20
+
+    Group7 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =62
+
+        Image2_6 As image:
+            Height: =113
+            Image: =images
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+            Width: =261
+            Y: =192
+            ZIndex: =1
+
+        Button2_6 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =10
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =122
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+            Width: =858
+            X: =38
+            Y: =181
+            ZIndex: =2
+
+        Label8 As label:
+            Align: =Align.Center
+            FontWeight: =FontWeight.Semibold
+            Height: =45
+            Size: =20
+            Text: ="Firefighting Extinguishers"
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+            Width: =481
+            X: =226
+            Y: =186
+            ZIndex: =49
+
+        Label3_21 As label:
+            Align: =Align.Center
+            Color: =RGBA(46, 125, 50, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Size: =25
+            Text: =CountRows(Filter(ListAnswer,Device_Type_x003a_Device_Name="Firefighting Extinguishers"))
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="تم الإنتهاء منها",true,false)
+            Width: =124
+            X: =596
+            Y: =251
+            ZIndex: =50
+
+        Label9 As label:
+            Align: =Align.Right
+            Height: =31
+            Size: =22
+            Text: ="لم يتم الأنتهاء منها"
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="لم يتم الأنتهاء منها",true,false)
+            Width: =207
+            X: =347
+            Y: =250
+            ZIndex: =59
+
+        Label9_1 As label:
+            Align: =Align.Right
+            Height: =30
+            Size: =22
+            Text: =" تم الأنتهاء منها"
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="تم الإنتهاء منها",true,false)
+            Width: =196
+            X: =668
+            Y: =250
+            ZIndex: =60
+
+        Label3_24 As label:
+            Align: =Align.Center
+            Color: =RGBA(46, 125, 50, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =25
+            Text: |-
+                =CountRows(Filter(ListAnswerNotDone,'Device_Type:Device_Name'.Value="Firefighting Extinguishers"))
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Firefighting Extinguishers",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="لم يتم الأنتهاء منها",true,false)
+            Width: =124
+            X: =244
+            Y: =248
+            ZIndex: =61
+
+    Group7_6 As group:
+        Height: =5
+        Width: =5
+        X: =20
+        Y: =20
+        ZIndex: =69
+
+        Image2_7 As image:
+            Height: =113
+            Image: =images
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+            Width: =261
+            Y: =368
+            ZIndex: =62
+
+        Button2_7 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =10
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =122
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+            Width: =858
+            X: =38
+            Y: =357
+            ZIndex: =63
+
+        Label8_1 As label:
+            Align: =Align.Center
+            FontWeight: =FontWeight.Semibold
+            Height: =45
+            Size: =20
+            Text: ="Fire Boxes"
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+            Width: =481
+            X: =226
+            Y: =362
+            ZIndex: =64
+
+        Label3_22 As label:
+            Align: =Align.Center
+            Color: =RGBA(46, 125, 50, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Size: =25
+            Text: = CountRows(Filter(ListAnswer,Device_Type_x003a_Device_Name="Fire Boxes"))
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="تم الإنتهاء منها",true,false)
+            Width: =124
+            X: =596
+            Y: =427
+            ZIndex: =65
+
+        Label9_3 As label:
+            Align: =Align.Right
+            Height: =31
+            Size: =22
+            Text: ="لم يتم الأنتهاء منها"
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="لم يتم الأنتهاء منها",true,false)
+            Width: =207
+            X: =347
+            Y: =426
+            ZIndex: =66
+
+        Label9_2 As label:
+            Align: =Align.Right
+            Height: =31
+            Size: =22
+            Text: ="تم الإنتهاء منها"
+            Visible: |-
+                = 
+                If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="تم الإنتهاء منها",true,false)
+            Width: =175
+            X: =690
+            Y: =426
+            ZIndex: =67
+
+        Label3_25 As label:
+            Align: =Align.Center
+            Color: =RGBA(46, 125, 50, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =25
+            Text: |-
+                =CountRows(Filter(ListAnswerNotDone,'Device_Type:Device_Name'.Value="Fire Boxes"))
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Boxes",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="لم يتم الأنتهاء منها",true,false)
+            Width: =124
+            X: =244
+            Y: =424
+            ZIndex: =68
+
+    imgSpinner_1 As image:
+        Height: =140
+        Image: ='1496 (1)'
+        Visible: =VarSpin
+        Width: =140
+        X: =426
+        Y: =388
+        ZIndex: =76
+
+    Group7_7 As group:
+        Height: =5
+        Width: =5
+        X: =20
+        Y: =20
+        ZIndex: =76
+
+        Image2_8 As image:
+            Height: =113
+            Image: =images
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+            Width: =261
+            Y: =539
+            ZIndex: =69
+
+        Button2_18 As button:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =10
+            DisabledBorderColor: =RGBA(62, 76, 89, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =122
+            HoverFill: =
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =24
+            Text: =""
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+            Width: =858
+            X: =38
+            Y: =528
+            ZIndex: =70
+
+        Label8_2 As label:
+            Align: =Align.Center
+            FontWeight: =FontWeight.Semibold
+            Height: =45
+            Size: =20
+            Text: ="Fire Pumps"
+            Visible: =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+            Width: =481
+            X: =226
+            Y: =533
+            ZIndex: =71
+
+        Label3_23 As label:
+            Align: =Align.Center
+            Color: =RGBA(46, 125, 50, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Size: =25
+            Text: = CountRows(Filter(ListAnswer,Device_Type_x003a_Device_Name="Fire Pumps"))
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="تم الإنتهاء منها",true,false)
+            Width: =124
+            X: =596
+            Y: =598
+            ZIndex: =72
+
+        Label9_5 As label:
+            Align: =Align.Right
+            Height: =31
+            Size: =22
+            Text: ="لم يتم الأنتهاء منها"
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="لم يتم الأنتهاء منها",true,false)
+            Width: =207
+            X: =347
+            Y: =597
+            ZIndex: =73
+
+        Label9_4 As label:
+            Align: =Align.Right
+            Height: =31
+            Size: =22
+            Text: ="تم الإنتهاء منها"
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="تم الإنتهاء منها",true,false)
+            Width: =175
+            X: =690
+            Y: =597
+            ZIndex: =74
+
+        Label3_26 As label:
+            Align: =Align.Center
+            Color: =RGBA(46, 125, 50, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =25
+            Text: |
+                =CountRows(Filter(ListAnswerNotDone,'Device_Type:Device_Name'.Value="Fire Pumps"))
+            Visible: |-
+                =If(IsBlank(VarCounter)|| VarCounter="Fire Pumps",true,false)
+                &&
+                If(varStatus="الكل"|| varStatus="لم يتم الأنتهاء منها",true,false)
+            Width: =124
+            X: =244
+            Y: =595
+            ZIndex: =75
+

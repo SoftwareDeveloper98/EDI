@@ -1,0 +1,13 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    BackEnabled: =false
+    OnStart: "=Set(\r\n    OnBrowser,\r\n    IsBlank(Acceleration.X)\r\n);\r\n  \r\nIf(\r\n    Connection.Connected,\r\n    Set(\r\n        varshiftId,\r\n        Value(\r\n            LookUp(\r\n                Shifts,\r\n                TimeValue(Now()) > TimeValue(Start) && TimeValue(Now()) < TimeValue(End)\r\n            ).ID\r\n        )\r\n    );\r\n    Set(\r\n        varspinner,\r\n        false\r\n    );\r\n    Set(\r\n        User_location,  \r\n        Office365Users.UserProfile(User().Email).OfficeLocation\r\n        //Office365Users.UserProfile(\"technician1@contoso.com\").OfficeLocation\r\n          \r\n    );\r\n  \r\n    ClearCollect(\r\n        User_locations,\r\n        {value: User_location}\r\n    );\r\n    ClearData( \"User_locations\");\r\n    SaveData(\r\n        User_locations,\r\n        \"User_locations\"\r\n    );\r\n\r\n \r\n \r\n);\r\n   LoadData(\r\n        User_locations,\r\n        \"User_locations\"\r\n    );\r\n    Set(\r\n        User_location,\r\n        Last(User_locations).value\r\n    );\r\n        /*LoadData(\r\n        varshiftIds,\r\n        \"varshiftIds\"\r\n    );\r\n    Set(\r\n        varshiftId,\r\n        Last(varshiftIds).value\r\n    );*/\r\n    LoadData(\r\n        Questionslist,\r\n        \"Questionslist\",\r\n        true\r\n    );\r\n    LoadData(\r\n        Shifts,\r\n        \"Shifts\",\r\n        true\r\n    );\r\n    LoadData(\r\n        Devices,\r\n        \"Devices\",\r\n        true\r\n    );\r\n    LoadData(\r\n        DevicesAnswers,\r\n        \"DevicesAnswers\",\r\n        true\r\n    );\r\n    LoadData(\r\n        DeviceType,\r\n        \"DeviceType\",\r\n        true\r\n    );\r\n       LoadData(\r\n        DevicesAnswersList,\r\n        \"DevicesAnswersList\",\r\n        true\r\n    );\r\n  "
+    Theme: =PowerAppsTheme

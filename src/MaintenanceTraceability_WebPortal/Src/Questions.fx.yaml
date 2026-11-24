@@ -1,0 +1,383 @@
+﻿Questions As screen:
+
+    Button1_34 As button:
+        AutoDisableOnSelect: =false
+        BorderColor: =RGBA(15, 118, 110, 1)
+        BorderThickness: =3
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(62, 76, 89, 1)
+        DisabledFill: =RGBA(0, 0, 0, 0)
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =414
+        HoverFill: =RGBA(62, 76, 89, 1)
+        RadiusBottomLeft: =30
+        RadiusBottomRight: =30
+        RadiusTopLeft: =30
+        RadiusTopRight: =30
+        Size: =30
+        Text: =""
+        Width: =1273
+        X: =56
+        Y: =241
+        ZIndex: =1
+
+    "Gallery2 As gallery.'BrowseLayout_Vertical_TwoTextVariant_ver4.0'":
+        DelayItemLoading: =true
+        Height: =414
+        Items: |-
+            =Filter(Questions_1,device_type.Value=Gallery1.Selected.Device_Type)
+            /*Filter('Device Checklist answers',
+            Device_Number.Value=Gallery1.Selected.Device_Number.Value
+            && Shift_ID.Value=Gallery1.Selected.Shift_ID.Value
+            && Created_Date=Gallery1.Selected.Created_Date
+            && 'Shift_ID:Start'.Value=Gallery1.Selected.'Shift_ID:Start'.Value
+            && Device_Type.Value=Gallery1.Selected.Device_Type.Value
+            )
+            */
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TemplatePadding: =0
+        TemplateSize: =70
+        Width: =1273
+        X: =56
+        Y: =241
+        ZIndex: =2
+
+        Subtitle4 As label:
+            Align: =Align.Right
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            OnSelect: =Select(Parent)
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =17
+            Text: =ThisItem.Question
+            VerticalAlign: =VerticalAlign.Top
+            Width: =497
+            X: =749
+            Y: =20
+            ZIndex: =2
+
+        Label6 As label:
+            Align: =Align.Right
+            FontWeight: =FontWeight.Semibold
+            Height: =42
+            OnSelect: =Select(Parent)
+            Size: =18
+            Text: |-
+                =":تعليق "
+            Width: =68
+            X: =406
+            Y: =12
+            ZIndex: =4
+
+        Rectangle1_4 As rectangle:
+            Fill: =RGBA(31, 41, 51, 1)
+            Height: =1
+            Width: =1273
+            Y: =68
+            ZIndex: =5
+
+        TextInput3 As text:
+            Align: =Align.Right
+            BorderThickness: =1
+            Default: |-
+                =LookUp('Device Checklist answers',
+                Device_Number.Value=Gallery1.Selected.Device_Number
+                && Shift_ID.Value=Gallery1.Selected.Shift_ID
+                && Created_Date=Gallery1.Selected.Created_Date
+                && Device_Type.Value=Gallery1.Selected.Device_Type
+                &&'Question ID'.Value=ThisItem.ID
+                ).Comment
+            OnSelect: =Select(Parent)
+            X: =56
+            Y: =12
+            ZIndex: =8
+
+        Label3_1 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =43
+            Size: =15
+            Text: ="نعم"
+            Width: =58
+            X: =691
+            Y: =10
+            ZIndex: =9
+
+        Toggle1 As toggleSwitch:
+            BorderStyle: =BorderStyle.None
+            Default: |-
+                =LookUp('Device Checklist answers',
+                Device_Number.Value=Gallery1.Selected.Device_Number
+                && Shift_ID.Value=Gallery1.Selected.Shift_ID
+                && Created_Date=Gallery1.Selected.Created_Date
+                && 'Shift_ID:Start'.Value=Gallery1.Selected.Shift_ID_x003a_Start
+                && Device_Type.Value=Gallery1.Selected.Device_Type
+                &&'Question ID'.Value=ThisItem.ID
+                ).Answer
+            FalseFill: =RGBA(62, 76, 89, 1)
+            Height: =33
+            HoverBorderColor: =RGBA(62, 76, 89, 1)
+            PressedBorderColor: =
+            ShowLabel: =false
+            Size: =21
+            TextPosition: =TextPosition.Left
+            TrueFill: =RGBA(15, 118, 110, 1)
+            TrueHoverFill: =RGBA(15, 118, 110, 1)
+            Width: =73
+            X: =627
+            Y: =15
+            ZIndex: =10
+
+        Label3 As label:
+            Align: =Align.Center
+            Color: =RGBA(62, 76, 89, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =43
+            Size: =15
+            Text: ="لا"
+            Width: =58
+            X: =596
+            Y: =10
+            ZIndex: =11
+
+        Label4 As label:
+            OnSelect: =Select(Parent)
+            Text: =ThisItem.ID
+            Visible: =false
+            X: =40
+            Y: =30
+            ZIndex: =13
+
+    Image1_18 As image:
+        Height: =123
+        Image: ='Platform Logo'
+        Width: =144
+        X: =38
+        ZIndex: =6
+
+    Image1_12 As image:
+        Height: =108
+        Image: ='App Logo'
+        Width: =393
+        X: =973
+        Y: =16
+        ZIndex: =12
+
+    Arrow1_3 As arrow.backArrow:
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =60
+        OnSelect: =Back(ScreenTransition.Fade)
+        Width: =60
+        X: =12
+        Y: =690
+        ZIndex: =13
+
+    Group7_4 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =25
+        ZIndex: =13
+
+        Rectangle2_31 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =49
+            Width: =239
+            X: =1127
+            Y: =75
+            ZIndex: =7
+
+        Button1_10 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =106
+            HoverFill: =RGBA(244, 247, 248, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =466
+            X: =897
+            Y: =18
+            ZIndex: =8
+
+        Rectangle2_30 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =61
+            Width: =155
+            X: =1174
+            Y: =44
+            ZIndex: =9
+
+        Rectangle2_29 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =57
+            Width: =192
+            X: =1174
+            Y: =18
+            ZIndex: =10
+
+        Rectangle2_28 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =105
+            Width: =239
+            X: =1127
+            Y: =18
+            ZIndex: =11
+
+    Button1_35 As button:
+        AutoDisableOnSelect: =false
+        BorderColor: =RGBA(15, 118, 110, 1)
+        BorderThickness: =3
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(62, 76, 89, 1)
+        DisabledFill: =RGBA(0, 0, 0, 0)
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =45
+        HoverFill: =RGBA(62, 76, 89, 1)
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =30
+        Text: =""
+        Width: =1273
+        X: =56
+        Y: =161
+        ZIndex: =14
+
+    Label5_2 As label:
+        Align: =Align.Center
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =45
+        Size: =20
+        Text: =Dropdown2.SelectedText.Value
+        Width: =395
+        X: =934
+        Y: =161
+        ZIndex: =15
+
+    Label5_3 As label:
+        Align: =Align.Center
+        Color: =RGBA(227, 154, 18, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =45
+        Size: =20
+        Text: =Radio2.Selected.Value
+        Width: =251
+        X: =56
+        Y: =160
+        ZIndex: =16
+
+    Group1_4 As group:
+        Height: =5
+        Width: =5
+        X: =-150
+        Y: =25
+        ZIndex: =16
+
+        Rectangle5_4 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =61
+            Width: =358
+            X: =1008
+            Y: =77
+            ZIndex: =3
+
+        Rectangle1_15 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =82
+            Width: =1147
+            X: =219
+            ZIndex: =4
+
+        Button1_33 As button:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =100
+            HoverFill: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =1146
+            X: =219
+            Y: =38
+            ZIndex: =5
+
+    Button1_16 As button:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =5
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =55
+        HoverFill: =RGBA(46, 125, 50, 1)
+        OnSelect: |-
+            =ForAll(
+                Gallery2.AllItems,
+                Patch(
+                    'Device Checklist answers',LookUp('Device Checklist answers', Shift_ID.Value= Gallery1.Selected.Shift_ID && 'Question ID'.Value=Label4.Text &&Device_Number.Value=Gallery1.Selected.Device_Number),
+                    {
+                        Answer: Value(Toggle1.Value),
+                        Comment:TextInput3.Text
+                    }
+                )
+            )
+            
+            /*ForAll(
+                Gallery2.AllItems,
+                Patch(
+                    'Device Checklist answers',LookUp('Device Checklist answers', Device_Number.Value= Gallery1.Selected.ID),
+                    {
+                        Answer: Toggle1.Value,
+                        Comment:TextInput3.Text
+                    }
+                )
+            )*/
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =25
+        Text: ="تعديل"
+        Width: =224
+        X: =1100
+        Y: =690
+        ZIndex: =17
+
+    Label5_4 As label:
+        Align: =Align.Center
+        Color: =RGBA(227, 154, 18, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =45
+        Size: =20
+        Text: |
+            =//Gallery1.Selected.Device_Number
+            DataCardValue5
+        Width: =251
+        X: =567
+        Y: =159
+        ZIndex: =18
+

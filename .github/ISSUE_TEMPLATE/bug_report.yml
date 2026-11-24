@@ -1,0 +1,49 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - HRLetterSelfService
+        - EmployeeLoanRequest
+        - MaintenanceTraceabilityMobileApp
+        - MaintenanceTraceabilityWebPortal
+        - MaintenanceTraceabilityArabicEdition
+        - SafetyInspectionMobileApp
+        - SafetyBarriersAdminPortal
+        - SafetyBarriersInspectionApp
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Solution version
+      placeholder: "1.1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open the app\n2. Go to ...\n3. Tap ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where did it happen?
+      options: [Phone, Tablet, Desktop browser, Power Apps Studio]
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or App checker output
+      description: Remove any personal or tenant-specific data before attaching.

@@ -1,0 +1,477 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  BarcodeScanner:
+    Properties:
+      LoadingSpinnerColor: =RGBA(13, 132, 120, 1)
+      OnVisible: |+
+        =Set(
+            VarShift,
+            LookUp(
+                BarrierAdminshiftCollectionList,
+                DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())
+            )
+        );
+        ClearCollect(
+            BarrierAdminDoneDeviceId,
+            Distinct(
+                Filter(
+                    BarrierAdminDevicesAnswersCollectionList,
+                    ShiftID.Id = VarShift.ID
+                ),
+                DeviceID.Id
+            )
+        );
+    Children:
+      - Rectangle3_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderThickness: =30
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =1106
+            Width: =610
+            X: =15
+            Y: =15
+      - Icon1_9:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(95, 107, 118, 1)
+            Height: =68
+            Icon: =Icon.Sync
+            OnSelect: "=Set(\r\n    varspinner,\r\n    true\r\n);\r\nIf(\r\n    Connection.Connected <> false,\r\n    Set(\r\n        User_location,\r\n        Office365Users.UserProfile(User().Email).OfficeLocation\r\n    );\r\n    Set(\r\n        VarShift,\r\n        LookUp(\r\n            'Safety Barriers Shift List',\r\n            DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())\r\n        )\r\n    );\r\n    ForAll(\r\n        BarrierAdminAnswersCollectionList,\r\n        Patch(\r\n            'Safety barrier answers list',\r\n            Defaults('Safety barrier answers list'),\r\n            {\r\n                Answer: BarrierAdminAnswersCollectionList[@Answer],\r\n                Comment: BarrierAdminAnswersCollectionList[@Comment],\r\n                QuestionID: {\r\n                    '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                    Value: BarrierAdminAnswersCollectionList[@QuestionID].Value,\r\n                    Id: BarrierAdminAnswersCollectionList[@QuestionID].Id\r\n                },\r\n                DeviceID: {\r\n                    '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                    Value: BarrierAdminAnswersCollectionList[@DeviceID].Id,\r\n                    Id: BarrierAdminAnswersCollectionList[@DeviceID].Id\r\n                },\r\n                Device_Type_ID: {\r\n                    '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                    Value: BarrierAdminAnswersCollectionList[@Device_Type_ID].Id,\r\n                    Id: BarrierAdminAnswersCollectionList[@Device_Type_ID].Id\r\n                },\r\n                ShiftID: {\r\n                    '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\r\n                    Value: BarrierAdminAnswersCollectionList[@ShiftID].Id,\r\n                    Id: BarrierAdminAnswersCollectionList[@ShiftID].Id\r\n                },\r\n                CreatedDate: BarrierAdminAnswersCollectionList[@CreatedDate]\r\n            }\r\n        )\r\n    );\r\n    Clear(BarrierAdminAnswersCollectionList);\r\n    Clear(BarrierAdminDevices);\r\n    Clear(BarrierAdminshiftCollectionList);\r\n    Clear(BarrierAdminquestionCollectionList);\r\n    Clear(BarrierAdminDevicesAnswersCollectionList);\r\n    If(\r\n        Acceleration.X > 0,\r\n        ClearData();\r\n    );\r\n    Set(\r\n        User_location,\r\n        Office365Users.UserProfile(varUserEmail).OfficeLocation\r\n    );\r\n    ClearCollect(\r\n        User_locations,\r\n        {value: User_location}\r\n    );\r\n    ClearCollect(\r\n        User_Halls,\r\n        Distinct(\r\n            Filter(\r\n                'Safety barrier devices list',\r\n                Plant = User_location\r\n            ).Hall,\r\n            Hall\r\n        ).Value\r\n    );\r\n    Clear(User_Groups);\r\n    Clear(colMatchedGroups);\r\n    ForAll(\r\n        User_Halls,\r\n        Collect(\r\n            User_Groups,\r\n            {\r\n                Value: User_location & Substitute(\r\n                    User_Halls[@Value],\r\n                    \" \",\r\n                    \"\"\r\n                )\r\n            }\r\n        );\r\n        If(\r\n            !IsEmpty(Office365Groups.ListGroups({'$filter': \"displayName eq '\" & Last(User_Groups).Value & \"'\"}).value) && CountRows(\r\n                Filter(\r\n                    Office365Groups.ListGroupMembers(First(Office365Groups.ListGroups({'$filter': \"displayName eq '\" & Last(User_Groups).Value & \"'\"}).value).id).value,\r\n                    Upper(mail) = Upper(varUserEmail)\r\n                )\r\n            ) > 0,\r\n            Collect(\r\n                colMatchedGroups,\r\n                {GroupName: User_Halls[@Value]}\r\n            ),\r\n            Collect(\r\n                colMatchedGroups,\r\n                \"\"\r\n            )\r\n        )\r\n    );\r\n    If(\r\n        !IsEmpty(colMatchedGroups) && CountRows(colMatchedGroups) > 0,\r\n        Set(\r\n            varGroupName,\r\n            First(colMatchedGroups).GroupName\r\n        ),\r\n        Set(\r\n            varGroupName,\r\n            \"\"\r\n        )\r\n    );\r\n    Set(\r\n        VarShiftFound,\r\n        LookUp(\r\n            'Safety Barriers Shift List',\r\n            DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())\r\n        )\r\n    );\r\n    Concurrent(\r\n        ClearCollect(\r\n            SBDevices1,\r\n            DropColumns(\r\n                Filter(\r\n                    SortByColumns(\r\n                        'Safety barrier devices list',\r\n                        \"ID\",\r\n                        SortOrder.Ascending\r\n                    ),\r\n                    Plant = User_location && (Hall = varGroupName || IsBlank(varGroupName))\r\n                ),\r\n                Attachments,\r\n                'Has attachments',\r\n                'Full Path',\r\n                IsFolder,\r\n                'Version number',\r\n                'Folder path',\r\n                'File name with extension',\r\n                'Compliance Asset Id',\r\n                'Created By',\r\n                'Comments associated with the content approval of this list item'\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            SBDevices2,\r\n            DropColumns(\r\n                Filter(\r\n                    SortByColumns(\r\n                        'Safety barrier devices list',\r\n                        \"ID\",\r\n                        SortOrder.Descending\r\n                    ),\r\n                    Plant = User_location && (Hall = varGroupName || IsBlank(varGroupName))\r\n                ),\r\n                Attachments,\r\n                'Has attachments',\r\n                'Full Path',\r\n                IsFolder,\r\n                'Version number',\r\n                'Folder path',\r\n                'File name with extension',\r\n                'Compliance Asset Id',\r\n                'Created By',\r\n                'Comments associated with the content approval of this list item'\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            BarrierAdminquestionCollectionList,\r\n            'Safety barrier questions list'\r\n        ),\r\n        ClearCollect(\r\n            BarrierAdminshiftCollectionList,\r\n            'Safety Barriers Shift List'\r\n        ),\r\n        ClearCollect(\r\n            SBDevicesAnswersCollectionList1,\r\n            Filter(\r\n                SortByColumns(\r\n                    'Safety barrier answers list',\r\n                    \"ID\",\r\n                    SortOrder.Ascending\r\n                ),\r\n                'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 1\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            SBDevicesAnswersCollectionList2,\r\n            Filter(\r\n                SortByColumns(\r\n                    'Safety barrier answers list',\r\n                    \"ID\",\r\n                    SortOrder.Descending\r\n                ),\r\n                'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 1\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            SBDevicesAnswersCollectionList3,\r\n            Filter(\r\n                SortByColumns(\r\n                    'Safety barrier answers list',\r\n                    \"ID\",\r\n                    SortOrder.Ascending\r\n                ),\r\n                'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 2\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            SBDevicesAnswersCollectionList4,\r\n            Filter(\r\n                SortByColumns(\r\n                    'Safety barrier answers list',\r\n                    \"ID\",\r\n                    SortOrder.Descending\r\n                ),\r\n                'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 2\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            BarrierAdminAnswersCollectionList,\r\n            Filter(\r\n                'Safety barrier answers list',\r\n                ID = 0\r\n            )\r\n        ),\r\n        ClearCollect(\r\n            User_locations,\r\n            {value: User_location}\r\n        )\r\n    );\r\n    ClearCollect(\r\n        BarrierAdminDevices,\r\n        SBDevices1,\r\n        Filter(\r\n            SBDevices2,\r\n            Not(ID in SBDevices1.ID)\r\n        )\r\n    );\r\n    Clear(SBDevices1);\r\n    Clear(SBDevices2);\r\n    ClearCollect(\r\n        BarrierAdminDevicesAnswersCollectionList1,\r\n        SBDevicesAnswersCollectionList1,\r\n        Filter(\r\n            SBDevicesAnswersCollectionList2,\r\n            Not(ID in SBDevices1.ID)\r\n        )\r\n    );\r\n    ClearCollect(\r\n        BarrierAdminDevicesAnswersCollectionList2,\r\n        SBDevicesAnswersCollectionList3,\r\n        Filter(\r\n            SBDevicesAnswersCollectionList4,\r\n            Not(ID in SBDevices1.ID)\r\n        )\r\n    );\r\n    ClearCollect(\r\n        BarrierAdminDevicesAnswersCollectionList,\r\n        BarrierAdminDevicesAnswersCollectionList1,\r\n        Filter(\r\n            BarrierAdminDevicesAnswersCollectionList2,\r\n            Not(ID in SBDevices1.ID)\r\n        )\r\n    );\r\n    Clear(SBDevicesAnswersCollectionList1);\r\n    Clear(SBDevicesAnswersCollectionList2);\r\n    Clear(SBDevicesAnswersCollectionList3);\r\n    Clear(SBDevicesAnswersCollectionList4);\r\n    Clear(BarrierAdminDevicesAnswersCollectionList1);\r\n    Clear(BarrierAdminDevicesAnswersCollectionList2);\r\n    If(\r\n        Acceleration.X > 0,\r\n        SaveData(\r\n            User_locations,\r\n            \"User_locations\"\r\n        );\r\n        SaveData(\r\n            BarrierAdminDevices,\r\n            \"BarrierAdminDevices\"\r\n        );\r\n        SaveData(\r\n            BarrierAdminquestionCollectionList,\r\n            \"BarrierAdminquestionCollectionList\"\r\n        );\r\n        SaveData(\r\n            BarrierAdminDevicesAnswersCollectionList,\r\n            \"BarrierAdminDevicesAnswersCollectionList\"\r\n        );\r\n        SaveData(\r\n            BarrierAdminshiftCollectionList,\r\n            \"BarrierAdminshiftCollectionList\"\r\n        );\r\n        SaveData(\r\n            BarrierAdminAnswersCollectionList,\r\n            \"BarrierAdminAnswersCollectionList\"\r\n        );\r\n    );\r\n    Navigate(\r\n        Home,\r\n        ScreenTransition.Cover\r\n    );\r\n    Notify(\r\n        \"تم حفظ البيانات فى قاعدة البيانات\",\r\n        NotificationType.Success\r\n    );\r\n    \r\n);\r\nSet(\r\n    varspinner,\r\n    false\r\n);\r\n"
+            Width: =72
+            X: =57
+            Y: =1019
+      - Rectangle5_5:
+          Control: Rectangle@2.3.0
+          Group: Group1_5
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            X: =490
+            Y: =130
+      - Rectangle1_16:
+          Control: Rectangle@2.3.0
+          Group: Group1_5
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =132
+            Width: =415
+            X: =225
+            Y: =23
+      - Button1_33:
+          Control: Classic/Button@2.2.0
+          Group: Group1_5
+          Properties:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(95, 107, 118, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            Height: =162
+            HoverBorderColor: =RGBA(95, 107, 118, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(95, 107, 118, 1)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(95, 107, 118, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =415
+            X: =225
+            Y: =68
+      - Arrow1_4:
+          Control: Arrow@2.3.0
+          Variant: BackArrow
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(95, 107, 118, 1)
+            Height: =80
+            OnSelect: =Back()
+            TabIndex: =1
+            Width: =80
+            X: =513
+            Y: =1010
+      - Button1_7:
+          Control: Classic/Button@2.2.0
+          Group: Group8_1
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(227, 154, 18, 1)
+            DisabledFill: =RGBA(255, 243, 214, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 243, 214, 1)
+            Font: =Font.'Open Sans'
+            Height: =160
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =299
+            X: =341
+            Y: =30
+      - Rectangle2_8:
+          Control: Rectangle@2.3.0
+          Group: Group8_1
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =160
+            Width: =131
+            X: =509
+            Y: =30
+      - Rectangle2_9:
+          Control: Rectangle@2.3.0
+          Group: Group8_1
+          Properties:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            Fill: =RGBA(255, 243, 214, 1)
+            Height: =158
+            Width: =154
+            X: =486
+            Y: =31
+      - Image1_7:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =114
+            Image: ='App Logo'
+            Width: =284
+            X: =356
+            Y: =53
+      - Image1_8:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =145
+            Image: ='Platform Logo'
+            Width: =165
+            X: =46
+            Y: =26
+      - Button1_34:
+          Control: Classic/Button@2.2.0
+          Group: Group3
+          Properties:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(227, 154, 18, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(227, 154, 18, 1)
+            DisabledFill: =RGBA(95, 107, 118, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            Height: =254
+            HoverBorderColor: =RGBA(95, 107, 118, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(95, 107, 118, 1)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(95, 107, 118, 1)
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Size: =30
+            Text: =""
+            Width: =455
+            X: =92
+            Y: =396
+      - Image1:
+          Control: Image@2.2.3
+          Group: Group3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =192
+            Image: ='scan-qr-code (1)'
+            Width: =281
+            X: =179
+            Y: =427
+      - Label2:
+          Control: Label@2.5.1
+          Group: Group3
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(95, 107, 118, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =76
+            Size: =30
+            Text: ="مسح الباركود"
+            Width: =640
+            Y: =320
+      - BarcodeReader2_1:
+          Control: BarcodeReader@1.0.25
+          Group: Group3
+          Properties:
+            BarcodeType: ='BarcodeReader.BarcodeType'.Auto
+            BorderFillColor: =RGBA(227, 154, 18, 1)
+            BorderRadius: =70
+            BorderThickness: =5
+            DisabledBorderColor: =RGBA(95, 107, 118, 1)
+            FillColor: =RGBA(0, 0, 0, 0)
+            FontSize: =30
+            Height: =353
+            HoverBorderColor: =RGBA(227, 154, 18, 1)
+            HoverFillColor: =RGBA(228, 231, 235, 0.1)
+            OnScan: |
+              =Set(
+                  ScannedItem,
+                  {
+                      ScanneditemValue: First(BarcodeReader2_1.Barcodes).Value,
+                      Time: Now()
+                  }
+              );
+              Set(
+                  VarDeviceInfoId,
+                  Text(
+                      LookUp(
+                          BarrierAdminDevices,
+                          Barcode = ScannedItem.ScanneditemValue,
+                          ID
+                      )
+                  )
+              );
+              If(
+                  Value(VarDeviceInfoId) > 0,
+                  Set(
+                      VarLastRecord,
+                      LookUp(
+                          BarrierAdminDevicesAnswersCollectionList,
+                          Text(ScannedItem.ScanneditemValue) in Text('DeviceID: BarCode'.Value)
+                      )
+                  );
+                  Set(
+                      VarLastRecord2,
+                      LookUp(
+                          BarrierAdminAnswersCollectionList,
+                          ShiftID.Id = VarShift.ID && Text(ScannedItem.ScanneditemValue) = Text(BarCodeInput.Text)
+                      )
+                  );
+                  If(
+                      IsBlank(VarLastRecord) && IsBlank(VarLastRecord2),
+                      Set(
+                          VarDeviceInfoId,
+                          Text(
+                              LookUp(
+                                  BarrierAdminDevices,
+                                  Barcode = ScannedItem.ScanneditemValue,
+                                  ID
+                              )
+                          )
+                      );
+                      Set(
+                          Barcode,
+                          false
+                      );
+                      Set(
+                          VarDeviceType,
+                          LookUp(
+                              BarrierAdminDevices,
+                              Barcode = ScannedItem.ScanneditemValue,
+                              'Safety barrier ID lookup: Safety barrier type'
+                          )
+                      );
+                      Navigate(
+                          'DeviceInformation',
+                          ScreenTransition.Fade
+                      ),
+                      Notify(
+                          "لا يمكن إدخال البيانات مرة أخرى قبل مرور أسبوع",
+                          NotificationType.Error
+                      )
+                  ),
+                  Notify(
+                      "لا توجد بيانات لهذا الباركود",
+                      NotificationType.Error
+                  )
+              );
+            PressedBorderColor: =RGBA(227, 154, 18, 1)
+            PressedContentColor: =RGBA(255, 255, 255, 1)
+            PressedFillColor: =RGBA(228, 231, 235, 0.1)
+            ScanningMode: ='BarcodeReader.ScanningMode'.SelectToScan
+            ScanningQuality: ='BarcodeReader.ScanningQuality'.Automatic
+            Text: =
+            Width: =509
+            X: =65
+            Y: =320
+      - Rectangle3:
+          Control: Rectangle@2.3.0
+          Group: Group4
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =2
+            Width: =225
+            X: =65
+            Y: =754
+      - Rectangle3_1:
+          Control: Rectangle@2.3.0
+          Group: Group4
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =2
+            Width: =225
+            X: =349
+            Y: =754
+      - Label3:
+          Control: Label@2.5.1
+          Group: Group4
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =50
+            Size: =24
+            Text: ="او"
+            Width: =58
+            X: =290
+            Y: =730
+      - BarCodeInput:
+          Control: Classic/TextInput@2.3.2
+          Group: Group2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderThickness: =5
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =100
+            HintText: ="أدخل الباركود"
+            HoverBorderColor: =RGBA(95, 107, 118, 1)
+            HoverFill: =
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =24
+            Width: =395
+            X: =179
+            Y: =833
+      - Button1:
+          Control: Classic/Button@2.2.0
+          Group: Group2
+          Properties:
+            BorderColor: =RGBA(95, 107, 118, 1)
+            BorderThickness: =4
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Fill: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =100
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(227, 154, 18, 1)
+            OnSelect: |
+              =If(
+                  IsBlank(BarCodeInput.Text),
+                  Notify(
+                      "أدخل الباركود",
+                      NotificationType.Error
+                  ),
+                  BarCodeInput.Text in BarrierAdminDevices.Barcode,
+                      Set(
+                      VarShiftFound,
+                      LookUp(
+                          BarrierAdminshiftCollectionList,
+                          DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())
+                      )
+                  );
+                  Set(
+                      VarLastRecord,
+                      LookUp(
+                          BarrierAdminDevicesAnswersCollectionList,
+                          ShiftID.Id = VarShiftFound.ID && Text(BarCodeInput.Text) = Text('DeviceID: BarCode'.Value)
+                      )
+                  );
+                  Set(
+                      VarLastRecord2,
+                      LookUp(
+                          BarrierAdminAnswersCollectionList,
+                          ShiftID.Id = VarShiftFound.ID && Text(Barcode) = Text(BarCodeInput.Text)
+                      )
+                  );
+                  If(
+                      IsBlank(VarLastRecord) && IsBlank(VarLastRecord2),
+                      Set(
+                          VarDeviceInfoId,
+                          Text(
+                              LookUp(
+                                  BarrierAdminDevices,
+                                  Text(Barcode) = Text(BarCodeInput.Text),
+                                  ID
+                              )
+                          )
+                      );
+                      Set(
+                          Barcode,
+                          false
+                      );
+                      Reset(BarCodeInput);
+                      Set(
+                          VarDeviceType,
+                          LookUp(
+                              BarrierAdminDevices,
+                              Text(Barcode) = Text(BarCodeInput.Text),
+                              'Safety barrier ID lookup: Safety barrier type'
+                          )
+                      );
+                      Navigate(
+                          'DeviceInformation',
+                          ScreenTransition.Fade
+                      ),
+                      Notify(
+                          "لا يمكن إدخال البيانات مرة أخرى قبل مرور أسبوع",
+                          NotificationType.Error
+                      )
+                  ),
+                  Notify(
+                      "الباركود غير متوفر",
+                      NotificationType.Error
+                  )
+              );
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Text: ="تم"
+            Width: =100
+            X: =64
+            Y: =833

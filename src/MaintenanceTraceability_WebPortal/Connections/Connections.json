@@ -1,0 +1,119 @@
+﻿{
+  "0b65f053-9fc3-428e-97c8-728cf0b5a8ba": {
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Office 365 Groups",
+      "iconUri": "https://connectoricons-prod.azureedge.net/u/shgogna/globalperconnector-train1/1.0.1639.3312/office365groups/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_office365groups",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {},
+    "dataSources": [
+      "Office365Groups"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "0b65f053-9fc3-428e-97c8-728cf0b5a8ba"
+  },
+  "364a7817-70a7-4f63-b208-7aa0adf4653a": {
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Office 365 Users",
+      "iconUri": "https://connectoricons-prod.azureedge.net/u/shgogna/globalperconnector-train1/1.0.1639.3312/office365users/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_office365users",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {},
+    "dataSources": [
+      "Office365Users"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "364a7817-70a7-4f63-b208-7aa0adf4653a"
+  },
+  "4001d2a5-d302-47da-9265-480ee7b5202d": {
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://connectoricons-prod.azureedge.net/u/shgogna/globalperconnector-train1/1.0.1639.3312/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://[YourTenant].sharepoint.com/sites/MaintenanceTraceability": {
+        "dataSources": {
+          "Devices list": {
+            "tableName": "6c3b91e6-6fa5-4676-a322-f81d6bc11e87"
+          },
+          "Questions_1": {
+            "tableName": "872f3e61-701b-43a6-86e1-1612cb049b73"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "Questions_1",
+      "Devices list"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "4001d2a5-d302-47da-9265-480ee7b5202d"
+  },
+  "c42b41ce-44db-42f8-a6c8-258eb7897e7e": {
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://connectoricons-prod.azureedge.net/u/shgogna/globalperconnector-train1/1.0.1639.3312/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://[YourTenant].sharepoint.com/sites/MaintenanceTraceability": {
+        "dataSources": {
+          "Device Type": {
+            "tableName": "b340023d-ed74-473a-a668-e350e1d784cc"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "Device Type"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "c42b41ce-44db-42f8-a6c8-258eb7897e7e"
+  },
+  "c68b59bc-5bba-4986-ad89-acc71adfec2e": {
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://connectoricons-prod.azureedge.net/u/shgogna/globalperconnector-train1/1.0.1639.3312/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://[YourTenant].sharepoint.com/sites/MaintenanceTraceability": {
+        "dataSources": {
+          "Device Checklist answers": {
+            "tableName": "d434cd5d-c5c9-41f8-ba26-0f03ebc7a6d4"
+          },
+          "Shift List": {
+            "tableName": "ac4aebea-f9f6-4f29-9812-c2ff5b7c6b33"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "Device Checklist answers",
+      "Shift List"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "c68b59bc-5bba-4986-ad89-acc71adfec2e"
+  }
+}

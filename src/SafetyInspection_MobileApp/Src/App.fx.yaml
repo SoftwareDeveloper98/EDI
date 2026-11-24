@@ -1,0 +1,99 @@
+﻿App As appinfo:
+    BackEnabled: =false
+    OnStart: |-
+        =Set(
+            OnBrowser,
+            IsBlank(Acceleration.X)
+        );
+          
+        If(
+            Connection.Connected,
+            Set(
+                varshiftId,
+                Value(
+                    LookUp(
+                        Shifts,
+                        TimeValue(Now()) > TimeValue(Start) && TimeValue(Now()) < TimeValue(End)
+                    ).ID
+                )
+            );
+            Set(
+                varspinner,
+                false
+            );
+            Set(
+                User_location,  
+                Office365Users.UserProfile(User().Email).OfficeLocation
+                //Office365Users.UserProfile("technician1@contoso.com").OfficeLocation
+                  
+            );
+          
+            ClearCollect(
+                User_locations,
+                {value: User_location}
+            );
+            ClearData( "User_locations");
+            SaveData(
+                User_locations,
+                "User_locations"
+            );
+        
+         
+         
+        );
+           LoadData(
+                User_locations,
+                "User_locations"
+            );
+            Set(
+                User_location,
+                Last(User_locations).value
+            );
+                /*LoadData(
+                varshiftIds,
+                "varshiftIds"
+            );
+            Set(
+                varshiftId,
+                Last(varshiftIds).value
+            );*/
+            LoadData(
+                Questionslist,
+                "Questionslist",
+                true
+            );
+            LoadData(
+                Shifts,
+                "Shifts",
+                true
+            );
+            LoadData(
+                Devices,
+                "Devices",
+                true
+            );
+            LoadData(
+                DevicesAnswers,
+                "DevicesAnswers",
+                true
+            );
+            LoadData(
+                DeviceType,
+                "DeviceType",
+                true
+            );
+               LoadData(
+                DevicesAnswersList,
+                "DevicesAnswersList",
+                true
+            );
+          
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

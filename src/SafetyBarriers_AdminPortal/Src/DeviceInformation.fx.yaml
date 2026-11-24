@@ -1,0 +1,1074 @@
+﻿DeviceInformation As screen:
+    OnVisible: |
+        =Set(
+            VarShift,
+            LookUp(
+                BarrierAdminshiftCollectionList,
+                DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())
+            )
+        );
+        ClearCollect(
+            BarrierAdminDoneDeviceId,
+            Distinct(
+                Filter(
+                    BarrierAdminDevicesAnswersCollectionList,
+                    ShiftID.Id = VarShift.ID
+                ),
+                DeviceID.Id
+            )
+        );
+
+    Rectangle3_4 As rectangle:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        BorderThickness: =30
+        Fill: =RGBA(0, 0, 0, 0)
+        Height: =1106
+        Width: =610
+        X: =15
+        Y: =15
+        ZIndex: =1
+
+    Image1_9 As image:
+        Height: =114
+        Image: ='App Logo'
+        Width: =284
+        X: =356
+        Y: =53
+        ZIndex: =8
+
+    Spinner_2 As image:
+        Height: =360
+        Image: =spinner
+        Visible: =
+        Width: =376
+        X: =141
+        Y: =384
+        ZIndex: =9
+
+    Group1_6 As group:
+        Height: =5
+        Width: =5
+        X: =-4
+        Y: =20
+        ZIndex: =9
+
+        Rectangle5_6 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            X: =490
+            Y: =130
+            ZIndex: =2
+
+        Rectangle1_17 As rectangle:
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =132
+            Width: =415
+            X: =225
+            Y: =23
+            ZIndex: =3
+
+        Button1_35 As button:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =0
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(62, 76, 89, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(62, 76, 89, 1)
+            Height: =162
+            HoverBorderColor: =RGBA(62, 76, 89, 1)
+            HoverFill: =RGBA(62, 76, 89, 1)
+            PressedFill: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =415
+            X: =225
+            Y: =68
+            ZIndex: =4
+
+    Group8_2 As group:
+        Height: =5
+        Width: =5
+        X: =-4
+        Y: =20
+        ZIndex: =10
+
+        Button1_8 As button:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(15, 118, 110, 1)
+            DisabledFill: =RGBA(244, 247, 248, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopLeft: =100
+            RadiusTopRight: =100
+            Size: =30
+            Text: =""
+            Width: =299
+            X: =341
+            Y: =30
+            ZIndex: =5
+
+        Rectangle2_11 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            BorderThickness: =1
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =160
+            Width: =131
+            X: =509
+            Y: =30
+            ZIndex: =6
+
+        Rectangle2_12 As rectangle:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Fill: =RGBA(244, 247, 248, 1)
+            Height: =158
+            Width: =154
+            X: =486
+            Y: =31
+            ZIndex: =7
+
+    Button4_1 As button:
+        BorderThickness: =3
+        DisabledBorderColor: =RGBA(62, 76, 89, 1)
+        DisabledFill: =RGBA(244, 247, 248, 1)
+        DisplayMode: =DisplayMode.Disabled
+        Height: =67
+        OnSelect: =
+        RadiusBottomLeft: =100
+        RadiusBottomRight: =100
+        RadiusTopLeft: =100
+        RadiusTopRight: =100
+        Size: =24
+        Text: =""
+        Width: =546
+        X: =46
+        Y: =267
+        ZIndex: =13
+
+    Label5_3 As label:
+        Align: =Align.Center
+        Color: =RGBA(62, 76, 89, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =67
+        Size: =25
+        Text: =
+        Width: =211
+        X: =344
+        Y: =247
+        ZIndex: =14
+
+    btnCheck As button:
+        BorderColor: =RGBA(62, 76, 89, 1)
+        Fill: =RGBA(15, 118, 110, 1)
+        Height: =64
+        HoverFill: =RGBA(46, 125, 50, 1)
+        OnSelect: |
+            =Navigate(
+                DeviceTest,
+                ScreenTransition.Fade
+            );
+        PressedFill: =RGBA(46, 125, 50, 1)
+        RadiusBottomLeft: =50
+        RadiusBottomRight: =50
+        RadiusTopLeft: =50
+        RadiusTopRight: =50
+        Size: =24
+        Text: ="الفحص"
+        Visible: =true//If(varitemdashboard= "لم يتم البدء",true,false)
+        Width: =209
+        X: =212
+        Y: =955
+        ZIndex: =15
+
+    Form1 As form:
+        DataSource: =BarrierAdminDevices
+        DefaultMode: =FormMode.View
+        Height: =648
+        Item: |-
+            =LookUp(
+                BarrierAdminDevices,
+                ID = Value(VarDeviceInfoId)
+            )
+        Width: =548
+        X: =42
+        Y: =267
+        ZIndex: =16
+
+        Safety_barrier_Type_DataCard3 As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_1"
+            Default: =ThisItem.Safety_barrier_Type
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,Safety_barrier_Type)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =90
+            MaxLength: =DataSourceInfo([@'Safety barrier devices list'], DataSourceInfo.MaxLength, Safety_barrier_Type)
+            Required: =false
+            Update: =DataCardValue11.Text
+            Width: =546
+            X: =0
+            Y: =3
+            ZIndex: =1
+
+            DataCardKey11 As label:
+                AutoHeight: =true
+                Color: =RGBA(62, 76, 89, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =48
+                Size: =21
+                Text: |-
+                    ="Device Type:"
+                Width: =(Parent.Width - 60) * 0.4
+                Wrap: =false
+                X: =30
+                Y: =10 + (DataCardValue11.Height / 2) - (Self.Height / 2)
+                ZIndex: =1
+
+            DataCardValue11 As text:
+                Align: =Align.Right
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Height: =70
+                MaxLength: =Parent.MaxLength
+                PaddingLeft: =5
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =(Parent.Width - 60) * 0.6
+                X: =DataCardKey11.X + DataCardKey11.Width
+                Y: =10
+                ZIndex: =2
+
+            ErrorMessage11 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =30
+                Y: =DataCardValue11.Y + DataCardValue11.Height
+                ZIndex: =3
+
+            StarVisible11 As label:
+                Align: =Align.Center
+                Height: =DataCardKey11.Height
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =DataCardKey11.Y
+                ZIndex: =4
+
+        Barcode_DataCard1 As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_6"
+            Default: =ThisItem.Barcode
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,Barcode)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =105
+            MaxLength: =DataSourceInfo([@'Safety barrier devices list'], DataSourceInfo.MaxLength, Barcode)
+            Required: =false
+            Update: =DataCardValue7.Text
+            Width: =548
+            X: =0
+            Y: =0
+            ZIndex: =25
+
+            DataCardValue7 As text:
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Color: =RGBA(46, 125, 50, 1)
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Fill: =RGBA(0, 0, 0, 0)
+                FontWeight: =FontWeight.Bold
+                Height: =67
+                MaxLength: =Parent.MaxLength
+                PaddingLeft: =5
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =274
+                X: =30
+                ZIndex: =2
+
+            ErrorMessage7 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =30
+                Y: =DataCardValue7.Y + DataCardValue7.Height
+                ZIndex: =3
+
+            StarVisible7 As label:
+                Align: =Align.Center
+                Height: =
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =
+                ZIndex: =4
+
+        DeviceID_DataCard1 As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_0"
+            Default: =ThisItem.DeviceID
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,DeviceID)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =90
+            Required: =false
+            Update: =Value(DataCardValue1.Text)
+            Width: =546
+            X: =0
+            Y: =1
+            ZIndex: =25
+
+            DataCardKey1 As label:
+                AutoHeight: =true
+                Color: =RGBA(62, 76, 89, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =48
+                Size: =21
+                Text: |-
+                    ="Device ID:"
+                Width: =(Parent.Width - 60) * 0.4
+                Wrap: =false
+                X: =30
+                Y: =10 + (DataCardValue1.Height / 2) - (Self.Height / 2)
+                ZIndex: =1
+
+            DataCardValue1 As text:
+                Align: =Align.Right
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =DisplayMode.View
+                Format: =TextFormat.Number
+                Height: =70
+                PaddingLeft: =5
+                RadiusBottomLeft: =50
+                RadiusBottomRight: =50
+                RadiusTopLeft: =50
+                RadiusTopRight: =50
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =(Parent.Width - 60) * 0.6
+                X: =DataCardKey1.X + DataCardKey1.Width
+                Y: =10
+                ZIndex: =2
+
+            ErrorMessage1 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =30
+                Y: =DataCardValue1.Y + DataCardValue1.Height
+                ZIndex: =3
+
+            StarVisible1 As label:
+                Align: =Align.Center
+                Height: =DataCardKey1.Height
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =DataCardKey1.Y
+                ZIndex: =4
+
+        Device_Name_DataCard1 As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_3"
+            Default: =ThisItem.Device_Name
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,Device_Name)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =90
+            MaxLength: =DataSourceInfo([@'Safety barrier devices list'], DataSourceInfo.MaxLength, Device_Name)
+            Required: =false
+            Update: =DataCardValue4.Text
+            Width: =546
+            X: =0
+            Y: =2
+            ZIndex: =25
+
+            DataCardKey4 As label:
+                Color: =RGBA(62, 76, 89, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =48
+                Size: =21
+                Text: |-
+                    ="Device Name:"
+                Width: =214
+                Wrap: =false
+                X: =30
+                Y: =10 + (DataCardValue4.Height / 2) - (Self.Height / 2)
+                ZIndex: =1
+
+            DataCardValue4 As text:
+                Align: =Align.Right
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Height: =70
+                MaxLength: =Parent.MaxLength
+                PaddingLeft: =5
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =(Parent.Width - 60) * 0.6
+                X: =DataCardKey4.X + DataCardKey4.Width
+                Y: =10
+                ZIndex: =2
+
+            ErrorMessage4 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =30
+                Y: =DataCardValue4.Y + DataCardValue4.Height
+                ZIndex: =3
+
+            StarVisible4 As label:
+                Align: =Align.Center
+                Height: =DataCardKey4.Height
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =DataCardKey4.Y
+                ZIndex: =4
+
+        Line_DataCard1 As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_4"
+            Default: =ThisItem.Line
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,Line)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =90
+            MaxLength: =DataSourceInfo([@'Safety barrier devices list'], DataSourceInfo.MaxLength, Line)
+            Required: =false
+            Update: =DataCardValue5.Text
+            Width: =546
+            X: =0
+            Y: =4
+            ZIndex: =25
+
+            DataCardKey5 As label:
+                AutoHeight: =true
+                Color: =RGBA(62, 76, 89, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =48
+                Size: =21
+                Text: |-
+                    ="Line:"
+                Width: =(Parent.Width - 60) * 0.4
+                Wrap: =false
+                X: =30
+                Y: =10 + (DataCardValue5.Height / 2) - (Self.Height / 2)
+                ZIndex: =1
+
+            DataCardValue5 As text:
+                Align: =Align.Right
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Height: =70
+                MaxLength: =Parent.MaxLength
+                PaddingLeft: =5
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =(Parent.Width - 60) * 0.6
+                X: =DataCardKey5.X + DataCardKey5.Width
+                Y: =10
+                ZIndex: =2
+
+            ErrorMessage5 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =30
+                Y: =DataCardValue5.Y + DataCardValue5.Height
+                ZIndex: =3
+
+            StarVisible5 As label:
+                Align: =Align.Center
+                Height: =DataCardKey5.Height
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =DataCardKey5.Y
+                ZIndex: =4
+
+        Plant_DataCard1 As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_5"
+            Default: =ThisItem.Plant
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,Plant)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =50
+            MaxLength: =DataSourceInfo([@'Safety barrier devices list'], DataSourceInfo.MaxLength, Plant)
+            Required: =false
+            Update: =DataCardValue6.Text
+            Width: =546
+            X: =0
+            Y: =5
+            ZIndex: =25
+
+            DataCardKey6 As label:
+                AutoHeight: =true
+                Color: =RGBA(62, 76, 89, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =48
+                Size: =21
+                Text: |-
+                    ="Plant:"
+                Width: =(Parent.Width - 60) * 0.4
+                Wrap: =false
+                X: =30
+                Y: =10 + (DataCardValue6.Height / 2) - (Self.Height / 2)
+                ZIndex: =1
+
+            DataCardValue6 As text:
+                Align: =Align.Right
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Height: =70
+                MaxLength: =Parent.MaxLength
+                PaddingLeft: =5
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =(Parent.Width - 60) * 0.6
+                X: =DataCardKey6.X + DataCardKey6.Width
+                Y: =10
+                ZIndex: =2
+
+            ErrorMessage6 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =30
+                Y: =DataCardValue6.Y + DataCardValue6.Height
+                ZIndex: =3
+
+            StarVisible6 As label:
+                Align: =Align.Center
+                Height: =DataCardKey6.Height
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =DataCardKey6.Y
+                ZIndex: =4
+
+        "'loaction _DataCard1' As typedDataCard.textualEditCard":
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="field_2"
+            Default: =ThisItem.'loaction '
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@'Safety barrier devices list'],DataSourceInfo.DisplayName,'loaction ')
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =90
+            MaxLength: =DataSourceInfo([@'Safety barrier devices list'], DataSourceInfo.MaxLength, 'loaction ')
+            Required: =false
+            Update: =DataCardValue3.Text
+            Width: =548
+            X: =0
+            Y: =6
+            ZIndex: =25
+
+            DataCardKey3 As label:
+                AutoHeight: =true
+                Color: =RGBA(62, 76, 89, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =48
+                Size: =21
+                Text: |-
+                    ="Location:"
+                Width: =139
+                Wrap: =false
+                X: =30
+                Y: =10 + (DataCardValue3.Height / 2) - (Self.Height / 2)
+                ZIndex: =1
+
+            DataCardValue3 As text:
+                Align: =Align.Justify
+                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Height: =70
+                MaxLength: =Parent.MaxLength
+                PaddingLeft: =5
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Size: =21
+                Tooltip: =Parent.DisplayName
+                Width: =310
+                X: =224.4
+                Y: =10
+                ZIndex: =2
+
+            ErrorMessage3 As label:
+                AutoHeight: =true
+                Height: =10
+                Live: =Live.Assertive
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =24
+                Text: =Parent.Error
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Width: =Parent.Width - 60
+                X: =60
+                Y: =DataCardValue3.Y + DataCardValue3.Height
+                ZIndex: =3
+
+            StarVisible3 As label:
+                Align: =Align.Center
+                Height: =DataCardKey3.Height
+                Size: =21
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                Wrap: =false
+                Y: =DataCardKey3.Y
+                ZIndex: =4
+
+    Image1_10 As image:
+        Height: =145
+        Image: ='Platform Logo'
+        Width: =165
+        X: =46
+        Y: =26
+        ZIndex: =17
+
+    Icon1_10 As icon.Sync:
+        Color: =RGBA(62, 76, 89, 1)
+        Height: =68
+        Icon: =Icon.Sync
+        OnSelect: |
+            =Set(
+                varspinner,
+                true
+            );
+            If(
+                Connection.Connected <> false,
+                Set(
+                    User_location,
+                    Office365Users.UserProfile(User().Email).OfficeLocation
+                );
+                Set(
+                    VarShift,
+                    LookUp(
+                        'Safety Barriers Shift List',
+                        DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())
+                    )
+                );
+                ForAll(
+                    BarrierAdminAnswersCollectionList,
+                    Patch(
+                        'Safety barrier answers list',
+                        Defaults('Safety barrier answers list'),
+                        {
+                            Answer: BarrierAdminAnswersCollectionList[@Answer],
+                            Comment: BarrierAdminAnswersCollectionList[@Comment],
+                            QuestionID: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                Value: BarrierAdminAnswersCollectionList[@QuestionID].Value,
+                                Id: BarrierAdminAnswersCollectionList[@QuestionID].Id
+                            },
+                            DeviceID: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                Value: BarrierAdminAnswersCollectionList[@DeviceID].Id,
+                                Id: BarrierAdminAnswersCollectionList[@DeviceID].Id
+                            },
+                            Device_Type_ID: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                Value: BarrierAdminAnswersCollectionList[@Device_Type_ID].Id,
+                                Id: BarrierAdminAnswersCollectionList[@Device_Type_ID].Id
+                            },
+                            ShiftID: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                Value: BarrierAdminAnswersCollectionList[@ShiftID].Id,
+                                Id: BarrierAdminAnswersCollectionList[@ShiftID].Id
+                            },
+                            CreatedDate: BarrierAdminAnswersCollectionList[@CreatedDate]
+                        }
+                    )
+                );
+                Clear(BarrierAdminAnswersCollectionList);
+                Clear(BarrierAdminDevices);
+                Clear(BarrierAdminshiftCollectionList);
+                Clear(BarrierAdminquestionCollectionList);
+                Clear(BarrierAdminDevicesAnswersCollectionList);
+                If(
+                    Acceleration.X > 0,
+                    ClearData();
+                );
+                Set(
+                    User_location,
+                    Office365Users.UserProfile(varUserEmail).OfficeLocation
+                );
+                ClearCollect(
+                    User_locations,
+                    {value: User_location}
+                );
+                ClearCollect(
+                    User_Halls,
+                    Distinct(
+                        Filter(
+                            'Safety barrier devices list',
+                            Plant = User_location
+                        ).Hall,
+                        Hall
+                    ).Value
+                );
+                Clear(User_Groups);
+                Clear(colMatchedGroups);
+                ForAll(
+                    User_Halls,
+                    Collect(
+                        User_Groups,
+                        {
+                            Value: User_location & Substitute(
+                                User_Halls[@Value],
+                                " ",
+                                ""
+                            )
+                        }
+                    );
+                    If(
+                        !IsEmpty(Office365Groups.ListGroups({'$filter': "displayName eq '" & Last(User_Groups).Value & "'"}).value) && CountRows(
+                            Filter(
+                                Office365Groups.ListGroupMembers(First(Office365Groups.ListGroups({'$filter': "displayName eq '" & Last(User_Groups).Value & "'"}).value).id).value,
+                                Upper(mail) = Upper(varUserEmail)
+                            )
+                        ) > 0,
+                        Collect(
+                            colMatchedGroups,
+                            {GroupName: User_Halls[@Value]}
+                        ),
+                        Collect(
+                            colMatchedGroups,
+                            ""
+                        )
+                    )
+                );
+                If(
+                    !IsEmpty(colMatchedGroups) && CountRows(colMatchedGroups) > 0,
+                    Set(
+                        varGroupName,
+                        First(colMatchedGroups).GroupName
+                    ),
+                    Set(
+                        varGroupName,
+                        ""
+                    )
+                );
+                Set(
+                    VarShiftFound,
+                    LookUp(
+                        'Safety Barriers Shift List',
+                        DateValue(Start_Date) <= DateValue(Today()) && DateValue(End_Date) >= DateValue(Today())
+                    )
+                );
+                Concurrent(
+                    ClearCollect(
+                        SBDevices1,
+                        DropColumns(
+                            Filter(
+                                SortByColumns(
+                                    'Safety barrier devices list',
+                                    "ID",
+                                    SortOrder.Ascending
+                                ),
+                                Plant = User_location && (Hall = varGroupName || IsBlank(varGroupName))
+                            ),
+                            Attachments,
+                            'Has attachments',
+                            'Full Path',
+                            IsFolder,
+                            'Version number',
+                            'Folder path',
+                            'File name with extension',
+                            'Compliance Asset Id',
+                            'Created By',
+                            'Comments associated with the content approval of this list item'
+                        )
+                    ),
+                    ClearCollect(
+                        SBDevices2,
+                        DropColumns(
+                            Filter(
+                                SortByColumns(
+                                    'Safety barrier devices list',
+                                    "ID",
+                                    SortOrder.Descending
+                                ),
+                                Plant = User_location && (Hall = varGroupName || IsBlank(varGroupName))
+                            ),
+                            Attachments,
+                            'Has attachments',
+                            'Full Path',
+                            IsFolder,
+                            'Version number',
+                            'Folder path',
+                            'File name with extension',
+                            'Compliance Asset Id',
+                            'Created By',
+                            'Comments associated with the content approval of this list item'
+                        )
+                    ),
+                    ClearCollect(
+                        BarrierAdminquestionCollectionList,
+                        'Safety barrier questions list'
+                    ),
+                    ClearCollect(
+                        BarrierAdminshiftCollectionList,
+                        'Safety Barriers Shift List'
+                    ),
+                    ClearCollect(
+                        SBDevicesAnswersCollectionList1,
+                        Filter(
+                            SortByColumns(
+                                'Safety barrier answers list',
+                                "ID",
+                                SortOrder.Ascending
+                            ),
+                            'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 1
+                        )
+                    ),
+                    ClearCollect(
+                        SBDevicesAnswersCollectionList2,
+                        Filter(
+                            SortByColumns(
+                                'Safety barrier answers list',
+                                "ID",
+                                SortOrder.Descending
+                            ),
+                            'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 1
+                        )
+                    ),
+                    ClearCollect(
+                        SBDevicesAnswersCollectionList3,
+                        Filter(
+                            SortByColumns(
+                                'Safety barrier answers list',
+                                "ID",
+                                SortOrder.Ascending
+                            ),
+                            'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 2
+                        )
+                    ),
+                    ClearCollect(
+                        SBDevicesAnswersCollectionList4,
+                        Filter(
+                            SortByColumns(
+                                'Safety barrier answers list',
+                                "ID",
+                                SortOrder.Descending
+                            ),
+                            'DeviceID: Plant'.Value = User_location && ShiftID.Value = VarShiftFound.ID && QuestionID.Value = 2
+                        )
+                    ),
+                    ClearCollect(
+                        BarrierAdminAnswersCollectionList,
+                        Filter(
+                            'Safety barrier answers list',
+                            ID = 0
+                        )
+                    ),
+                    ClearCollect(
+                        User_locations,
+                        {value: User_location}
+                    )
+                );
+                ClearCollect(
+                    BarrierAdminDevices,
+                    SBDevices1,
+                    Filter(
+                        SBDevices2,
+                        Not(ID in SBDevices1.ID)
+                    )
+                );
+                Clear(SBDevices1);
+                Clear(SBDevices2);
+                ClearCollect(
+                    BarrierAdminDevicesAnswersCollectionList1,
+                    SBDevicesAnswersCollectionList1,
+                    Filter(
+                        SBDevicesAnswersCollectionList2,
+                        Not(ID in SBDevices1.ID)
+                    )
+                );
+                ClearCollect(
+                    BarrierAdminDevicesAnswersCollectionList2,
+                    SBDevicesAnswersCollectionList3,
+                    Filter(
+                        SBDevicesAnswersCollectionList4,
+                        Not(ID in SBDevices1.ID)
+                    )
+                );
+                ClearCollect(
+                    BarrierAdminDevicesAnswersCollectionList,
+                    BarrierAdminDevicesAnswersCollectionList1,
+                    Filter(
+                        BarrierAdminDevicesAnswersCollectionList2,
+                        Not(ID in SBDevices1.ID)
+                    )
+                );
+                Clear(SBDevicesAnswersCollectionList1);
+                Clear(SBDevicesAnswersCollectionList2);
+                Clear(SBDevicesAnswersCollectionList3);
+                Clear(SBDevicesAnswersCollectionList4);
+                Clear(BarrierAdminDevicesAnswersCollectionList1);
+                Clear(BarrierAdminDevicesAnswersCollectionList2);
+                If(
+                    Acceleration.X > 0,
+                    SaveData(
+                        User_locations,
+                        "User_locations"
+                    );
+                    SaveData(
+                        BarrierAdminDevices,
+                        "BarrierAdminDevices"
+                    );
+                    SaveData(
+                        BarrierAdminquestionCollectionList,
+                        "BarrierAdminquestionCollectionList"
+                    );
+                    SaveData(
+                        BarrierAdminDevicesAnswersCollectionList,
+                        "BarrierAdminDevicesAnswersCollectionList"
+                    );
+                    SaveData(
+                        BarrierAdminshiftCollectionList,
+                        "BarrierAdminshiftCollectionList"
+                    );
+                    SaveData(
+                        BarrierAdminAnswersCollectionList,
+                        "BarrierAdminAnswersCollectionList"
+                    );
+                );
+                Navigate(
+                    Home,
+                    ScreenTransition.Cover
+                );
+                Notify(
+                    "تم حفظ البيانات فى قاعدة البيانات",
+                    NotificationType.Success
+                );
+                
+            );
+            Set(
+                varspinner,
+                false
+            );
+        Width: =72
+        X: =57
+        Y: =1019
+        ZIndex: =18
+
+    Arrow1_5 As arrow.backArrow:
+        AccessibleLabel: ="1"
+        Fill: =RGBA(62, 76, 89, 1)
+        Height: =80
+        OnSelect: =Back()
+        TabIndex: =1
+        Width: =80
+        X: =513
+        Y: =1010
+        ZIndex: =19
+

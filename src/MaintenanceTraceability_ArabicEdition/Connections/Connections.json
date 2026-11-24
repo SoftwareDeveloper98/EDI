@@ -1,0 +1,38 @@
+﻿{
+  "67f923fd-af66-4a6f-8eaf-b299d92f4f1b": {
+    "connectionParameters": {
+      "sku": "Enterprise"
+    },
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://connectoricons-prod.azureedge.net/u/laborbol/releases/ase-v3/1.0.1622.3202/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://[YourTenant].sharepoint.com/sites/MaintenanceTraceabilityofSpareParts": {
+        "dataSources": {
+          "Fire Extinguisher Check": {
+            "tableName": "cc173199-a45f-4520-b8f1-c4f884efd0a3"
+          },
+          "Questions Answers": {
+            "tableName": "c9afa091-02c8-4c82-ab01-bfecaa10ef70"
+          },
+          "Sample List": {
+            "tableName": "a61302bd-854a-4700-9205-69344304154c"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "Sample List",
+      "Questions Answers",
+      "Fire Extinguisher Check"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "67f923fd-af66-4a6f-8eaf-b299d92f4f1b"
+  }
+}

@@ -1,0 +1,253 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |-
+      =//employee1@contoso.com
+      //employee2@contoso.com
+      //manager1@contoso.com
+      //executive.approver@contoso.com
+      Set(
+          CurrentUser,
+          Lower(User().Email)
+          //Lower("executive.approver@contoso.com")
+      );
+      ClearCollect(
+          colActiveEmployees,
+          Table(ParseJSON(GetSharepointActiveEmployees.Run(CurrentUser).employeedata))
+      );
+      ClearCollect(
+          EmployeeInfo,
+          ForAll(
+              colActiveEmployees,
+              {
+                  Id: Text(ThisRecord.Value.ID),
+                  DisplayName: Text(ThisRecord.Value.EmpEngName),
+                  GivenName: Text(
+                      First(
+                          Split(
+                              Text(ThisRecord.Value.EmpEngName),
+                              " "
+                          )
+                      ).Value
+                  ),
+                  Surname: Text(
+                      Last(
+                          Split(
+                              Text(ThisRecord.Value.EmpEngName),
+                              " "
+                          )
+                      ).Value
+                  ),
+                  Mail: Text(ThisRecord.Value.EmpEmailTxT),
+                  UserPrincipalName: Text(ThisRecord.Value.Author.Email),
+                  JobTitle: Text(ThisRecord.Value.EmpPosition),
+                  Department: Text(ThisRecord.Value.Deparment),
+                  OfficeLocation: Text(ThisRecord.Value.Location),
+                  EmployeeCode: Text(ThisRecord.Value.Title),
+                  EmpEngName: Text(ThisRecord.Value.EmpEngName),
+                  EmpArbName: Text(ThisRecord.Value.EmpArbName),
+                  CompanyName: Text(ThisRecord.Value.CompName),
+                  SectionName: Text(ThisRecord.Value.SectionName),
+                  SubArea: Text(ThisRecord.Value.SubArea),
+                  EmployeeLevel: Text(ThisRecord.Value.EmpLevel),
+                  HiringDate: Text(ThisRecord.Value.EmpHiringDate),
+                  Sector: Text(ThisRecord.Value.Sector),
+                  ManagerID: Text(ThisRecord.Value.ManagerCode),
+                  MangerName: Text(ThisRecord.Value.MangerName),
+                  ManagerMail: Text(ThisRecord.Value.MangerEmailTxT),
+                  ManagerTitle: Text(ThisRecord.Value.ManagerEmail.JobTitle),
+                  ManagerDepartment: Text(ThisRecord.Value.ManagerEmail.Department)
+              }
+          )
+      );
+      /*
+      Set(
+          UserInfo,
+          Office365Users.UserProfileV2(CurrentUser)
+      );
+      Set(
+          DirectReports,
+          Office365Users.DirectReports(CurrentUser)
+      );
+      ClearCollect(
+          EmployeeInfo,
+          ForAll(
+              colActiveEmployees,
+              {
+                  Id: Id,
+                  DisplayName: DisplayName,
+                  GivenName: GivenName,
+                  Surname: Surname,
+                  Mail: Mail,
+                  UserPrincipalName: UserPrincipalName,
+                  JobTitle: JobTitle,
+                  Department: Department,
+                  OfficeLocation: OfficeLocation,
+                  MobilePhone: mobilePhone,
+                  BusinessPhones: BusinessPhones,
+                  EmpEngName: DisplayName,
+                  RecordType: "Report"
+              }
+          )
+      );
+      Collect(
+          EmployeeInfo,
+          {
+              Id: UserInfo.id,
+              EmpEngName: UserInfo.displayName,
+              DisplayName: UserInfo.displayName,
+              GivenName: UserInfo.givenName,
+              Surname: UserInfo.surname,
+              Mail: UserInfo.mail,
+              UserPrincipalName: UserInfo.userPrincipalName,
+              JobTitle: UserInfo.jobTitle,
+              Department: UserInfo.department,
+              OfficeLocation: UserInfo.officeLocation,
+              MobilePhone: UserInfo.mobilePhone,
+              BusinessPhones: UserInfo.businessPhones,
+              RecordType: "Manager"
+          }
+      );
+      Collect(
+          EmployeeInfo,
+          {
+              Id: "Other",
+              EmpEngName: "Other",
+              DisplayName: "Other",
+              GivenName: "",
+              Surname: "",
+              Mail: "",
+              UserPrincipalName: "",
+              JobTitle: "",
+              Department: "",
+              OfficeLocation: "",
+              MobilePhone: "",
+              BusinessPhones: Blank(),
+              RecordType: "Other"
+          }
+      );*/Refresh(HRLetterAppAccess);
+      Refresh('HR Letter List');
+      ClearCollect(
+          colHRLetterGallery,
+          SortByColumns(
+              ForAll(
+                  ParseJSON('GetHRLetterListItems-ITE'.Run().output),
+                  {
+                      ID: Value(ThisRecord.ID),
+                      Title: Text(ThisRecord.Title),
+                      JobTitle: Text(ThisRecord.'Job_x0020_Title'),
+                      Code: Text(ThisRecord.Code),
+                      Department: Text(ThisRecord.Department),
+                      Sector: Text(ThisRecord.Sector),
+                      HiringDate: Text(ThisRecord.HiringDate),
+                      Location: Text(ThisRecord.Location),
+                      SubArea: Text(ThisRecord.SubArea),
+                      Level: Text(ThisRecord.Level),
+                      RequestID: Text(ThisRecord.'Request_x0020_ID'),
+                      RequestStatus: Text(ThisRecord.RequestStatus),
+                      LocationDetails: Text(ThisRecord.LocationDetails),
+                      PassportNo: Text(ThisRecord.'Passport_x0020_No_x002e_'),
+                      PassportName: Text(ThisRecord.'Passport_x0020_Name'),
+                      EmbassyName: Text(ThisRecord.'Embassy_x0020_Name'),
+                      TravelDateFrom: Text(ThisRecord.'Travel_x0020_Date_x0020_From'),
+                      TravelDateTo: Text(ThisRecord.'Travel_x0020_Date_x0020_To'),
+                      Reason: Text(ThisRecord.Reason),
+                      BankName: Text(ThisRecord.'Bank_x0020_Name'),
+                      GovernmentalEntityName: Text(ThisRecord.'Governmental_x0020_Entity_x0020_'),
+                      OtherLocation: Text(ThisRecord.'Other_x0020_Location'),
+                      TotalIncomeRequired: Text(ThisRecord.'Total_x0020_Income_x0020_Require'),
+                      SocialInsuranceNo: Text(ThisRecord.'Social_x0020_Insurance_x0020_No_'),
+                      OtherSpecify: Text(ThisRecord.'Other_x0020__x0028_Please_x0020_'),
+                      Comment: Text(ThisRecord.Comment),
+                      Remuneration: Text(ThisRecord.Remuneration),
+                      ApprovalComment: Text(ThisRecord.ApprovalComment),
+                      EmployeeEmail: Text(ThisRecord.EmployeeEmail),
+                      Modified: DateValue(ThisRecord.Modified),
+                      OtherLocationReason: Text(ThisRecord.'Other_x0020_Location_x0020_Reaso'),
+                      GovEntityReason: Text(ThisRecord.'Gov_x002e__x0020_Entity_x0020_Re'),
+                      BankReason: Text(ThisRecord.'Bank_x0020_Reason'),
+                      EmployeeName: Text(ThisRecord.'Employee_x0020_Name'),
+                      Other: Text(ThisRecord.Other),
+                      HRComment: Text(ThisRecord.HRComment),
+                      Created: DateValue(ThisRecord.Created),
+                      Author: Text(ThisRecord.Author.Email),
+                      Editor: Text(ThisRecord.Editor.Email)
+                  }
+              ),
+              "ID",
+              SortOrder.Descending
+          )
+      );
+      /*
+      ClearCollect(
+          colManagers,
+          Distinct(
+              ManagerInfo,
+              Lower(ManagerMail)
+          ).Value
+      );*/ClearCollect(
+          HRAdminEmails,
+          Distinct(
+              Filter(
+                  HRLetterAppAccess,
+                  Role.Value = "HR Admin"
+              ),
+              'Group/Person'.Email
+          )
+      );
+      ClearCollect(
+          LegalAdminEmails,
+          Distinct(
+              Filter(
+                  HRLetterAppAccess,
+                  Role.Value = "Legal Admin"
+              ),
+              'Group/Person'.Email
+          )
+      );
+      Set(
+          IsHRUser,
+          CurrentUser in Lower(HRAdminEmails)
+      );
+      Set(
+          IsLegalUser,
+          CurrentUser in Lower(LegalAdminEmails)
+      );
+      /*
+      ClearCollect(
+          MangerTeam,
+          Filter(
+              ActiveEmployeesFromSAP,
+              Lower(MangerEmailTxT) = CurrentUser
+          )
+      );
+      Collect(
+          MangerTeam,
+          Filter(
+              ActiveEmployeesFromSAP,
+              Lower(EmpEmailTxT) = CurrentUser
+          )
+      );
+      Clear(colSPlist);
+      // Get the first and last ID from the SharePoint list
+      Set(
+          FirstID, 
+          First(Sort(ActiveEmployees, ID, SortOrder.Ascending)).ID
+      );
+      Set(
+          LastID, 
+          First(Sort(ActiveEmployees, ID, SortOrder.Descending)).ID
+      );
+      // Collect all the data from SharePoint within the full range
+      ClearCollect(
+          colSPlist,
+          Filter(ActiveEmployees, ID <= FirstID + 1999)
+      );*/
+    Theme: =PowerAppsTheme

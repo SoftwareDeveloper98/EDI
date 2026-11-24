@@ -1,0 +1,55 @@
+﻿App As appinfo:
+    BackEnabled: =true
+    OnStart: |
+        =Set(
+            varspinner,
+            false
+        );
+        Set(
+            varUserEmail,
+            //"inspector1@contoso.com"
+            //"inspector2@contoso.com"
+            //"inspector3@contoso.com"
+            //"inspector4@contoso.com"
+            //"inspector5@contoso.com"
+            //"inspector6@contoso.com"
+        User().Email
+        );
+        LoadData(
+            BarrierAdminDevices,
+            "BarrierAdminDevices",
+            true
+        );
+        LoadData(
+            BarrierAdminDevicesAnswersCollectionList,
+            "BarrierAdminDevicesAnswersCollectionList",
+            true
+        );
+        LoadData(
+            BarrierAdminquestionCollectionList,
+            "BarrierAdminquestionCollectionList",
+            true
+        );
+        LoadData(
+            BarrierAdminshiftCollectionList,
+            "BarrierAdminshiftCollectionList",
+            true
+        );
+        LoadData(
+            BarrierAdminAnswersCollectionList,
+            "BarrierAdminAnswersCollectionList",
+            true
+        );
+        LoadData(
+            User_locations,
+            "User_locations"
+        );
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

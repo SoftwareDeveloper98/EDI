@@ -1,0 +1,652 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  HRLetterGallery:
+    Properties:
+      LoadingSpinnerColor: =RGBA(13, 132, 120, 1)
+      OnVisible: |+
+        =Reset(DepComboBox);
+        Reset(LocationCombobox);
+        Reset(SearchInput);
+        Reset(StatusComboBox);
+    Children:
+      - HRGallery:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(46, 125, 50, 1)
+            BorderThickness: =1
+            Height: =587
+            Items: |-
+              =SortByColumns(
+                  Filter(
+                      colHRLetterGallery,
+                      (IsBlank(StatusComboBox.Selected) && (RequestStatus = "New Request" || RequestStatus = "Accepted by Legal affairs")) || (!IsBlank(StatusComboBox.Selected) && RequestStatus = StatusComboBox.Selected.Value) && (IsBlank(LocationCombobox.Selected) || LocationDetails = LocationCombobox.Selected.Value) && (IsBlank(DepComboBox.Selected) || Department = DepComboBox.Selected.Value) && (IsBlank(SearchInput.Text) || Text(SearchInput.Text) in 'EmployeeName' || Text(SearchInput.Text) in Text(Code))
+                  ),
+                  "ID",
+                  SortOrder.Descending
+              )
+            OnSelect: =Navigate(GalleryDetails,ScreenTransition.Fade)
+            TemplateFill: =If(ThisItem.IsSelected, RGBA(0, 0, 0, 0.05),RGBA(0, 0, 0, 0))
+            TemplateSize: =98
+            Transition: =Transition.Pop
+            Width: =1366
+            Y: =179
+          Children:
+            - Title1:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =47
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.LocationDetails
+                  Width: =201
+                  X: =878
+                  Y: =27
+            - NextArrow1:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  AccessibleLabel: =Self.Tooltip
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Color: =RGBA(203, 210, 217, 1)
+                  Height: =50
+                  Icon: =Icon.ChevronRight
+                  OnSelect: =Navigate(GalleryDetails,ScreenTransition.Fade)
+                  PaddingBottom: =12
+                  PaddingLeft: =12
+                  PaddingRight: =12
+                  PaddingTop: =12
+                  Tooltip: ="View item details"
+                  Width: =50
+                  X: =1316
+                  Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+            - Separator1:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Fill: =RGBA(13, 132, 120, 1)
+                  Height: =3
+                  OnSelect: =Select(Parent)
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - Self.Height
+            - Rectangle4:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Fill: =RGBA(11, 79, 74, 1)
+                  Height: =Parent.TemplateHeight - Separator1.Height
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+            - Title1_1:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =48
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.'EmployeeName'
+                  Width: =349
+                  X: =296
+                  Y: =29
+            - Title1_2:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =47
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.Department
+                  Width: =201
+                  X: =632
+                  Y: =27
+            - Title1_3:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =47
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.RequestStatus
+                  Width: =230
+                  X: =1100
+                  Y: =29
+            - Title1_8:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =48
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =Text(ThisItem.Created,"dd/mm/yyyy")
+                  Width: =119
+                  X: =12
+                  Y: =29
+            - Title1_9:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(31, 41, 51, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =48
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.Code
+                  Width: =119
+                  X: =175
+                  Y: =29
+      - Icon1_1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(46, 125, 50, 1)
+            Height: =50
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(HomeScreen,ScreenTransition.Fade)
+            Width: =47
+            X: =13
+            Y: =5
+      - Button6_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            DisabledColor: =RGBA(255, 255, 255, 1)
+            DisabledFill: =RGBA(46, 125, 50, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =50
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Size: =25
+            Text: ="HR Letter Requests   ( " & HRGallery.AllItemsCount & " )"
+            Width: =1295
+            X: =71
+      - Button6_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(46, 125, 50, 1)
+            DisabledColor: =RGBA(46, 125, 50, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="Status"
+            Width: =215
+            X: =1118
+            Y: =147
+      - Button6_3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(46, 125, 50, 1)
+            DisabledColor: =RGBA(46, 125, 50, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="Employee Name"
+            Width: =215
+            X: =351
+            Y: =146
+      - Button6_4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(46, 125, 50, 1)
+            DisabledColor: =RGBA(46, 125, 50, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="Department"
+            Width: =215
+            X: =622
+            Y: =147
+      - Button6_6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(46, 125, 50, 1)
+            DisabledColor: =RGBA(46, 125, 50, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="Location "
+            Width: =215
+            X: =868
+            Y: =147
+      - StatusComboBox:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(46, 125, 50, 1)
+            BorderThickness: =1
+            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Default: |-
+              =//{Value: "New Request"}
+            DefaultSelectedItems: |-
+              =//{Value: "New Request"}
+            DisplayFields: =["Value"]
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverFill: =RGBA(221, 243, 240, 1)
+            InputTextPlaceholder: ="Select Status"
+            IsSearchable: =false
+            Items: |-
+              =//Distinct('HR Letter List', RequestStatus)
+              ["New Request","Accepted by Legal affairs"," Rejected by Legal affairs","Accepted by Remuneration","Rejected by Remuneration"]
+            NoSelectionText: =
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(11, 79, 74, 1)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(13, 132, 120, 1)
+            Width: =264
+            X: =1002
+            Y: =77
+      - Button6_13:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(46, 125, 50, 1)
+            DisabledColor: =RGBA(46, 125, 50, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="Date"
+            Width: =140
+            X: =4
+            Y: =147
+      - SearchInput:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =36
+            HintText: ="Search here"
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =50
+            Width: =280
+            X: =1072
+            Y: =7
+      - Icon4:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(11, 79, 74, 1)
+            Height: =30
+            Icon: =Icon.Search
+            Width: =47
+            X: =1072
+            Y: =10
+      - Button6_14:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(46, 125, 50, 1)
+            DisabledColor: =RGBA(46, 125, 50, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Text: ="Code"
+            Width: =140
+            X: =172
+            Y: =147
+      - Label6:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(180, 83, 9, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =15
+            Text: ="Status"
+            Width: =72
+            X: =930
+            Y: =77
+      - LocationCombobox:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(46, 125, 50, 1)
+            BorderThickness: =1
+            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DisplayFields: =["Value"]
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverFill: =RGBA(221, 243, 240, 1)
+            InputTextPlaceholder: ="Select Location"
+            Items: |+
+              = ["Bank","Embassy","Gov. Entity","Other Location"]
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(11, 79, 74, 1)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(13, 132, 120, 1)
+            Width: =264
+            X: =631
+            Y: =77
+      - Label6_1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(180, 83, 9, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =15
+            Text: ="Location "
+            Width: =96
+            X: =534
+            Y: =77
+      - DepComboBox:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(46, 125, 50, 1)
+            BorderThickness: =1
+            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DisplayFields: =["Value"]
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverFill: =RGBA(221, 243, 240, 1)
+            InputTextPlaceholder: ="Select Department"
+            Items: =Distinct('HR Letter List',Department)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(11, 79, 74, 1)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(13, 132, 120, 1)
+            Width: =264
+            X: =241
+            Y: =77
+      - Label6_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(180, 83, 9, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =15
+            Text: ="Department"
+            Width: =136
+            X: =104
+            Y: =77
+      - Icon6:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(180, 83, 9, 1)
+            Icon: =Icon.Filter
+            OnSelect: |+
+              =Reset(DepComboBox);Reset(LocationCombobox);Reset(StatusComboBox);Reset(SearchInput);
+
+
+            Tooltip: ="Clear Filter"
+            Width: =45
+            X: =1307
+            Y: =66
+      - Button2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Fill: =RGBA(46, 125, 50, 1)
+            Font: =Font.'Open Sans'
+            Height: =35
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(46, 125, 50, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            OnSelect: |
+              =Set(
+                  ImportGalleryItems,
+                  HRGallery.AllItems
+              );
+              Concurrent(
+                  Notify(
+                      "Working on generating the CSV File.... ",
+                      NotificationType.Information
+                  ),
+                  Set(
+                      CsvFileUrl,
+                      'ImportGalleryinCSVFile-HRLetter-ITE'.Run(
+                          JSON(
+                              ImportGalleryItems,
+                              JSONFormat.IgnoreBinaryData & JSONFormat.IgnoreUnsupportedTypes
+                          )
+                      ).file_url
+                  )
+              );
+              Launch(CsvFileUrl);
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Export to Excel"
+            Width: =155
+            X: =250
+            Y: =7
+      - Icon7:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Height: =40
+            Icon: =Icon.Reload
+            OnSelect: |+
+              =Reset(StatusComboBox);
+              Reset(LocationCombobox);
+              Reset(DepComboBox);
+              Reset(SearchInput);
+              Clear(colHRLetterGallery);
+              Refresh('HR Letter List');
+              ClearCollect(
+                  colHRLetterGallery,
+                  SortByColumns(
+                      ForAll(
+                          ParseJSON('GetHRLetterListItems-ITE'.Run().output),
+                          {
+                              ID: Value(ThisRecord.ID),
+                              Title: Text(ThisRecord.Title),
+                              JobTitle: Text(ThisRecord.'Job_x0020_Title'),
+                              Code: Text(ThisRecord.Code),
+                              Department: Text(ThisRecord.Department),
+                              Sector: Text(ThisRecord.Sector),
+                              HiringDate: Text(ThisRecord.HiringDate),
+                              Location: Text(ThisRecord.Location),
+                              Level: Text(ThisRecord.Level),
+                              RequestID: Text(ThisRecord.'Request_x0020_ID'),
+                              RequestStatus: Text(ThisRecord.RequestStatus),
+                              LocationDetails: Text(ThisRecord.LocationDetails),
+                              PassportNo: Text(ThisRecord.'Passport_x0020_No_x002e_'),
+                              PassportName: Text(ThisRecord.'Passport_x0020_Name'),
+                              EmbassyName: Text(ThisRecord.'Embassy_x0020_Name'),
+                              TravelDateFrom: Text(ThisRecord.'Travel_x0020_Date_x0020_From'),
+                              TravelDateTo: Text(ThisRecord.'Travel_x0020_Date_x0020_To'),
+                              Reason: Text(ThisRecord.Reason),
+                              BankName: Text(ThisRecord.'Bank_x0020_Name'),
+                              GovernmentalEntityName: Text(ThisRecord.'Governmental_x0020_Entity_x0020_'),
+                              OtherLocation: Text(ThisRecord.'Other_x0020_Location'),
+                              TotalIncomeRequired: Text(ThisRecord.'Total_x0020_Income_x0020_Require'),
+                              SocialInsuranceNo: Text(ThisRecord.'Social_x0020_Insurance_x0020_No_'),
+                              OtherSpecify: Text(ThisRecord.'Other_x0020__x0028_Please_x0020_'),
+                              Comment: Text(ThisRecord.Comment),
+                              Remuneration: Text(ThisRecord.Remuneration),
+                              ApprovalComment: Text(ThisRecord.ApprovalComment),
+                              EmployeeEmail: Text(ThisRecord.EmployeeEmail),
+                              Modified: DateValue(ThisRecord.Modified),
+                              OtherLocationReason: Text(ThisRecord.'Other_x0020_Location_x0020_Reaso'),
+                              GovEntityReason: Text(ThisRecord.'Gov_x002e__x0020_Entity_x0020_Re'),
+                              BankReason: Text(ThisRecord.'Bank_x0020_Reason'),
+                              EmployeeName: Text(ThisRecord.'Employee_x0020_Name'),
+                              Other: Text(ThisRecord.Other),
+                              HRComment: Text(ThisRecord.HRComment),
+                              Created: DateValue(ThisRecord.Created),
+                              Author: Text(ThisRecord.Author.Email),
+                              Editor: Text(ThisRecord.Editor.Email)
+                          }
+                      ),
+                      "ID",
+                      SortOrder.Descending
+                  )
+              );
+            Tooltip: ="Refresh"
+            Width: =51
+            X: =444
+            Y: =5

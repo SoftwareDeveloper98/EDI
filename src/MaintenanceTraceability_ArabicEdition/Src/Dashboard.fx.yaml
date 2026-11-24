@@ -1,0 +1,202 @@
+﻿Dashboard As screen:
+    OnVisible: =Refresh('Sample List');
+
+    Rectangle1_4 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =39
+        Width: =640
+        Y: =1097
+        ZIndex: =1
+
+    Rectangle1_5 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =78
+        Width: =640
+        ZIndex: =2
+
+    Label1_5 As label:
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =39
+        Size: =20
+        Text: =User().FullName
+        Width: =332
+        Y: =1096
+        ZIndex: =3
+
+    Icon1_1 As icon.BackArrow:
+        Color: =RGBA(15, 118, 110, 1)
+        Icon: =Icon.BackArrow
+        OnSelect: |-
+            =Set(DevID,"0");
+            Navigate('Welcome Screen');
+        X: =9
+        Y: =9
+        ZIndex: =4
+
+    Label1_6 As label:
+        Align: =Align.Center
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =25
+        Text: ="منصه العمل"
+        Width: =328
+        X: =156
+        Y: =3
+        ZIndex: =5
+
+    Group1 As group:
+        Height: =5
+        Width: =5
+        X: =40
+        Y: =40
+        ZIndex: =11
+
+        Rectangle2 As rectangle:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =2
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =357
+            Width: =240
+            X: =352
+            Y: =135
+            ZIndex: =6
+
+        Image3 As image:
+            Height: =138
+            Image: ='Fire Extinguisher Icon'
+            Width: =138
+            X: =403
+            Y: =164
+            ZIndex: =7
+
+        Label1_7 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =70
+            Size: =20
+            Text: ="فحص طفاية حريق "
+            Width: =176
+            X: =384
+            Y: =410
+            ZIndex: =8
+
+        Label1_8 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Size: =20
+            Text: ="لم يتم البدء"
+            Width: =176
+            X: =384
+            Y: =316
+            ZIndex: =9
+
+        Label1_9 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Live: =Live.Polite
+            Size: =20
+            Text: =CountRows(Filter('Sample List',Status.Value="Pending"))
+            Width: =176
+            X: =384
+            Y: =363
+            ZIndex: =10
+
+    Button1_1 As button:
+        Color: =RGBA(15, 118, 110, 1)
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =46
+        HoverFill: =Self.Color
+        OnSelect: =Navigate(Done);
+        Size: =24
+        Text: ="تفاصيل"
+        Width: =240
+        X: =46
+        Y: =492
+        ZIndex: =16
+
+    Group1_1 As group:
+        Height: =5
+        Width: =5
+        X: =20
+        Y: =20
+        ZIndex: =16
+
+        Rectangle2_1 As rectangle:
+            BorderColor: =RGBA(227, 154, 18, 1)
+            BorderThickness: =2
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =357
+            Width: =240
+            X: =46
+            Y: =135
+            ZIndex: =11
+
+        Image3_1 As image:
+            Height: =138
+            Image: ='Fire Extinguisher Icon'
+            Width: =138
+            X: =97
+            Y: =164
+            ZIndex: =12
+
+        Label1_12 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =70
+            Size: =20
+            Text: ="فحص طفاية حريق "
+            Width: =176
+            X: =78
+            Y: =410
+            ZIndex: =13
+
+        Label1_10 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Size: =20
+            Text: ="تم الانتهاء من"
+            Width: =176
+            X: =78
+            Y: =316
+            ZIndex: =14
+
+        Label1_11 As label:
+            Align: =Align.Center
+            Color: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Live: =Live.Polite
+            Size: =20
+            Text: =CountRows(Filter('Sample List',Status.Value="Done"))
+            Width: =176
+            X: =78
+            Y: =363
+            ZIndex: =15
+
+    Button1_2 As button:
+        Color: =RGBA(15, 118, 110, 1)
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =46
+        HoverFill: =Self.Color
+        OnSelect: =Navigate(Pending);
+        Size: =24
+        Text: ="تفاصيل"
+        Width: =240
+        X: =352
+        Y: =492
+        ZIndex: =17
+

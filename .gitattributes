@@ -1,0 +1,20 @@
+# Normalise line endings so Windows and macOS/Linux contributors produce identical diffs.
+* text=auto eol=lf
+
+# Binary artefacts - never diff or normalise
+*.zip    binary
+*.msapp  binary
+*.msapr  binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pack   binary
+
+# GitHub language stats: Power Fx YAML is source, packaged solutions are not
+*.zip    linguist-generated=true
+*.msapr  linguist-generated=true
+src/**/Entropy/*          linguist-generated=true
+src/**/pkgs/*             linguist-generated=true
+src/**/ControlTemplates.json linguist-generated=true

@@ -1,0 +1,438 @@
+﻿"'Add New Report' As screen":
+    Height: |
+        =1550
+
+    Rectangle1_12 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =39
+        Width: =640
+        Y: =1510
+        ZIndex: =1
+
+    Rectangle1_13 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =78
+        Width: =640
+        ZIndex: =2
+
+    Label1_17 As label:
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =39
+        Size: =20
+        Text: =User().FullName
+        Width: =332
+        Y: =1510
+        ZIndex: =3
+
+    Icon1_4 As icon.BackArrow:
+        Color: =RGBA(15, 118, 110, 1)
+        Icon: =Icon.BackArrow
+        OnSelect: |-
+            =Set(DevID,"0");
+            Navigate('Welcome Screen');
+        X: =9
+        Y: =9
+        ZIndex: =4
+
+    Label1_18 As label:
+        Align: =Align.Center
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =25
+        Text: ="فحص طفاية حريق"
+        Width: =328
+        X: =156
+        Y: =3
+        ZIndex: =5
+
+    Label1_19 As label:
+        Align: =Align.Right
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =65
+        Size: =22
+        Text: ="طفاية حريق"
+        Width: =155
+        X: =485
+        Y: =78
+        ZIndex: =6
+
+    Label1_20 As label:
+        Align: =Align.Right
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =64
+        Size: =22
+        Text: =DevID
+        Width: =155
+        X: =329
+        Y: =78
+        ZIndex: =7
+
+    Label1_21 As label:
+        Align: =Align.Right
+        Color: =RGBA(31, 41, 51, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="لا يوجد أي عوائق تمنع الوصول للطفاية"
+        Width: =446
+        X: =194
+        Y: =146
+        ZIndex: =8
+
+    Toggle1 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =158
+        ZIndex: =9
+
+    TextInput1 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =218
+        ZIndex: =10
+
+    Rectangle1_14 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =3
+        Width: =640
+        Y: =142
+        ZIndex: =11
+
+    Rectangle1_15 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =300
+        ZIndex: =12
+
+    Label1_22 As label:
+        Align: =Align.Right
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="الطفاية مؤمنة (قاعدة ثابتة / حامل سليم)"
+        Width: =446
+        X: =194
+        Y: =302
+        ZIndex: =13
+
+    Toggle1_1 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =314
+        ZIndex: =14
+
+    TextInput1_1 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =374
+        ZIndex: =15
+
+    Rectangle1_16 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =456
+        ZIndex: =16
+
+    Label1_23 As label:
+        Align: =Align.Right
+        Color: =RGBA(31, 41, 51, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="بدن الطفاية سليم، لا يوجد صدأ علي الأجزاء المعدنية،لا توجد اّثار صدمات او كسر "
+        Width: =446
+        X: =194
+        Y: =458
+        ZIndex: =17
+
+    Toggle1_2 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =470
+        ZIndex: =18
+
+    TextInput1_2 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =530
+        ZIndex: =19
+
+    Rectangle1_17 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =612
+        ZIndex: =20
+
+    Label1_24 As label:
+        Align: =Align.Right
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="لا يوجد شروخ او تسريب علي الخرطوم او المخرج"
+        Width: =446
+        X: =194
+        Y: =614
+        ZIndex: =21
+
+    Toggle1_3 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =626
+        ZIndex: =22
+
+    TextInput1_3 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =686
+        ZIndex: =23
+
+    Rectangle1_18 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =768
+        ZIndex: =24
+
+    Label1_25 As label:
+        Align: =Align.Right
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="المقبض سليم (لا يوجد كسر او شروخ او تسريب)"
+        Width: =446
+        X: =194
+        Y: =770
+        ZIndex: =25
+
+    Toggle1_4 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =782
+        ZIndex: =26
+
+    TextInput1_4 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =842
+        ZIndex: =27
+
+    Rectangle1_19 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =924
+        ZIndex: =28
+
+    Label1_26 As label:
+        Align: =Align.Right
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="فتيل الأمان في مكانه و مؤمن بكبسولة"
+        Width: =446
+        X: =194
+        Y: =926
+        ZIndex: =29
+
+    Toggle1_5 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =938
+        ZIndex: =30
+
+    TextInput1_5 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =998
+        ZIndex: =31
+
+    Rectangle1_20 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =1080
+        ZIndex: =32
+
+    Label1_27 As label:
+        Align: =Align.Right
+        Color: =RGBA(31, 41, 51, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="تأكد من ضغط الطفاية (مؤشر العداد عل العلامة الخضراء)"
+        Width: =446
+        X: =194
+        Y: =1080
+        ZIndex: =33
+
+    Toggle1_6 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =1092
+        ZIndex: =34
+
+    TextInput1_6 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =1152
+        ZIndex: =35
+
+    Rectangle1_21 As rectangle:
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =2
+        Width: =640
+        Y: =1229
+        ZIndex: =36
+
+    Label1_28 As label:
+        Align: =Align.Right
+        Color: =RGBA(15, 118, 110, 1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =18
+        Text: ="ملصق التعريف ثابت و مقروء لجهاز الكشف و لا يحتاج لاستبدال"
+        Width: =446
+        X: =194
+        Y: =1229
+        ZIndex: =37
+
+    Toggle1_7 As toggleSwitch:
+        FalseText: ="N"
+        Height: =49
+        Size: =21
+        TextPosition: =TextPosition.Left
+        TrueText: ="Y"
+        Width: =154
+        X: =26
+        Y: =1241
+        ZIndex: =38
+
+    TextInput1_7 As text:
+        Align: =Align.Right
+        BorderColor: =RGBA(15, 118, 110, 1)
+        Default: =""
+        Height: =70
+        HintText: ="تعليق"
+        Size: =21
+        Width: =640
+        Y: =1301
+        ZIndex: =39
+
+    Button1_7 As button:
+        Color: =RGBA(15, 118, 110, 1)
+        Fill: =RGBA(227, 154, 18, 1)
+        Height: =70
+        HoverFill: =Self.Color
+        OnSelect: |-
+            =Patch(
+                'Sample List',
+                LookUp(
+                    'Sample List',
+                    Label1_20.Text in 'Device ID'
+                ),
+                {
+                    Status: {Value:"Done"}
+                }
+            );
+            Notify("تم الاضافة بنجاح",NotificationType.Success);
+            Set(DevID,"0");
+            Navigate('Welcome Screen');
+        Size: =24
+        Text: ="إضافة"
+        Width: =280
+        X: =186
+        Y: =1416
+        ZIndex: =40
+

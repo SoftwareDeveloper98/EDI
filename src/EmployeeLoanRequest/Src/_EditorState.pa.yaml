@@ -1,0 +1,21 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+EditorState:
+  ScreensOrder:
+    - Welcome Screen
+    - Create New Request
+    - Requests Overview_Manager View
+    - Requests Overview_HR View
+    - Requests Overview_Finance View
+    - Requests Overview_CEO
+    - View Request_Manager
+    - View Request_HR
+    - View Request_Finance
+    - View Request_CEO
+    - success screen

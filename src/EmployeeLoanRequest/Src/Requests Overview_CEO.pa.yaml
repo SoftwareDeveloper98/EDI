@@ -1,0 +1,479 @@
+﻿# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Requests Overview_CEO:
+    Properties:
+      Fill: =RGBA(255,255,255,1)
+      LoadingSpinnerColor: =RGBA(198, 40, 40, 1)
+      OnVisible: |-
+        =Refresh('Loan Request List');
+        Reset(SearchInput_3);
+
+        ClearCollect(
+            LocalLoanRequestList,
+            'Loan Request List'
+        );
+
+        ClearCollect(
+            ManagerCollection,
+            Filter(
+                LocalLoanRequestList,
+                Int(Code) in ForAll(EmployeeInfo, Int(EmployeeCode))
+            )
+        );
+    Children:
+      - Button4_4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            DisabledFill: =RGBA(227, 154, 18, 0.66)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(198, 40, 40, 1)
+            Font: =Font.'Open Sans'
+            Height: =768
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(198, 40, 40, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: =
+            Visible: =View_PoP
+            Width: =1366
+      - Label2_9:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Font: =Font.'Open Sans'
+            Text: =
+            X: =462
+      - Button5_18:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            DisabledColor: =RGBA(255, 255, 255, 1)
+            DisabledFill: =RGBA(227, 154, 18, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(198, 40, 40, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =50
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(198, 40, 40, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Size: =25
+            Text: =" Requests Overview"
+            Width: =1342
+            X: =12
+            Y: =12
+      - Icon2_5:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(227, 154, 18, 1)
+            Height: =53
+            Icon: =Icon.BackArrow
+            OnSelect: =Back()
+            Width: =45
+            X: =53
+            Y: =12
+      - Image7_3:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Height: =53
+            Image: ='app-logo'
+            X: =1217
+            Y: =12
+      - Button4_26:
+          Control: Classic/Button@2.2.0
+          Group: Group4
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(198, 40, 40, 1)
+            DisabledColor: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="Employee Name"
+            Width: =206
+            X: =37
+            Y: =77
+      - Button4_27:
+          Control: Classic/Button@2.2.0
+          Group: Group4
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(198, 40, 40, 1)
+            DisabledColor: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="Code"
+            Width: =206
+            X: =507
+            Y: =77
+      - Button4_28:
+          Control: Classic/Button@2.2.0
+          Group: Group4
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(198, 40, 40, 1)
+            DisabledColor: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="Job Title"
+            Width: =206
+            X: =738
+            Y: =77
+      - Button4_29:
+          Control: Classic/Button@2.2.0
+          Group: Group4
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(198, 40, 40, 1)
+            DisabledColor: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="Request Status"
+            Width: =206
+            X: =984
+            Y: =77
+      - Button5_19:
+          Control: Classic/Button@2.2.0
+          Group: Group4
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(227, 154, 18, 0.24)
+            DisabledColor: =RGBA(227, 154, 18, 0.12)
+            DisabledFill: =RGBA(227, 154, 18, 0.11)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(227, 154, 18, 0.11)
+            Font: =Font.'Open Sans'
+            Height: =638
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(198, 40, 40, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: =
+            Width: =1342
+            X: =12
+            Y: =113
+      - Label7_3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 118, 110, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =88
+            Size: =20
+            Text: ="Are you sure you want to delete this request ?"
+            Visible: =View_PoP
+            Width: =743
+            X: =310
+            Y: =305
+      - Button1_7:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Fill: =RGBA(227, 154, 18, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(198, 40, 40, 1), -20%)
+            OnSelect: |+
+              =
+              Set(View_PoP,false);
+              Notify("The request to delete has been canceled.");
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Cancel"
+            Visible: =View_PoP
+            X: =836
+            Y: =470
+      - Gallery2_4:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Group: Group4
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Height: =637
+            Items: |
+              =Sort(
+                  Filter(
+                      LocalLoanRequestList,
+                      (
+                          (Request_Status = "Accepted by Remuneration" && IsNumeric(Month) && Value(Month) > 2) || 
+                          Request_Status = "Accepted by Remuneration and CEO"
+                      ) &&
+                      (IsBlank(SearchInput_3.Text) || Find(SearchInput_3.Text, Text(Code)) > 0) // Replace 'Code' with the field you want to search
+                  ),
+                  Value(ID),
+                  SortOrder.Descending
+              )
+            Transition: =Transition.Pop
+            Width: =1327
+            X: =27
+            Y: =115
+          Children:
+            - NextArrow1_4:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  AccessibleLabel: =Self.Tooltip
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(227, 154, 18, 1)
+                  DisabledBorderColor: =RGBA(31, 41, 51, 1)
+                  DisabledColor: =RGBA(95, 107, 118, 1)
+                  Height: =65
+                  Icon: =Icon.ChevronRight
+                  OnSelect: =Navigate('View Request_CEO',ScreenTransition.Fade);
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  Tooltip: ="View item details"
+                  Width: =65
+                  X: =1198
+                  Y: =17
+            - Subtitle1_12:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Bold, FontWeight.Semibold)
+                  Height: =37
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: =ThisItem.Employee_Name
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =210
+                  X: =18
+                  Y: =36
+            - Title2_4:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Bold, FontWeight.Semibold)
+                  Height: =37
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.Code
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =200
+                  X: =558
+                  Y: =36
+            - Subtitle1_13:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Bold, FontWeight.Semibold)
+                  Height: =37
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: |+
+                    =
+
+
+                    ThisItem.Job_Title
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =180
+                  X: =765
+                  Y: =36
+            - Subtitle1_14:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Bold, FontWeight.Semibold)
+                  Height: =45
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: |+
+                    =
+                    ThisItem.Request_Status
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =244
+                  X: =961
+                  Y: =36
+            - Separator2_4:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(11, 79, 74, 1)
+                  Fill: =RGBA(227, 154, 18, 0.4)
+                  Height: =3
+                  OnSelect: =Select(Parent)
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - Self.Height
+            - Subtitle1_15:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(31, 41, 51, 1)
+                  Color: =RGBA(95, 107, 118, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Bold, FontWeight.Semibold)
+                  Height: =37
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: =ThisItem.Request_ID
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =210
+                  X: =232
+                  Y: =36
+      - SearchInput_3:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =36
+            HintText: ="Search here"
+            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =50
+            Width: =280
+            X: =890
+            Y: =19
+      - Icon4_4:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(11, 79, 74, 1)
+            Height: =30
+            Icon: =Icon.Search
+            Width: =47
+            X: =889
+            Y: =22
+      - Button4_33:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(198, 40, 40, 1)
+            DisabledColor: =RGBA(31, 41, 51, 1)
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(13, 132, 120, 1)
+            Font: =Font.'Open Sans'
+            Height: =36
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Text: ="Request ID"
+            Width: =206
+            X: =266
+            Y: =77
