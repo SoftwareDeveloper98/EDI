@@ -68,11 +68,54 @@ never for body text.
 2. **Headers and app bars**: `primaryDark` fill with white text. Secondary frames use `graphite`.
 3. **Status chips**: tint background (`successTint`, `warningTint`, `dangerTint`, `primaryTint`) with the matching
    solid colour for text; use `warningDark` for warning *text* because `warning` is too light on white.
-4. **Hover / pressed states** are derived with `ColorFade` from the control's base token rather than
-   introducing new colours.
+4. **Hover / pressed states** are derived with `ColorFade` from the control's own fill (see
+   [Shape and interaction](#shape-and-interaction)) rather than introducing new colours.
 5. **Errors**: `danger` for borders and messages. The apps no longer use the named `Color.Red`.
 6. **Text** is `ink` on light surfaces and white on `primary`, `primaryDark`, `graphite`, `success` and `danger`.
    Use `muted` for captions and helper text.
+
+## Shape and interaction
+
+Version 1.2 adds a shared set of shape, state and accessibility rules. They are applied and enforced by
+[`scripts/modernize.py`](../scripts/modernize.py), so new screens inherit them automatically.
+
+| Element | Standard |
+|---|---|
+| **Text inputs** | 8 px corners, border no thicker than 2 px, 3 px `primary` focus ring |
+| **Drop-downs, combo boxes, date pickers** | 3 px `primary` focus ring |
+| **Buttons** | Existing pill buttons keep their radius; square buttons get 8 px corners; borders are never thicker than 2 px |
+| **Hover / pressed** | Fill darkens by 10 % on hover and 20 % on press, derived from the button's own `Fill`; text keeps its colour |
+| **Decorative banners** | Disabled, text-less buttons used as banner strips are left untouched |
+| **Icons and arrows** | Clickable icons get an `AccessibleLabel` and a matching `Tooltip` (Back, Next, Refresh, Search...) |
+| **Buttons with text** | `AccessibleLabel = Self.Text`, so screen readers announce the visible label |
+| **Errors** | Every app has an `App.OnError` handler that traces the technical message and shows a friendly notification |
+
+Corner radius scale: **8 px** for inputs and small buttons, **pill** (radius greater than half the height) for primary
+call-to-action buttons.
+
+### Imagery
+
+All artwork is generated and brand-neutral:
+
+* **Brand mark**: a gradient squircle holding an open ring and a check, which suits inspection, approval and
+  compliance workflows.
+* **Backgrounds**: soft mesh gradients with a fine grain; light variants for content screens and deep teal-to-ink
+  variants for hero and mobile screens.
+* **Platform mark**: three overlapping discs in `graphite`, `success` and `primary`.
+
+### Adopting named formulas (optional)
+
+Colours are still literal `RGBA(...)` values in the Power Fx so that each app stays self-contained. To manage
+the palette from one place inside Studio, define the tokens once as named formulas in `App.Formulas` and refer to
+them by name:
+
+```powerfx
+clrPrimary = RGBA(15, 118, 110, 1);
+clrPrimaryDark = RGBA(11, 79, 74, 1);
+clrDanger = RGBA(198, 40, 40, 1);
+```
+
+See [`CODE_REVIEW.md`](CODE_REVIEW.md#1-replace-hard-coded-colours-with-named-formulas) for the migration plan.
 
 ## Applying or changing the palette
 
@@ -82,6 +125,10 @@ python scripts/retheme.py --src src
 
 # check only (this is what CI runs); exits 1 if any source file drifts from the tokens
 python scripts/retheme.py --src src --check
+
+# apply or verify the shape, state and accessibility standards
+python scripts/modernize.py --src src
+python scripts/modernize.py --src src --check
 
 # refresh the preview image above
 python scripts/generate_palette_preview.py

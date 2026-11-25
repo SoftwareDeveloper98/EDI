@@ -61,28 +61,28 @@ GRAY_RAMP = [  # (upper lightness bound, token)
 
 def classify(r: int, g: int, b: int) -> tuple[int, int, int]:
     """Map an arbitrary legacy colour to the closest design token by hue and lightness."""
-    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    h, light, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     hue = h * 360
     if s < 0.10:
         for bound, name in GRAY_RAMP:
-            if l < bound:
+            if light < bound:
                 return rgb(name)
     if hue <= 10 or hue >= 340:                      # red family
-        return rgb("dangerTint") if l > 0.85 else rgb("danger")
+        return rgb("dangerTint") if light > 0.85 else rgb("danger")
     if hue <= 70:                                    # orange / amber / yellow
-        if l > 0.88:
+        if light > 0.88:
             return rgb("warningTint")
-        return rgb("warningDark") if l < 0.42 else rgb("warning")
+        return rgb("warningDark") if light < 0.42 else rgb("warning")
     if hue <= 170:                                   # green
-        return rgb("successTint") if l > 0.88 else rgb("success")
+        return rgb("successTint") if light > 0.88 else rgb("success")
     # cyan, blue, indigo, purple -> primary family
-    if l < 0.15:
+    if light < 0.15:
         return rgb("primaryDark")
-    if l < 0.45:
+    if light < 0.45:
         return rgb("primary")
-    if l < 0.62:
+    if light < 0.62:
         return rgb("primaryLight")
-    return rgb("primaryTint") if l > 0.88 else rgb("primaryTintStrong")
+    return rgb("primaryTint") if light > 0.88 else rgb("primaryTintStrong")
 
 
 RGBA = re.compile(r"\b(RGBA)\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*([^)]+?)\s*\)", re.I)

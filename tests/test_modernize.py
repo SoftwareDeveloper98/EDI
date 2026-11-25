@@ -1,0 +1,104 @@
+import unittest
+
+import modernize as M
+
+MODERN = """\
+Screens:
+  Home:
+    Children:
+      - Save:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Fill: =RGBA(15, 118, 110, 1)
+            Height: =40
+            OnSelect: =Navigate(Next)
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Text: ="Save"
+"""
+
+LEGACY = """\
+App As appinfo:
+    BackEnabled: =false
+
+Home As screen:
+    Name As text:
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =40
+"""
+
+
+class PlanTests(unittest.TestCase):
+    def test_square_button_is_rounded_and_gets_states_and_label(self):
+        props = {"RadiusTopLeft": "0", "RadiusTopRight": "0", "RadiusBottomLeft": "0", "RadiusBottomRight": "0",
+                 "Text": '"Save"', "Fill": "RGBA(15, 118, 110, 1)"}
+        out = M.plan("button", props)
+        self.assertEqual(out["RadiusTopLeft"], "8")
+        self.assertEqual(out["HoverFill"], "ColorFade(Self.Fill, -10%)")
+        self.assertEqual(out["PressedFill"], "ColorFade(Self.Fill, -20%)")
+        self.assertEqual(out["AccessibleLabel"], "Self.Text")
+
+    def test_pill_and_default_radius_buttons_are_left_alone(self):
+        pill = dict.fromkeys(M.RADIUS, "100")
+        self.assertNotIn("RadiusTopLeft", M.plan("button", pill))
+        self.assertNotIn("RadiusTopLeft", M.plan("button", {}))  # absent means the template default (10)
+
+    def test_disabled_banner_buttons_are_skipped(self):
+        self.assertEqual(M.plan("button", {"DisplayMode": "DisplayMode.Disabled", "Text": '"x"'}), {})
+
+    def test_transparent_buttons_keep_their_states(self):
+        out = M.plan("button", {"Fill": "RGBA(0, 0, 0, 0)", "Text": '"x"'})
+        self.assertNotIn("HoverFill", out)
+
+    def test_text_input_default_radius_becomes_8_with_focus_ring(self):
+        out = M.plan("textinput", {})
+        self.assertEqual(out["RadiusTopLeft"], "8")
+        self.assertEqual(out["FocusedBorderColor"], M.PRIMARY)
+        self.assertEqual(out["FocusedBorderThickness"], M.FOCUS_THICKNESS)
+
+    def test_heavy_borders_are_reduced(self):
+        self.assertEqual(M.plan("button", {"BorderThickness": "10", "Text": '"x"'})["BorderThickness"], "2")
+        self.assertNotIn("BorderThickness", M.plan("button", {"BorderThickness": "1", "Text": '"x"'}))
+
+    def test_icons_need_a_handler_to_be_labelled(self):
+        self.assertEqual(M.plan("icon", {}, "BackArrow"), {})
+        out = M.plan("icon", {"OnSelect": "Back()"}, "BackArrow")
+        self.assertEqual(out["AccessibleLabel"], '"Back"')
+        self.assertEqual(out["Tooltip"], '"Back"')
+
+    def test_app_gets_global_error_handler_once(self):
+        self.assertIn("OnError", M.plan("app", {}))
+        self.assertNotIn("OnError", M.plan("app", {"OnError": M.MULTI}))
+
+    def test_multiline_values_are_never_rewritten(self):
+        self.assertNotIn("HoverFill", M.plan("button", {"HoverFill": M.MULTI, "Text": '"x"'}))
+
+
+class RewriteTests(unittest.TestCase):
+    def test_modern_rewrite_is_sorted_and_idempotent(self):
+        once = M.rewrite_yaml(MODERN, legacy=False)
+        self.assertIn("AccessibleLabel: =Self.Text", once)
+        self.assertIn("RadiusTopLeft: =8", once)
+        keys = [ln.split(":")[0].strip() for ln in once.splitlines() if ln.startswith(" " * 12)]
+        self.assertEqual(keys, sorted(keys))
+        self.assertEqual(M.rewrite_yaml(once, legacy=False), once)
+
+    def test_legacy_rewrite_adds_on_error_and_input_styling(self):
+        once = M.rewrite_yaml(LEGACY, legacy=True)
+        self.assertIn("OnError: |-", once)
+        self.assertIn("Notify(", once)
+        self.assertIn("FocusedBorderColor: =RGBA(15, 118, 110, 1)", once)
+        self.assertEqual(M.rewrite_yaml(once, legacy=True), once)
+
+    def test_bom_and_crlf_are_preserved(self):
+        text = "\ufeff" + LEGACY.replace("\n", "\r\n")
+        out = M.rewrite_yaml(text, legacy=True)
+        self.assertTrue(out.startswith("\ufeff"))
+        self.assertIn("\r\n", out)
+        self.assertNotIn("\r\r", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

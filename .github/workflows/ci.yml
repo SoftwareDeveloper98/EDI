@@ -8,19 +8,43 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  validate:
-    name: Validate repository
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check scripts tests
 
-      - name: Design tokens are applied everywhere
+  validate:
+    name: Validate (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Colours and fonts match design/tokens.json
         run: python scripts/retheme.py --src src --check
+
+      - name: Interaction and accessibility standards are applied
+        run: python scripts/modernize.py --src src --check
 
       - name: Packages, versions and placeholders
         run: python scripts/validate_repo.py

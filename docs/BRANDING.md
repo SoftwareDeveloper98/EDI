@@ -7,13 +7,14 @@ palette. They contain no corporate logos, trademarks or photography, so the repo
 
 | Resource name | Description |
 |---|---|
-| `Company Logo` | Wide logo placeholder bundled with the maintenance and safety apps |
-| `Platform Logo` | Three-disc platform mark shown in the maintenance and safety apps |
+| `Company Logo` | Wide canvas holding the brand mark, bundled with the maintenance and safety apps |
+| `Platform Logo` | Three-disc (graphite, green, teal) platform mark shown in the maintenance and safety apps |
 | `Brand Icon` | Square icon bundled with the Arabic edition |
 | `Fire Extinguisher Icon` | Fire-safety pictogram bundled with the Arabic edition |
-| `HR letter bg` and the other background resources | Screen backgrounds: teal waves, gradients and subtle hexagon patterns |
+| `HR letter bg` and the other background resources | Screen backgrounds: soft mesh gradients, layered teal waves and fine grain |
 
-The app tile of each solution (`CanvasApps/*_BackgroundImageUri`) is a teal hexagon emblem.
+The app tile of each solution (`CanvasApps/*_BackgroundImageUri`) shows the brand mark: a teal squircle holding an open
+ring and a check.
 
 ## Applying your own identity
 

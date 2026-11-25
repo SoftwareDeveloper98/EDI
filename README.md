@@ -17,23 +17,25 @@ standard Microsoft 365 connectors, and ships with its full Power Fx source for r
 * **No premium licensing**: SharePoint Online, Office 365 Users, Office 365 Groups and Power Automate only.
 * **One design system**: a single token file drives colours across all apps ([details](docs/DESIGN_SYSTEM.md)).
 * **Source-controlled**: unpacked Power Fx YAML under `src/`, line endings normalised, diffs reviewable.
-* **Guarded by CI**: palette drift, package integrity and placeholder hygiene are checked on every push.
+* **Modern, accessible UI**: rounded inputs, visible focus rings, consistent hover/pressed states and screen-reader labels.
+* **Resilient**: every app has a global error handler that logs the problem and shows a friendly message.
+* **Guarded by CI**: tests, lint, palette and interaction standards, package integrity and placeholder hygiene are checked on every push.
 * **Neutral branding**: generated artwork only; bring your own identity in your tenant ([guide](docs/BRANDING.md)).
 
 ## Applications
 
 | Solution package | Description |
 |---|---|
-| [`HRLetterSelfService`](solutions/HRLetterSelfService_1_1_0_0.zip) | Employee HR letter generation, legal review and request management portal. Includes 3 cloud flows. |
-| [`EmployeeLoanRequest`](solutions/EmployeeLoanRequest_1_1_0_0.zip) | Loan application with a multi-tier approval matrix (Manager, HR, Finance, CEO) and CSV export. Includes 2 cloud flows. |
-| [`MaintenanceTraceabilityMobileApp`](solutions/MaintenanceTraceabilityMobileApp_1_1_0_0.zip) | Field app for equipment checklists, shift handovers and device inspection logging. |
-| [`MaintenanceTraceabilityWebPortal`](solutions/MaintenanceTraceabilityWebPortal_1_1_0_0.zip) | Web console for equipment monitoring, checklist answers and role-based access control. |
-| [`MaintenanceTraceabilityArabicEdition`](solutions/MaintenanceTraceabilityArabicEdition_1_1_0_0.zip) | Arabic, right-to-left edition of the maintenance and fire-safety inspection app. |
-| [`SafetyInspectionMobileApp`](solutions/SafetyInspectionMobileApp_1_1_0_0.zip) | Hazard logging, shift evaluations and batch answer upload. Includes 1 cloud flow. |
-| [`SafetyBarriersAdminPortal`](solutions/SafetyBarriersAdminPortal_1_1_0_0.zip) | Oversight console for safety-barrier configuration, compliance auditing and status tracking. |
-| [`SafetyBarriersInspectionApp`](solutions/SafetyBarriersInspectionApp_1_1_0_0.zip) | Mobile inspection app with barcode/QR scanning for barrier verification and field tests. |
+| [`HRLetterSelfService`](solutions/HRLetterSelfService_1_2_0_0.zip) | Employee HR letter generation, legal review and request management portal. Includes 3 cloud flows. |
+| [`EmployeeLoanRequest`](solutions/EmployeeLoanRequest_1_2_0_0.zip) | Loan application with a multi-tier approval matrix (Manager, HR, Finance, CEO) and CSV export. Includes 2 cloud flows. |
+| [`MaintenanceTraceabilityMobileApp`](solutions/MaintenanceTraceabilityMobileApp_1_2_0_0.zip) | Field app for equipment checklists, shift handovers and device inspection logging. |
+| [`MaintenanceTraceabilityWebPortal`](solutions/MaintenanceTraceabilityWebPortal_1_2_0_0.zip) | Web console for equipment monitoring, checklist answers and role-based access control. |
+| [`MaintenanceTraceabilityArabicEdition`](solutions/MaintenanceTraceabilityArabicEdition_1_2_0_0.zip) | Arabic, right-to-left edition of the maintenance and fire-safety inspection app. |
+| [`SafetyInspectionMobileApp`](solutions/SafetyInspectionMobileApp_1_2_0_0.zip) | Hazard logging, shift evaluations and batch answer upload. Includes 1 cloud flow. |
+| [`SafetyBarriersAdminPortal`](solutions/SafetyBarriersAdminPortal_1_2_0_0.zip) | Oversight console for safety-barrier configuration, compliance auditing and status tracking. |
+| [`SafetyBarriersInspectionApp`](solutions/SafetyBarriersInspectionApp_1_2_0_0.zip) | Mobile inspection app with barcode/QR scanning for barrier verification and field tests. |
 
-All packages are unmanaged solutions, version `1.1.0.0`.
+All packages are unmanaged solutions, version `1.2.0.0`.
 
 ## Quick start
 
@@ -63,8 +65,9 @@ Everything is cloud-native Microsoft 365: no on-premises data gateway and no pre
 ├── src/          Unpacked canvas-app source: Power Fx YAML, manifests, assets
 ├── design/       tokens.json, the single source of truth for colour
 ├── docs/         Configuration, deployment, design system, branding, development
-├── scripts/      retheme.py, validate_repo.py, generate_palette_preview.py
-└── .github/      CI workflow, issue and pull-request templates
+├── scripts/      retheme, modernize, audit, validate_repo, generate_palette_preview
+├── tests/        Unit tests for the tooling and source-conformance checks
+└── .github/      CI and release workflows, Dependabot, issue and pull-request templates
 ```
 
 ## Documentation
@@ -75,7 +78,8 @@ Everything is cloud-native Microsoft 365: no on-premises data gateway and no pre
 | [Deployment](docs/DEPLOYMENT.md) | Importing with the maker portal or `pac` |
 | [Design system](docs/DESIGN_SYSTEM.md) | Tokens, contrast, typography, usage rules, retheming |
 | [Branding](docs/BRANDING.md) | Image resources and applying your own identity |
-| [Development](docs/DEVELOPMENT.md) | Source layout, repacking, validation, release checklist |
+| [Development](docs/DEVELOPMENT.md) | Source layout, repacking, validation, releases |
+| [Code review](docs/CODE_REVIEW.md) | Code-quality metrics and a prioritised refactoring backlog |
 
 ## Contributing
 

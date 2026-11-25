@@ -1,0 +1,41 @@
+# Install once with:  pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=10240"]
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+        exclude: '\.(zip|png|jpe?g|msapp|msapr)$'
+      - id: end-of-file-fixer
+        exclude: '^(src|solutions)/|\.(png|jpe?g|zip)$'
+      - id: trailing-whitespace
+        exclude: '^(src|solutions)/|\.md$|\.(png|jpe?g|zip)$'
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+
+  - repo: local
+    hooks:
+      - id: design-tokens
+        name: colours and fonts match design/tokens.json
+        entry: python scripts/retheme.py --src src --check
+        language: system
+        pass_filenames: false
+        files: ^(src|design)/
+      - id: app-standards
+        name: interaction and accessibility standards
+        entry: python scripts/modernize.py --src src --check
+        language: system
+        pass_filenames: false
+        files: ^src/
+      - id: repo-validation
+        name: packages, versions and placeholders
+        entry: python scripts/validate_repo.py
+        language: system
+        pass_filenames: false
+        files: ^(src|solutions)/

@@ -10,9 +10,14 @@ Thanks for helping improve these solutions. This guide keeps contributions easy 
 4. Run the checks locally:
 
    ```bash
-   python scripts/retheme.py --src src --check
-   python scripts/validate_repo.py
+   python -m unittest discover -s tests -t .   # unit tests and source conformance
+   python scripts/retheme.py --src src --check    # colours and fonts
+   python scripts/modernize.py --src src --check  # interaction and accessibility standards
+   python scripts/validate_repo.py                # packages, versions, placeholders
+   ruff check scripts tests                       # lint (pip install ruff)
    ```
+
+   Or install the hooks once with `pip install pre-commit && pre-commit install`.
 
 5. Open a pull request using the template. Link any related issue.
 
@@ -20,6 +25,8 @@ Thanks for helping improve these solutions. This guide keeps contributions easy 
 
 * **Colours come from the tokens.** Do not hard-code new `RGBA(...)` values; use a token from
   [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md). CI fails if a source file drifts from the palette.
+* **Follow the interaction standards.** Run `python scripts/modernize.py --src src` after adding controls; it applies
+  the radius, focus, hover/pressed and accessibility rules for you.
 * **Keep connectors standard.** Changes must not introduce premium connectors or on-premises gateways.
 * **No real data.** Use placeholders: `https://[YourTenant].sharepoint.com/...`, `@contoso.com` e-mails, zeroed GUIDs.
   Never commit tenant IDs, secrets, personal data, or brand assets you do not own.

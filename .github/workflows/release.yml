@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the tag matches the solution version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          expected="$(echo "$version" | tr . _)"
+          ls solutions/*_"$expected".zip > /dev/null \
+            || { echo "No packages named *_${expected}.zip for tag ${GITHUB_REF_NAME}"; exit 1; }
+
+      - name: Run all checks
+        run: |
+          python -m unittest discover -s tests -t . -v
+          python scripts/retheme.py --src src --check
+          python scripts/modernize.py --src src --check
+          python scripts/validate_repo.py
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          expected="$(echo "$version" | tr . _)"
+          cd solutions
+          sha256sum *_"$expected".zip > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" *_"$expected".zip SHA256SUMS.txt \
+            --title "Release $version" --generate-notes --repo "$GITHUB_REPOSITORY"
