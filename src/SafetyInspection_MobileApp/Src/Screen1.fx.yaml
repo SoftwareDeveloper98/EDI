@@ -142,7 +142,10 @@
         ZIndex: =2
 
     Button5 As button:
+        AccessibleLabel: =Self.Text
         Height: =70
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |-
             =    /*ForAll(Sequence(RoundUp(First(SortByColumns(
                     Filter(DeviceChecklistanswersProduction,'Device_Number:Plant'.Value = User_location && Month = 7 && RYear = Value(Year(Today())))
@@ -245,6 +248,8 @@
                             'Device_Number:Plant'.Value = User_location && Month = Value(Month(Today())) && RYear = Value(Year(Today())) && (  'Question ID'.Value =17 || 'Question ID'.Value =18 ||  'Question ID'.Value =19 || 'Question ID'.Value =20 || 'Question ID'.Value =21|| 'Question ID'.Value =22) 
                         )
                     );
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="Button"
         Width: =280

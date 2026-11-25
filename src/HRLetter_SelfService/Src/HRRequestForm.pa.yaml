@@ -137,16 +137,18 @@ Screens:
                         Default: =NameInput_9.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =50
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -224,15 +226,17 @@ Screens:
                         Default: =CodeInput_5.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -310,15 +314,17 @@ Screens:
                         Default: =SectorInput_7.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -396,15 +402,17 @@ Screens:
                         Default: =LocationInput_5.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -482,15 +490,17 @@ Screens:
                         Default: =LevelInput_5.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -611,15 +621,17 @@ Screens:
                         Default: =TitleInput_5.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -697,15 +709,17 @@ Screens:
                         Default: =DepInput_5.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -783,15 +797,17 @@ Screens:
                         Default: =HDateInput_5.SelectedDate
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -869,15 +885,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -955,15 +973,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1041,15 +1061,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1124,6 +1146,8 @@ Screens:
                       Properties:
                         BorderColor: =RGBA(11, 79, 74, 1)
                         DefaultDate: =
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =43
                         IconBackground: =RGBA(13, 132, 120, 1)
@@ -1140,15 +1164,17 @@ Screens:
                         Default: =DatePicker1_8.SelectedDate
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Visible: =false
                         Width: =Parent.Width - 60
@@ -1223,6 +1249,8 @@ Screens:
                       Properties:
                         BorderColor: =RGBA(11, 79, 74, 1)
                         DefaultDate: =
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =43
                         IconBackground: =RGBA(13, 132, 120, 1)
@@ -1239,15 +1267,17 @@ Screens:
                         Default: =DatePicker1_9.SelectedDate
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Visible: =false
                         Width: =Parent.Width - 60
@@ -1326,15 +1356,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1412,15 +1444,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1498,15 +1532,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1584,15 +1620,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1670,15 +1708,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1756,15 +1796,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1843,15 +1885,17 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -1903,12 +1947,14 @@ Screens:
                   - Icon3_10:
                       Control: Classic/Icon@2.5.0
                       Properties:
+                        AccessibleLabel: ="Expand"
                         BorderColor: =RGBA(11, 79, 74, 1)
                         Color: =RGBA(31, 41, 51, 1)
                         Height: =28
                         HoverColor: =RGBA(46, 125, 50, 1)
                         Icon: =Icon.ChevronDown
                         OnSelect: =If(viewOtherDetails = false,  Set(viewOtherDetails,true), Set(viewOtherDetails,false))
+                        Tooltip: ="Expand"
                         Width: =48
                         X: =304
                         Y: =19
@@ -1982,15 +2028,17 @@ Screens:
                         Default: =TotalIncomeRadio_4.Selected.Value
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Visible: =false
                         Width: =Parent.Width - 60
@@ -2071,15 +2119,17 @@ Screens:
                         Default: =SocialInsuranceRadio_4.Selected.Value
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Visible: =false
                         Width: =Parent.Width - 60
@@ -2173,15 +2223,17 @@ Screens:
                         Default: =OtherSpecifyRadio_4.Selected.Value
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Visible: =false
                         Width: =Parent.Width - 60
@@ -2277,16 +2329,18 @@ Screens:
                         Default: =Parent.Default
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =74
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =1236
                         X: =30
@@ -2364,15 +2418,17 @@ Screens:
                         Default: ="New Request"
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -2450,15 +2506,17 @@ Screens:
                         Default: =If(Radio1_5.Selected.Value = "Governmental Entity","Gov. Entity",Radio1_5.Selected.Value )
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -2584,14 +2642,15 @@ Screens:
                   - Button5_4:
                       Control: Classic/Button@2.2.0
                       Properties:
+                        AccessibleLabel: =Self.Text
                         BorderColor: =ColorFade(Self.Fill, -15%)
                         Color: =RGBA(255, 255, 255, 1)
                         DisabledBorderColor: =RGBA(203, 210, 217, 1)
                         Fill: =RGBA(46, 125, 50, 1)
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-                        HoverColor: =RGBA(198, 40, 40, 1)
-                        HoverFill: =RGBA(255, 255, 255, 1)
+                        HoverColor: =Self.Color
+                        HoverFill: =ColorFade(Self.Fill, -10%)
                         OnSelect: |
                           =If(
                               IsBlank(NameCombobox_3.SelectedItems) || // Always check if NameCombobox is filled
@@ -2619,8 +2678,8 @@ Screens:
                               SubmitForm(Form1_5)
                           )
                         PressedBorderColor: =Self.Fill
-                        PressedColor: =Self.Fill
-                        PressedFill: =Self.Color
+                        PressedColor: =Self.Color
+                        PressedFill: =ColorFade(Self.Fill, -20%)
                         Text: ="Request"
                         X: =1137
                         Y: =(Parent.Height - Self.Height) / 2
@@ -2692,15 +2751,17 @@ Screens:
                           ) & "-HRL" & "-" & lastRequest
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -2789,15 +2850,17 @@ Screens:
                           )
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -2861,15 +2924,17 @@ Screens:
                         Default: =SubAreaInput_6.Text
                         DelayOutput: =true
                         DisplayMode: =Parent.DisplayMode
+                        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                        FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =RGBA(11, 79, 74, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
                         Tooltip: =Parent.DisplayName
                         Width: =Parent.Width - 60
                         X: =30
@@ -2925,11 +2990,13 @@ Screens:
       - Icon1_7:
           Control: Classic/Icon@2.5.0
           Properties:
+            AccessibleLabel: ="Back"
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(46, 125, 50, 1)
             Height: =50
             Icon: =Icon.BackArrow
             OnSelect: =Navigate(HomeScreen,ScreenTransition.Fade)
+            Tooltip: ="Back"
             Width: =47
             X: =13
             Y: =5
@@ -2950,12 +3017,14 @@ Screens:
       - Icon3_8:
           Control: Classic/Icon@2.5.0
           Properties:
+            AccessibleLabel: ="Expand"
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(31, 41, 51, 1)
             Height: =28
             HoverColor: =RGBA(46, 125, 50, 1)
             Icon: =Icon.ChevronDown
             OnSelect: =If(viewEmpDetails3 = false,  Set(viewEmpDetails3,true), Set(viewEmpDetails3,false))
+            Tooltip: ="Expand"
             Width: =48
             X: =791
             Y: =75
@@ -3025,6 +3094,8 @@ Screens:
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             DefaultSelectedItems: =LookUp(EmployeeInfo, Lower(Mail) = CurrentUser)
             DisplayFields: =["EmpEngName"]
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             FontWeight: =FontWeight.Lighter
             HoverFill: =RGBA(221, 243, 240, 1)
@@ -3077,9 +3148,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =858
             Y: =226
@@ -3103,9 +3180,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =279
             Y: =226
@@ -3146,6 +3229,8 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             IconBackground: =RGBA(46, 125, 50, 1)
             IconFill: =RGBA(255, 255, 255, 1)
@@ -3204,9 +3289,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =279
             Y: =295
@@ -3247,9 +3338,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =858
             Y: =363
@@ -3290,9 +3387,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =279
             Y: =363
@@ -3333,9 +3436,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =858
             Y: =433
@@ -3370,10 +3479,16 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =42
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: |-
               =If(
                   viewEmpDetails3 = true && NameCombobox_3.Selected.EmpEngName = "Other",
@@ -3420,9 +3535,15 @@ Screens:
                   DisplayMode.Edit,
                   DisplayMode.View
               )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Visible: =If(viewEmpDetails3 = true,true,false)
             X: =279
             Y: =433

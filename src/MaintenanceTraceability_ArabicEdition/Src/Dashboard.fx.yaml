@@ -26,11 +26,13 @@
         ZIndex: =3
 
     Icon1_1 As icon.BackArrow:
+        AccessibleLabel: ="Back"
         Color: =RGBA(15, 118, 110, 1)
         Icon: =Icon.BackArrow
         OnSelect: |-
             =Set(DevID,"0");
             Navigate('Welcome Screen');
+        Tooltip: ="Back"
         X: =9
         Y: =9
         ZIndex: =4
@@ -112,11 +114,15 @@
             ZIndex: =10
 
     Button1_1 As button:
+        AccessibleLabel: =Self.Text
         Color: =RGBA(15, 118, 110, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =46
-        HoverFill: =Self.Color
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: =Navigate(Done);
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="تفاصيل"
         Width: =240
@@ -188,11 +194,15 @@
             ZIndex: =15
 
     Button1_2 As button:
+        AccessibleLabel: =Self.Text
         Color: =RGBA(15, 118, 110, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =46
-        HoverFill: =Self.Color
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: =Navigate(Pending);
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="تفاصيل"
         Width: =240

@@ -89,12 +89,14 @@
         Height: =78
         OnSelect: =Navigate(Dashboard,ScreenTransition.Cover)
         TabIndex: =1
+        Tooltip: ="Back"
         Width: =82
         X: =54
         Y: =1008
         ZIndex: =10
 
     Icon1_3 As icon.Sync:
+        AccessibleLabel: ="Refresh"
         Color: =RGBA(62, 76, 89, 1)
         Height: =68
         Icon: =Icon.Sync
@@ -321,6 +323,7 @@
                 varspinner,
                 false
             );
+        Tooltip: ="Refresh"
         Width: =72
         X: =512
         Y: =1013
@@ -432,6 +435,8 @@
         BarCodeInput As text:
             Align: =Align.Center
             Default: =
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Height: =101
             HintText: ="أدخل الباركود"
             HoverFill: =
@@ -446,11 +451,13 @@
             ZIndex: =13
 
         Button1 As button:
+            AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
-            BorderThickness: =4
+            BorderThickness: =2
             Fill: =RGBA(227, 154, 18, 1)
             Height: =62
-            HoverFill: =RGBA(46, 125, 50, 1)
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: |
                 =If(
                     IsBlank(BarCodeInput.Text),
@@ -491,6 +498,8 @@
                         NotificationType.Error
                     )
                 );
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             Size: =24
             Text: ="تم"
             Width: =195

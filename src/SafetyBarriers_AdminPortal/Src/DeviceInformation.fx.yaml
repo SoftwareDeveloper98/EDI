@@ -166,16 +166,19 @@
         ZIndex: =14
 
     btnCheck As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         Fill: =RGBA(15, 118, 110, 1)
         Height: =64
-        HoverFill: =RGBA(46, 125, 50, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |
             =Navigate(
                 DeviceTest,
                 ScreenTransition.Fade
             );
-        PressedFill: =RGBA(46, 125, 50, 1)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =50
         RadiusBottomRight: =50
         RadiusTopLeft: =50
@@ -238,13 +241,15 @@
                 Default: =Parent.Default
                 DelayOutput: =true
                 DisplayMode: =Parent.DisplayMode
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 Height: =70
                 MaxLength: =Parent.MaxLength
                 PaddingLeft: =5
-                RadiusBottomLeft: =0
-                RadiusBottomRight: =0
-                RadiusTopLeft: =0
-                RadiusTopRight: =0
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =(Parent.Width - 60) * 0.6
@@ -302,14 +307,16 @@
                 DelayOutput: =true
                 DisplayMode: =Parent.DisplayMode
                 Fill: =RGBA(0, 0, 0, 0)
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 FontWeight: =FontWeight.Bold
                 Height: =67
                 MaxLength: =Parent.MaxLength
                 PaddingLeft: =5
-                RadiusBottomLeft: =0
-                RadiusBottomRight: =0
-                RadiusTopLeft: =0
-                RadiusTopRight: =0
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =274
@@ -378,6 +385,8 @@
                 Default: =Parent.Default
                 DelayOutput: =true
                 DisplayMode: =DisplayMode.View
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 Format: =TextFormat.Number
                 Height: =70
                 PaddingLeft: =5
@@ -454,13 +463,15 @@
                 Default: =Parent.Default
                 DelayOutput: =true
                 DisplayMode: =Parent.DisplayMode
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 Height: =70
                 MaxLength: =Parent.MaxLength
                 PaddingLeft: =5
-                RadiusBottomLeft: =0
-                RadiusBottomRight: =0
-                RadiusTopLeft: =0
-                RadiusTopRight: =0
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =(Parent.Width - 60) * 0.6
@@ -531,13 +542,15 @@
                 Default: =Parent.Default
                 DelayOutput: =true
                 DisplayMode: =Parent.DisplayMode
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 Height: =70
                 MaxLength: =Parent.MaxLength
                 PaddingLeft: =5
-                RadiusBottomLeft: =0
-                RadiusBottomRight: =0
-                RadiusTopLeft: =0
-                RadiusTopRight: =0
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =(Parent.Width - 60) * 0.6
@@ -608,13 +621,15 @@
                 Default: =Parent.Default
                 DelayOutput: =true
                 DisplayMode: =Parent.DisplayMode
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 Height: =70
                 MaxLength: =Parent.MaxLength
                 PaddingLeft: =5
-                RadiusBottomLeft: =0
-                RadiusBottomRight: =0
-                RadiusTopLeft: =0
-                RadiusTopRight: =0
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =(Parent.Width - 60) * 0.6
@@ -685,13 +700,15 @@
                 Default: =Parent.Default
                 DelayOutput: =true
                 DisplayMode: =Parent.DisplayMode
+                FocusedBorderColor: =RGBA(15, 118, 110, 1)
+                FocusedBorderThickness: =3
                 Height: =70
                 MaxLength: =Parent.MaxLength
                 PaddingLeft: =5
-                RadiusBottomLeft: =0
-                RadiusBottomRight: =0
-                RadiusTopLeft: =0
-                RadiusTopRight: =0
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =310
@@ -735,6 +752,7 @@
         ZIndex: =17
 
     Icon1_10 As icon.Sync:
+        AccessibleLabel: ="Refresh"
         Color: =RGBA(62, 76, 89, 1)
         Height: =68
         Icon: =Icon.Sync
@@ -1056,6 +1074,7 @@
                 varspinner,
                 false
             );
+        Tooltip: ="Refresh"
         Width: =72
         X: =57
         Y: =1019
@@ -1067,6 +1086,7 @@
         Height: =80
         OnSelect: =Back()
         TabIndex: =1
+        Tooltip: ="Back"
         Width: =80
         X: =513
         Y: =1010

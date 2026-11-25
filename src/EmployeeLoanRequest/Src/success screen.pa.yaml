@@ -62,6 +62,7 @@ Screens:
       - Button4_10:
           Control: Classic/Button@2.2.0
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
@@ -69,12 +70,12 @@ Screens:
             Font: =Font.'Open Sans'
             Height: =48
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(255, 255, 255, 1)
-            HoverFill: =
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: =Navigate('Welcome Screen',ScreenTransition.Fade)
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             Text: ="Back To Home"
             Width: =252
             X: =580

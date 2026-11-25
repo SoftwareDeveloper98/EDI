@@ -120,6 +120,7 @@
         ZIndex: =12
 
     Icon1_8 As icon.Sync:
+        AccessibleLabel: ="Refresh"
         Color: =RGBA(62, 76, 89, 1)
         Height: =68
         Icon: =Icon.Sync
@@ -441,6 +442,7 @@
                 varspinner,
                 false
             );
+        Tooltip: ="Refresh"
         Width: =72
         X: =527
         Y: =1022
@@ -464,8 +466,9 @@
         ZIndex: =14
 
     Button1_25 As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
-        BorderThickness: =5
+        BorderThickness: =2
         DisplayMode: |-
             =If(
                 CountRows(BarrierAdminDevices) = 0,
@@ -474,10 +477,12 @@
             )
         Fill: =RGBA(227, 154, 18, 1)
         Height: =102
-        HoverFill: =RGBA(46, 125, 50, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: =Navigate(BarcodeScanner,ScreenTransition.Cover)
         PressedBorderColor: =RGBA(62, 76, 89, 1)
-        PressedFill: =RGBA(46, 125, 50, 1)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =100
         RadiusBottomRight: =100
         RadiusTopLeft: =100
@@ -557,8 +562,9 @@
         ZIndex: =18
 
     Button1_23 As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
-        BorderThickness: =5
+        BorderThickness: =2
         DisplayMode: |-
             =If(
                 CountRows(BarrierAdminDevices) = 0,
@@ -567,10 +573,12 @@
             )
         Fill: =RGBA(227, 154, 18, 1)
         Height: =102
-        HoverFill: =RGBA(46, 125, 50, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: =Navigate(Dashboard,ScreenTransition.Fade)
         PressedBorderColor: =RGBA(62, 76, 89, 1)
-        PressedFill: =RGBA(46, 125, 50, 1)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =100
         RadiusBottomRight: =100
         RadiusTopLeft: =100

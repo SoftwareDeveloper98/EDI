@@ -8,5 +8,8 @@
 # ************************************************************************************************
 App:
   Properties:
+    OnError: |-
+      =Trace("Unhandled app error: " & FirstError.Message, TraceSeverity.Error);
+      Notify("Something went wrong. Please try again, or contact support if the problem continues.", NotificationType.Error)
     OnStart: "=Set(\n    varspinner,\n    false\n);\nSet(\n    varUserEmail,\n    //\"inspector1@contoso.com\"\n    //\"inspector2@contoso.com\"\n    //\"inspector3@contoso.com\"\n    //\"inspector4@contoso.com\"\n    //\"inspector5@contoso.com\"\n//\"inspector6@contoso.com\"\nUser().Email\n);\n \nLoadData(\n    SBDevices,\n    \"SBDevices\",\n    true\n);\nLoadData(\n    SBDevicesAnswersCollectionList,\n    \"SBDevicesAnswersCollectionList\",\n    true\n);\nLoadData(\n    SBAnswersCollectionList,\n    \"SBAnswersCollectionList\",\n    true\n);\nLoadData(\n    SBquestionCollectionList,\n    \"SBquestionCollectionList\",\n    true\n);\nLoadData(\n    SBshiftCollectionList,\n    \"SBshiftCollectionList\",\n    true\n);\nLoadData(\n    User_locations,\n    \"User_locations\",\n    true\n);\nSet(\n    User_location,\n    Last(User_locations).value\n);\n"
     Theme: =PowerAppsTheme

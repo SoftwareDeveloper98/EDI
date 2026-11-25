@@ -143,6 +143,7 @@
         ZIndex: =13
 
     Icon1_11 As icon.Sync:
+        AccessibleLabel: ="Refresh"
         Color: =RGBA(62, 76, 89, 1)
         Height: =68
         Icon: =Icon.Sync
@@ -464,6 +465,7 @@
                 varspinner,
                 false
             );
+        Tooltip: ="Refresh"
         Width: =72
         X: =57
         Y: =1019
@@ -475,6 +477,7 @@
         Height: =80
         OnSelect: =Back()
         TabIndex: =1
+        Tooltip: ="Back"
         Width: =80
         X: =513
         Y: =1010
@@ -611,6 +614,8 @@
                         ).Comment,
                     Blank()
                 )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Height: =77
             HintText: ="تعليق "
             HoverBorderColor: =RGBA(62, 76, 89, 1)
@@ -644,11 +649,13 @@
             ZIndex: =6
 
     Button2_1 As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         Fill: =RGBA(15, 118, 110, 1)
         FontWeight: =FontWeight.Bold
         Height: =64
-        HoverFill: =RGBA(46, 125, 50, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |
             =ForAll(
                 Gallery2_3.AllItems,
@@ -754,7 +761,8 @@
                 'Dashboard',
                 ScreenTransition.Cover
             );
-        PressedFill: =RGBA(46, 125, 50, 1)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =50
         RadiusBottomRight: =50
         RadiusTopLeft: =50

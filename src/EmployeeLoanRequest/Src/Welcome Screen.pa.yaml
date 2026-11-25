@@ -55,21 +55,22 @@ Screens:
       - Button2:
           Control: Classic/Button@2.2.0
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
             BorderStyle: =BorderStyle.None
-            BorderThickness: =10
+            BorderThickness: =2
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
             Fill: =RGBA(46, 125, 50, 1)
             Font: =Font.'Open Sans'
             Height: =60
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(255, 255, 255, 1)
-            HoverFill: =Self.Fill
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: =Navigate('Create New Request',ScreenTransition.Fade)
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             RadiusBottomLeft: =30
             RadiusBottomRight: =30
             RadiusTopLeft: =30
@@ -81,21 +82,22 @@ Screens:
       - Button2_1:
           Control: Classic/Button@2.2.0
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
             BorderStyle: =BorderStyle.None
-            BorderThickness: =10
+            BorderThickness: =2
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
             Fill: =RGBA(46, 125, 50, 1)
             Font: =Font.'Open Sans'
             Height: =60
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(255, 255, 255, 1)
-            HoverFill: =Self.Fill
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: =Navigate('Requests Overview_Manager View',ScreenTransition.Fade)
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             RadiusBottomLeft: =30
             RadiusBottomRight: =30
             RadiusTopLeft: =30
@@ -108,17 +110,18 @@ Screens:
       - Button2_2:
           Control: Classic/Button@2.2.0
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
             BorderStyle: =BorderStyle.None
-            BorderThickness: =10
+            BorderThickness: =2
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
             Fill: =RGBA(46, 125, 50, 1)
             Font: =Font.'Open Sans'
             Height: =60
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(255, 255, 255, 1)
-            HoverFill: =Self.Fill
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: |-
               =//Navigate('Requests Overview_HR View',ScreenTransition.Fade)
               If(
@@ -151,8 +154,8 @@ Screens:
                   )
               )
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             RadiusBottomLeft: =30
             RadiusBottomRight: =30
             RadiusTopLeft: =30

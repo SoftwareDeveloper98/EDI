@@ -56,17 +56,20 @@ Screens:
       - Icon1_5:
           Control: Classic/Icon@2.5.0
           Properties:
+            AccessibleLabel: ="Back"
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(46, 125, 50, 1)
             Height: =50
             Icon: =Icon.BackArrow
             OnSelect: =Navigate(HomeScreen,ScreenTransition.Fade)
+            Tooltip: ="Back"
             Width: =47
             X: =13
             Y: =5
       - Button2_1:
           Control: Classic/Button@2.2.0
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
@@ -74,8 +77,8 @@ Screens:
             Font: =Font.'Open Sans'
             Height: =35
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(46, 125, 50, 1)
-            HoverFill: =RGBA(255, 255, 255, 1)
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: |
               =Set(
                   ImportGalleryItems,
@@ -98,8 +101,8 @@ Screens:
               );
               Launch(CsvFileUrl);
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             Text: ="Export to Excel"
             Width: =155
             X: =263
@@ -109,12 +112,18 @@ Screens:
           Properties:
             BorderColor: =RGBA(11, 79, 74, 1)
             Default: =
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =36
             HintText: ="Search here"
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
             PaddingLeft: =50
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Width: =280
             X: =1072
             Y: =7
@@ -164,6 +173,8 @@ Screens:
             ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             DisplayFields: =["Value"]
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =36
             HoverFill: =RGBA(221, 243, 240, 1)
@@ -202,6 +213,8 @@ Screens:
             ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             DisplayFields: =["Value"]
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =36
             HoverFill: =RGBA(221, 243, 240, 1)
@@ -552,6 +565,7 @@ Screens:
       - Icon7_1:
           Control: Classic/Icon@2.5.0
           Properties:
+            AccessibleLabel: ="Refresh"
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(255, 255, 255, 1)
             Height: =40

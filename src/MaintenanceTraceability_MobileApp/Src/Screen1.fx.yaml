@@ -1,6 +1,8 @@
 Screen1 As screen:
 
     Dropdown1 As dropdown:
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =345
         Items: =Extinguishers_Ques
         Size: =21
@@ -86,7 +88,12 @@ Screen1 As screen:
             ZIndex: =5
 
     Button1 As button:
+        AccessibleLabel: =Self.Text
         Height: =70
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="TEST"
         Width: =280

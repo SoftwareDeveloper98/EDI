@@ -66,11 +66,13 @@ Screens:
       - Icon2:
           Control: Classic/Icon@2.5.0
           Properties:
+            AccessibleLabel: ="Back"
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(227, 154, 18, 1)
             Height: =53
             Icon: =Icon.BackArrow
             OnSelect: =Back()
+            Tooltip: ="Back"
             Width: =45
             X: =53
             Y: =12
@@ -354,6 +356,7 @@ Screens:
             - Icon2_2:
                 Control: Classic/Icon@2.5.0
                 Properties:
+                  AccessibleLabel: ="Delete"
                   BorderColor: =RGBA(11, 79, 74, 1)
                   Color: =RGBA(227, 154, 18, 1)
                   Height: =65
@@ -365,6 +368,7 @@ Screens:
                   PaddingLeft: =16
                   PaddingRight: =16
                   PaddingTop: =16
+                  Tooltip: ="Delete"
                   Visible: =If(ThisItem.Request_Status = "New",true,false)
                   Width: =65
                   X: =1153
@@ -442,14 +446,15 @@ Screens:
           Control: Classic/Button@2.2.0
           Group: Group3
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
             Fill: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(255, 255, 255, 1)
-            HoverFill: =ColorFade(RGBA(198, 40, 40, 1), -20%)
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: |-
               =Remove('Loan Request List',Gallery2_1.Selected);
               Refresh('Loan Request List');
@@ -468,8 +473,8 @@ Screens:
                   )
               );
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             Text: ="Confirm"
             Visible: =View_PoP
             X: =373
@@ -478,21 +483,22 @@ Screens:
           Control: Classic/Button@2.2.0
           Group: Group3
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(255, 255, 255, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
             Fill: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(255, 255, 255, 1)
-            HoverFill: =ColorFade(RGBA(198, 40, 40, 1), -20%)
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: |+
               =
               Set(View_PoP,false);
               Notify("The request to delete has been canceled.");
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =Self.Color
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             Text: ="Cancel"
             Visible: =View_PoP
             X: =836
@@ -518,14 +524,15 @@ Screens:
       - Button4_30:
           Control: Classic/Button@2.2.0
           Properties:
+            AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(31, 41, 51, 1)
             DisabledBorderColor: =RGBA(203, 210, 217, 1)
             Fill: =RGBA(46, 125, 50, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
-            HoverColor: =RGBA(46, 125, 50, 1)
-            HoverFill: =RGBA(255, 255, 255, 1)
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
             OnSelect: |
               =Set(
                   ImportGalleryItems,
@@ -548,8 +555,8 @@ Screens:
               );
               Launch(CsvFileUrl);
             PressedBorderColor: =Self.Fill
-            PressedColor: =Self.Fill
-            PressedFill: =RGBA(255, 255, 255, 1)
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             RadiusBottomLeft: =50
             RadiusBottomRight: =50
             RadiusTopLeft: =50
@@ -563,12 +570,18 @@ Screens:
           Properties:
             BorderColor: =RGBA(11, 79, 74, 1)
             Default: =
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =36
             HintText: ="Search here"
             HoverBorderColor: =RGBA(11, 79, 74, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
             PaddingLeft: =50
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Width: =280
             X: =904
             Y: =22

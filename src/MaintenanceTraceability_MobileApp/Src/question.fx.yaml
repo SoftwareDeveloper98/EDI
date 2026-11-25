@@ -37,7 +37,10 @@
             Color: =RGBA(31, 41, 51, 1)
             Fill: =RGBA(62, 76, 89, 1)
             Height: =162
-            HoverFill: =RGBA(62, 76, 89, 1)
+            HoverColor: =Self.Color
+            HoverFill: =ColorFade(Self.Fill, -10%)
+            PressedColor: =Self.Color
+            PressedFill: =ColorFade(Self.Fill, -20%)
             RadiusBottomLeft: =100
             RadiusBottomRight: =100
             RadiusTopLeft: =100
@@ -198,11 +201,17 @@
             Align: =Align.Right
             BorderColor: =RGBA(62, 76, 89, 1)
             Default: =""
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Height: =44
             HintText: ="تعليق "
             HoverBorderColor: =RGBA(62, 76, 89, 1)
             HoverFill: =RGBA(255, 255, 255, 1)
             PressedBorderColor: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Size: =18
             Width: =532
             X: =20
@@ -259,12 +268,17 @@
             ZIndex: =9
 
     Button2 As button:
+        AccessibleLabel: =Self.Text
         Height: =50
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |+
             =ForAll(Gallery2_2.AllItems,Patch(CheckListAnswers,Defaults(CheckListAnswers),{answer:Toggle1_10.Value,Commentt:TextInput1_10.Text,Question_ID:Label1.Text}));
             
             
             
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="Button"
         Width: =185

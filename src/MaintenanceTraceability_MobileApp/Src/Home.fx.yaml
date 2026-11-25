@@ -46,7 +46,10 @@
         Color: =RGBA(31, 41, 51, 1)
         Fill: =RGBA(62, 76, 89, 1)
         Height: =160
-        HoverFill: =RGBA(62, 76, 89, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =100
         RadiusBottomRight: =100
         RadiusTopLeft: =100
@@ -92,14 +95,17 @@
         ZIndex: =11
 
     Button1_23 As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
-        BorderThickness: =5
+        BorderThickness: =2
         Fill: =RGBA(227, 154, 18, 1)
         Height: =102
-        HoverFill: =RGBA(46, 125, 50, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: =Navigate(Dashboard,ScreenTransition.Fade)
         PressedBorderColor: =RGBA(62, 76, 89, 1)
-        PressedFill: =RGBA(46, 125, 50, 1)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =100
         RadiusBottomRight: =100
         RadiusTopLeft: =100

@@ -246,12 +246,18 @@
                     Blank(),
                     Blank()
                 )
+            FocusedBorderColor: =RGBA(15, 118, 110, 1)
+            FocusedBorderThickness: =3
             Height: =77
             HintText: ="تعليق "
             HoverBorderColor: =RGBA(62, 76, 89, 1)
             HoverFill: =RGBA(255, 255, 255, 1)
             Mode: =TextMode.MultiLine
             PressedBorderColor: =RGBA(62, 76, 89, 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
             Reset: =VarToggleRest
             Size: =18
             Width: =532
@@ -374,10 +380,12 @@
             ZIndex: =10
 
     Button2 As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         Fill: =RGBA(15, 118, 110, 1)
         Height: =64
-        HoverFill: =RGBA(46, 125, 50, 1)
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |
             =Button2.DisplayMode=DisplayMode.Disabled;
             ForAll(
@@ -632,7 +640,8 @@
             Button2.DisplayMode=DisplayMode.Edit;
             Back();
             //Reset(Gallery2_2)
-        PressedFill: =RGBA(46, 125, 50, 1)
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =50
         RadiusBottomRight: =50
         RadiusTopLeft: =50
@@ -667,15 +676,19 @@
             Set(VarToggleRest,true);
             Navigate(Dashboard,ScreenTransition.Cover);
         TabIndex: =1
+        Tooltip: ="Back"
         Width: =82
         X: =54
         Y: =1008
         ZIndex: =17
 
     Button2_1 As button:
+        AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         Fill: =RGBA(15, 118, 110, 1)
         Height: =64
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |-
             =ForAll(
               Gallery2_2.AllItems, 
@@ -715,6 +728,8 @@
                     "تم الحفظ",
                     NotificationType.Success
                 );
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         RadiusBottomLeft: =50
         RadiusBottomRight: =50
         RadiusTopLeft: =50
@@ -728,6 +743,7 @@
         ZIndex: =18
 
     Icon1_7 As icon.Sync:
+        AccessibleLabel: ="Refresh"
         Color: =RGBA(62, 76, 89, 1)
         Height: =68
         Icon: =Icon.Sync
@@ -953,6 +969,7 @@
                 varspinner,
                 false
             );
+        Tooltip: ="Refresh"
         Width: =72
         X: =162
         Y: =1013

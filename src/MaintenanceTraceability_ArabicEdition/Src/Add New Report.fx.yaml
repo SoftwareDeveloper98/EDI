@@ -27,11 +27,13 @@
         ZIndex: =3
 
     Icon1_4 As icon.BackArrow:
+        AccessibleLabel: ="Back"
         Color: =RGBA(15, 118, 110, 1)
         Icon: =Icon.BackArrow
         OnSelect: |-
             =Set(DevID,"0");
             Navigate('Welcome Screen');
+        Tooltip: ="Back"
         X: =9
         Y: =9
         ZIndex: =4
@@ -103,8 +105,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =218
@@ -152,8 +160,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =374
@@ -194,8 +208,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =530
@@ -236,8 +256,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =686
@@ -277,8 +303,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =842
@@ -319,8 +351,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =998
@@ -361,8 +399,14 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =1152
@@ -403,18 +447,26 @@
         Align: =Align.Right
         BorderColor: =RGBA(15, 118, 110, 1)
         Default: =""
+        FocusedBorderColor: =RGBA(15, 118, 110, 1)
+        FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
         Size: =21
         Width: =640
         Y: =1301
         ZIndex: =39
 
     Button1_7 As button:
+        AccessibleLabel: =Self.Text
         Color: =RGBA(15, 118, 110, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =70
-        HoverFill: =Self.Color
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: |-
             =Patch(
                 'Sample List',
@@ -429,6 +481,8 @@
             Notify("تم الاضافة بنجاح",NotificationType.Success);
             Set(DevID,"0");
             Navigate('Welcome Screen');
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="إضافة"
         Width: =280

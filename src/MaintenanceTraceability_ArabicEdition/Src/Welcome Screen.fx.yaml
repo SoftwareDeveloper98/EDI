@@ -25,11 +25,15 @@
         ZIndex: =2
 
     Button1 As button:
+        AccessibleLabel: =Self.Text
         Color: =RGBA(15, 118, 110, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =70
-        HoverFill: =Self.Color
+        HoverColor: =Self.Color
+        HoverFill: =ColorFade(Self.Fill, -10%)
         OnSelect: =Navigate(Dashboard);
+        PressedColor: =Self.Color
+        PressedFill: =ColorFade(Self.Fill, -20%)
         Size: =24
         Text: ="منصه العمل"
         Width: =280

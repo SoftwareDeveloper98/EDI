@@ -1,5 +1,8 @@
 App As appinfo:
     BackEnabled: =false
+    OnError: |-
+        =Trace("Unhandled app error: " & FirstError.Message, TraceSeverity.Error);
+        Notify("Something went wrong. Please try again, or contact support if the problem continues.", NotificationType.Error)
     OnStart: |+
         =Set(User_location,Office365Users.UserProfile(User().Email).OfficeLocation);
         Collect(Devices,Filter('Devices list',Plant="E07"));

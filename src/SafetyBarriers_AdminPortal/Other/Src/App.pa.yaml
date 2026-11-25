@@ -8,6 +8,9 @@
 # ************************************************************************************************
 App:
   Properties:
+    OnError: |-
+      =Trace("Unhandled app error: " & FirstError.Message, TraceSeverity.Error);
+      Notify("Something went wrong. Please try again, or contact support if the problem continues.", NotificationType.Error)
     OnStart: |
       =Set(
           varspinner,
