@@ -15,3 +15,6 @@ ignore = ["PLR2004", "PLR0912", "PLR0913", "PLR0915", "PLR0911", "SIM108"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["retheme", "modernize", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/generate_ui_preview.py" = ["E501", "PLR0917"]  # drawing helpers take coordinates positionally

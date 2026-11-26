@@ -26,16 +26,16 @@ standard Microsoft 365 connectors, and ships with its full Power Fx source for r
 
 | Solution package | Description |
 |---|---|
-| [`HRLetterSelfService`](solutions/HRLetterSelfService_1_2_0_0.zip) | Employee HR letter generation, legal review and request management portal. Includes 3 cloud flows. |
-| [`EmployeeLoanRequest`](solutions/EmployeeLoanRequest_1_2_0_0.zip) | Loan application with a multi-tier approval matrix (Manager, HR, Finance, CEO) and CSV export. Includes 2 cloud flows. |
-| [`MaintenanceTraceabilityMobileApp`](solutions/MaintenanceTraceabilityMobileApp_1_2_0_0.zip) | Field app for equipment checklists, shift handovers and device inspection logging. |
-| [`MaintenanceTraceabilityWebPortal`](solutions/MaintenanceTraceabilityWebPortal_1_2_0_0.zip) | Web console for equipment monitoring, checklist answers and role-based access control. |
-| [`MaintenanceTraceabilityArabicEdition`](solutions/MaintenanceTraceabilityArabicEdition_1_2_0_0.zip) | Arabic, right-to-left edition of the maintenance and fire-safety inspection app. |
-| [`SafetyInspectionMobileApp`](solutions/SafetyInspectionMobileApp_1_2_0_0.zip) | Hazard logging, shift evaluations and batch answer upload. Includes 1 cloud flow. |
-| [`SafetyBarriersAdminPortal`](solutions/SafetyBarriersAdminPortal_1_2_0_0.zip) | Oversight console for safety-barrier configuration, compliance auditing and status tracking. |
-| [`SafetyBarriersInspectionApp`](solutions/SafetyBarriersInspectionApp_1_2_0_0.zip) | Mobile inspection app with barcode/QR scanning for barrier verification and field tests. |
+| [`HRLetterSelfService`](solutions/HRLetterSelfService_1_3_0_0.zip) | Employee HR letter generation, legal review and request management portal. Includes 3 cloud flows. |
+| [`EmployeeLoanRequest`](solutions/EmployeeLoanRequest_1_3_0_0.zip) | Loan application with a multi-tier approval matrix (Manager, HR, Finance, CEO) and CSV export. Includes 2 cloud flows. |
+| [`MaintenanceTraceabilityMobileApp`](solutions/MaintenanceTraceabilityMobileApp_1_3_0_0.zip) | Field app for equipment checklists, shift handovers and device inspection logging. |
+| [`MaintenanceTraceabilityWebPortal`](solutions/MaintenanceTraceabilityWebPortal_1_3_0_0.zip) | Web console for equipment monitoring, checklist answers and role-based access control. |
+| [`MaintenanceTraceabilityArabicEdition`](solutions/MaintenanceTraceabilityArabicEdition_1_3_0_0.zip) | Arabic, right-to-left edition of the maintenance and fire-safety inspection app. |
+| [`SafetyInspectionMobileApp`](solutions/SafetyInspectionMobileApp_1_3_0_0.zip) | Hazard logging, shift evaluations and batch answer upload. Includes 1 cloud flow. |
+| [`SafetyBarriersAdminPortal`](solutions/SafetyBarriersAdminPortal_1_3_0_0.zip) | Oversight console for safety-barrier configuration, compliance auditing and status tracking. |
+| [`SafetyBarriersInspectionApp`](solutions/SafetyBarriersInspectionApp_1_3_0_0.zip) | Mobile inspection app with barcode/QR scanning for barrier verification and field tests. |
 
-All packages are unmanaged solutions, version `1.2.0.0`.
+All packages are unmanaged solutions, version `1.3.0.0`.
 
 ## Quick start
 

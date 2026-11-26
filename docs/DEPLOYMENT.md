@@ -6,7 +6,7 @@
 2. Select your target environment from the upper-right environment selector.
 3. In the left navigation pane, select **Solutions**.
 4. Click **Import solution** on the command bar.
-5. Browse and select the desired solution `.zip` package (e.g., `solutions/EmployeeLoanRequest_1_2_0_0.zip`).
+5. Browse and select the desired solution `.zip` package (e.g., `solutions/EmployeeLoanRequest_1_3_0_0.zip`).
 6. Click **Next**. Review the solution details.
 7. Under **Connections**, establish or select your tenant connections for:
    * **SharePoint**
@@ -22,8 +22,8 @@ Deploy solutions programmatically using the Power Platform CLI:
 pac auth create --environment "https://<your-org>.crm.dynamics.com"
 
 # 2. Import the solution package
-pac solution import --path "solutions/HRLetterSelfService_1_2_0_0.zip"
-pac solution import --path "solutions/EmployeeLoanRequest_1_2_0_0.zip"
+pac solution import --path "solutions/HRLetterSelfService_1_3_0_0.zip"
+pac solution import --path "solutions/EmployeeLoanRequest_1_3_0_0.zip"
 ```
 
 ## Method 3: Modifying & re-compiling source code
