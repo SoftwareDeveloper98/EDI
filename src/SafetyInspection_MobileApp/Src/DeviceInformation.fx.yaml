@@ -203,7 +203,7 @@
     Label5_3 As label:
         Align: =Align.Center
         Color: =RGBA(62, 76, 89, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =67
         Size: =25
         Text: |-
@@ -221,7 +221,7 @@
     Label5_4 As label:
         Align: =Align.Center
         Color: =RGBA(15, 118, 110, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =50
         Size: =25
         Text: =varitemdashboard
@@ -314,6 +314,8 @@
                 Height: =49
                 Size: =21
                 Tooltip: =Parent.DisplayName
+                TrueFill: =RGBA(15, 118, 110, 1)
+                TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
                 TrueText: ="يوجد"
                 Width: =154
                 X: =Parent.Width  - Self.Width - 30
@@ -385,6 +387,8 @@
                 Height: =49
                 Size: =21
                 Tooltip: =Parent.DisplayName
+                TrueFill: =RGBA(15, 118, 110, 1)
+                TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
                 TrueText: ="يوجد"
                 Width: =154
                 X: =Parent.Width  - Self.Width - 30
@@ -450,19 +454,25 @@
             lbldeviceTypeName As combobox:
                 AccessibleLabel: ="1"
                 BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                ChevronBackground: =RGBA(15, 118, 110, 1)
+                ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
                 DefaultSelectedItems: =Parent.Default
                 DisplayFields: =["Value"]
                 DisplayMode: =Parent.DisplayMode
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =75
+                HoverFill: =RGBA(221, 243, 240, 1)
                 Items: |-
                     =Choices([@DeviceslistProduction].'Device_Type:Device_Name')
                 PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                PressedColor: =RGBA(31, 41, 51, 1)
+                PressedFill: =RGBA(183, 224, 218, 1)
                 SearchFields: =["Value"]
                 SearchItems: |-
                     =Choices(DeviceslistProduction.'Device_Type:Device_Name',lbldeviceTypeName.SearchText)
                 SelectMultiple: =false
+                SelectionFill: =RGBA(15, 118, 110, 1)
                 Size: =18
                 Width: =310
                 X: =DataCardKey4.X + DataCardKey4.Width
@@ -526,17 +536,23 @@
             lbldeviceType As combobox:
                 AccessibleLabel: ="1"
                 BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
+                ChevronBackground: =RGBA(15, 118, 110, 1)
+                ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
                 DefaultSelectedItems: =Parent.Default
                 DisplayFields: =["Value"]
                 DisplayMode: =Parent.DisplayMode
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverFill: =RGBA(221, 243, 240, 1)
                 Items: =Choices([@DeviceslistProduction].Device_Type)
                 PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                PressedColor: =RGBA(31, 41, 51, 1)
+                PressedFill: =RGBA(183, 224, 218, 1)
                 SearchFields: =["Value"]
                 SearchItems: =Choices(DeviceslistProduction.Device_Type,lbldeviceType.SearchText)
                 SelectMultiple: =false
+                SelectionFill: =RGBA(15, 118, 110, 1)
                 Size: =21
                 Tooltip: =Parent.DisplayName
                 Width: =(Parent.Width - 60) * 0.6
@@ -621,8 +637,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -701,8 +719,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -782,9 +802,11 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =84
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
                 Mode: =TextMode.MultiLine
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -863,8 +885,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -944,7 +968,9 @@
                 FocusedBorderThickness: =3
                 Format: =TextFormat.Number
                 Height: =58
-                PaddingLeft: =5
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -1040,6 +1066,9 @@
     btnCheck As button:
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(15, 118, 110, 1)
         Height: =64
         HoverColor: =Self.Color

@@ -9,6 +9,9 @@ Rules (see docs/DESIGN_SYSTEM.md, "Shape and interaction"):
 * Inputs, drop-downs, combo boxes and date pickers get a visible 3 px focus ring in the primary colour.
 * Buttons with text get ``AccessibleLabel = Self.Text``; clickable icons and arrows get a label and tooltip.
 * Every app gets a global ``App.OnError`` handler that logs the error and shows a friendly message.
+* Text and background pairs below 4.5:1 contrast are repaired (white or ink text, whichever reads better).
+* Disabled buttons use a soft grey; text inputs get comfortable 12 px padding; bold labels become semibold.
+* Drop-downs, combo boxes, date pickers, toggles and radios use the brand colours instead of Studio's defaults.
 
 The tool is idempotent. Use ``--check`` in CI to fail when a source file drifts from the standard.
 
@@ -32,7 +35,29 @@ RADIUS = ("RadiusTopLeft", "RadiusTopRight", "RadiusBottomLeft", "RadiusBottomRi
 DEFAULT_RADIUS = {"button": "10", "textinput": "5"}
 RADIUS_FLOOR = {"button": 4, "textinput": 5}   # radii up to this value are raised to 8 px
 DEFAULT_BUTTON_TEXT = '"Button"'
+DEFAULT_INPUT_WIDTH = "320"
 FOCUS_THICKNESS = "3"
+WHITE = "RGBA(255, 255, 255, 1)"
+INK = "RGBA(31, 41, 51, 1)"
+PRIMARY_DARK = "RGBA(11, 79, 74, 1)"
+PRIMARY_LIGHT = "RGBA(13, 132, 120, 1)"
+TINT = "RGBA(221, 243, 240, 1)"
+TINT_STRONG = "RGBA(183, 224, 218, 1)"
+DISABLED_FILL = "RGBA(228, 231, 235, 1)"
+DISABLED_TEXT = "RGBA(154, 165, 177, 1)"
+# Effective template defaults (what the YAML means when a property is omitted)
+DEFAULT_FILL = {"button": PRIMARY, "textinput": WHITE, "label": "RGBA(0, 0, 0, 0)"}
+DEFAULT_COLOR = {"button": WHITE, "textinput": INK, "label": INK}
+MIN_CONTRAST = 4.5
+PICKER_STYLE = {
+    "dropdown": {"ChevronBackground": PRIMARY, "ChevronHoverBackground": "ColorFade(Self.ChevronBackground, -15%)",
+                 "SelectionFill": PRIMARY, "HoverFill": TINT, "PressedFill": TINT_STRONG, "PressedColor": INK},
+    "datepicker": {"CalendarHeaderFill": PRIMARY_DARK, "SelectedDateFill": PRIMARY, "HoverDateFill": TINT_STRONG,
+                   "IconBackground": PRIMARY},
+    "toggle": {"TrueFill": PRIMARY, "TrueHoverFill": "ColorFade(Self.TrueFill, 15%)"},
+    "radio": {"RadioSelectionFill": PRIMARY},
+}
+PICKER_STYLE["combobox"] = PICKER_STYLE["dropdown"]
 ON_ERROR_LINES = [
     '=Trace("Unhandled app error: " & FirstError.Message, TraceSeverity.Error);',
     'Notify("Something went wrong. Please try again, or contact support if the problem continues.",'
@@ -64,6 +89,37 @@ def _has_handler(value) -> bool:
     return value is MULTI or (value is not None and value.strip() not in ("", "false"))
 
 
+_RGBA = re.compile(r"RGBA\((\d+), (\d+), (\d+), ([\d.]+)\)")
+
+
+def _rgb(value):
+    """Parse an opaque ``RGBA(r, g, b, a)`` literal; return None for anything else."""
+    m = _RGBA.fullmatch(value.strip()) if isinstance(value, str) else None
+    if not m or float(m[4]) < 0.99:
+        return None
+    return int(m[1]), int(m[2]), int(m[3])
+
+
+def _luminance(c) -> float:
+    lin = [x / 255 / 12.92 if x / 255 <= 0.03928 else ((x / 255 + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast(a, b) -> float:
+    hi, lo = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _readable_text(fill, current):
+    """Return the text colour literal to use on `fill`, or None when `current` already reads well."""
+    fg = _rgb(current)
+    if fg is None or _contrast(fill, fg) >= MIN_CONTRAST:
+        return None
+    white, ink = _contrast(fill, (255, 255, 255)), _contrast(fill, (31, 41, 51))
+    best = WHITE if white >= ink else INK
+    return None if best == current else best
+
+
 def plan(kind: str, props: dict, variant: str | None = None) -> dict:
     """Return ``{property: formula}`` to apply to a control. Formulas have no leading ``=``."""
     out: dict[str, str] = {}
@@ -77,17 +133,35 @@ def plan(kind: str, props: dict, variant: str | None = None) -> dict:
         thickness = _num(props.get("BorderThickness"))
         if thickness is not None and thickness > 2:
             out["BorderThickness"] = "2"
+    if kind in ("button", "textinput", "label"):
+        fill = props.get("Fill", DEFAULT_FILL[kind])
+        fix = _readable_text(_rgb(fill), props.get("Color", DEFAULT_COLOR[kind])) if _rgb(fill) else None
+        if fix:
+            out["Color"] = fix
     if kind == "button":
         fill = props.get("Fill")
         transparent = isinstance(fill, str) and re.fullmatch(TRANSPARENT_RGBA, fill.strip())
         if not transparent:
             out.update(HoverFill="ColorFade(Self.Fill, -10%)", PressedFill="ColorFade(Self.Fill, -20%)",
-                       HoverColor="Self.Color", PressedColor="Self.Color")
+                       HoverColor="Self.Color", PressedColor="Self.Color",
+                       DisabledFill=DISABLED_FILL, DisabledColor=DISABLED_TEXT, DisabledBorderColor=DISABLED_FILL)
+            if fill is None:
+                out["Fill"] = PRIMARY
         if not _blank(props.get("Text", DEFAULT_BUTTON_TEXT)) and _blank(props.get("AccessibleLabel")):
             out["AccessibleLabel"] = "Self.Text"
     if kind in ("textinput", "combobox", "dropdown", "datepicker"):
         out["FocusedBorderColor"] = PRIMARY
         out["FocusedBorderThickness"] = FOCUS_THICKNESS
+    if kind == "textinput":
+        out["HoverBorderColor"] = PRIMARY_LIGHT
+        pads = [_num(props.get(k, "5")) for k in ("PaddingLeft", "PaddingRight")]
+        width = _num(props.get("Width", DEFAULT_INPUT_WIDTH))
+        if all(p is not None and p <= 5 for p in pads) and width is not None and width >= 120:
+            out.update(PaddingLeft="12", PaddingRight="12")
+    if kind == "label" and props.get("FontWeight") == "FontWeight.Bold":
+        out["FontWeight"] = "FontWeight.Semibold"
+    if kind in PICKER_STYLE:
+        out.update(PICKER_STYLE[kind])
     if kind in ("icon", "arrow") and _has_handler(props.get("OnSelect")) and variant in ICON_LABELS:
         label = f'"{ICON_LABELS[variant]}"'
         if _blank(props.get("AccessibleLabel")):
@@ -106,9 +180,11 @@ def plan(kind: str, props: dict, variant: str | None = None) -> dict:
 MODERN_KINDS = {
     "Classic/Button": "button", "Classic/TextInput": "textinput", "Classic/ComboBox": "combobox",
     "Classic/DropDown": "dropdown", "Classic/DatePicker": "datepicker", "Classic/Icon": "icon", "Arrow": "arrow",
+    "Classic/Radio": "radio", "Classic/Toggle": "toggle", "Label": "label",
 }
 LEGACY_KINDS = {"button": "button", "text": "textinput", "combobox": "combobox", "dropdown": "dropdown",
-                "datepicker": "datepicker", "appinfo": "app"}
+                "datepicker": "datepicker", "appinfo": "app", "toggleSwitch": "toggle", "radio": "radio",
+                "label": "label"}
 
 _HDR_MODERN = re.compile(r"^(?P<ind> *)- (?P<name>[^\n:]+?):\s*$")
 _CTL = re.compile(r"^ *Control: (?P<ctl>\S+)\s*$")

@@ -195,7 +195,7 @@ Screens:
             Font: =Font.'Open Sans'
             Height: =68
             HintText: ="Search items"
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
             PaddingLeft: =70
             RadiusBottomLeft: =0

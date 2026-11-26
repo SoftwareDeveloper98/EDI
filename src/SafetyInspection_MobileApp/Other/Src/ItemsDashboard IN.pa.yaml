@@ -249,7 +249,7 @@ Screens:
                 Properties:
                   BorderColor: =RGBA(15, 118, 110, 1)
                   Font: =Font.'Open Sans'
-                  FontWeight: =FontWeight.Bold
+                  FontWeight: =FontWeight.Semibold
                   Height: =45
                   OnSelect: =Select(Parent)
                   Size: =25
@@ -264,7 +264,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(95, 107, 118, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =60
             Size: =30
             Text: |-
@@ -284,7 +284,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =60
             Size: =30
             Text: =varitemdashboard

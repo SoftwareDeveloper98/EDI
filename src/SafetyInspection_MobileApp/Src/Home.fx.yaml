@@ -33,7 +33,7 @@
     Label1_10 As label:
         Align: =Align.Center
         Color: =RGBA(62, 76, 89, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =72
         Size: =30
         Text: ="فحص أنظمة مكافحة الحريق"
@@ -96,7 +96,7 @@
     Label1_9 As label:
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =73
         Size: =30
         Text: ="SHE Department"
@@ -109,6 +109,10 @@
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         BorderThickness: =2
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         DisplayMode: =If(CountRows(Devices)=0,DisplayMode.Disabled,DisplayMode.Edit)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =102
@@ -387,6 +391,10 @@
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         BorderThickness: =2
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         DisplayMode: =If(CountRows(Devices)=0,DisplayMode.Disabled,DisplayMode.Edit)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =102
@@ -465,7 +473,7 @@
     Label1_11 As label:
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =73
         Size: =30
         Text: =User_location

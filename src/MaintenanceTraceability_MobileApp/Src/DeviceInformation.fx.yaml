@@ -96,7 +96,10 @@
             AutoDisableOnSelect: =false
             BorderColor: =RGBA(15, 118, 110, 1)
             BorderThickness: =0
-            Color: =RGBA(31, 41, 51, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(62, 76, 89, 1)
             Height: =162
             HoverColor: =Self.Color
@@ -146,7 +149,7 @@
     Label5_3 As label:
         Align: =Align.Center
         Color: =RGBA(62, 76, 89, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =67
         Size: =25
         Text: =" طفاية الحريق"
@@ -158,7 +161,7 @@
     Label5_4 As label:
         Align: =Align.Center
         Color: =RGBA(15, 118, 110, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =50
         Size: =25
         Text: ="تم الإنتهاء منها"
@@ -234,8 +237,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -313,8 +318,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -392,8 +399,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -471,8 +480,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -550,8 +561,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =76
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -629,8 +642,10 @@
                 FocusedBorderColor: =RGBA(15, 118, 110, 1)
                 FocusedBorderThickness: =3
                 Height: =70
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
                 MaxLength: =Parent.MaxLength
-                PaddingLeft: =5
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8
@@ -707,7 +722,9 @@
                 FocusedBorderThickness: =3
                 Format: =TextFormat.Number
                 Height: =58
-                PaddingLeft: =5
+                HoverBorderColor: =RGBA(13, 132, 120, 1)
+                PaddingLeft: =12
+                PaddingRight: =12
                 RadiusBottomLeft: =8
                 RadiusBottomRight: =8
                 RadiusTopLeft: =8

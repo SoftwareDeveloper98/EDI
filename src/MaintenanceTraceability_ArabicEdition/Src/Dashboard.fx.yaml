@@ -17,7 +17,7 @@
     Label1_5 As label:
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =39
         Size: =20
         Text: =User().FullName
@@ -41,7 +41,7 @@
         Align: =Align.Center
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =25
         Text: ="منصه العمل"
@@ -79,7 +79,7 @@
             Align: =Align.Center
             Color: =RGBA(15, 118, 110, 1)
             Font: =Font.'Segoe UI'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =70
             Size: =20
             Text: ="فحص طفاية حريق "
@@ -92,7 +92,7 @@
             Align: =Align.Center
             Color: =RGBA(15, 118, 110, 1)
             Font: =Font.'Segoe UI'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Size: =20
             Text: ="لم يتم البدء"
             Width: =176
@@ -104,7 +104,7 @@
             Align: =Align.Center
             Color: =RGBA(15, 118, 110, 1)
             Font: =Font.'Segoe UI'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Live: =Live.Polite
             Size: =20
             Text: =CountRows(Filter('Sample List',Status.Value="Pending"))
@@ -115,7 +115,10 @@
 
     Button1_1 As button:
         AccessibleLabel: =Self.Text
-        Color: =RGBA(15, 118, 110, 1)
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =46
         HoverColor: =Self.Color
@@ -159,7 +162,7 @@
             Align: =Align.Center
             Color: =RGBA(15, 118, 110, 1)
             Font: =Font.'Segoe UI'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =70
             Size: =20
             Text: ="فحص طفاية حريق "
@@ -172,7 +175,7 @@
             Align: =Align.Center
             Color: =RGBA(15, 118, 110, 1)
             Font: =Font.'Segoe UI'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Size: =20
             Text: ="تم الانتهاء من"
             Width: =176
@@ -184,7 +187,7 @@
             Align: =Align.Center
             Color: =RGBA(15, 118, 110, 1)
             Font: =Font.'Segoe UI'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Live: =Live.Polite
             Size: =20
             Text: =CountRows(Filter('Sample List',Status.Value="Done"))
@@ -195,7 +198,10 @@
 
     Button1_2 As button:
         AccessibleLabel: =Self.Text
-        Color: =RGBA(15, 118, 110, 1)
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =46
         HoverColor: =Self.Color

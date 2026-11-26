@@ -100,5 +100,44 @@ class RewriteTests(unittest.TestCase):
         self.assertNotIn("\r\r", out)
 
 
+class StyleRuleTests(unittest.TestCase):
+    def test_low_contrast_text_is_repaired(self):
+        graphite, ink = "RGBA(62, 76, 89, 1)", M.INK
+        out = M.plan("button", {"Fill": graphite, "Color": ink, "Text": '"Save"'})
+        self.assertEqual(out["Color"], M.WHITE)
+        out = M.plan("label", {"Fill": "RGBA(255, 255, 255, 1)", "Color": M.WHITE})
+        self.assertEqual(out["Color"], M.INK)
+
+    def test_readable_text_is_left_alone(self):
+        out = M.plan("button", {"Fill": M.PRIMARY, "Color": M.WHITE, "Text": '"Save"'})
+        self.assertNotIn("Color", out)
+
+    def test_expression_colours_are_never_touched(self):
+        out = M.plan("label", {"Fill": "RGBA(62, 76, 89, 1)", "Color": "If(a, RED, BLUE)"})
+        self.assertNotIn("Color", out)
+
+    def test_buttons_get_soft_disabled_state_and_default_fill(self):
+        out = M.plan("button", {"Text": '"Save"'})
+        self.assertEqual(out["DisabledFill"], M.DISABLED_FILL)
+        self.assertEqual(out["DisabledColor"], M.DISABLED_TEXT)
+        self.assertEqual(out["Fill"], M.PRIMARY)  # an omitted Fill would fall back to Studio's blue
+
+    def test_text_input_padding_only_when_wide_enough(self):
+        self.assertEqual(M.plan("textinput", {})["PaddingLeft"], "12")
+        self.assertNotIn("PaddingLeft", M.plan("textinput", {"Width": "80"}))
+        self.assertNotIn("PaddingLeft", M.plan("textinput", {"PaddingLeft": "50"}))
+
+    def test_bold_labels_become_semibold(self):
+        self.assertEqual(M.plan("label", {"FontWeight": "FontWeight.Bold"})["FontWeight"], "FontWeight.Semibold")
+        self.assertNotIn("FontWeight", M.plan("label", {"FontWeight": "FontWeight.Normal"}))
+
+    def test_pickers_toggles_and_radios_use_brand_colours(self):
+        self.assertEqual(M.plan("dropdown", {})["SelectionFill"], M.PRIMARY)
+        self.assertEqual(M.plan("combobox", {})["ChevronBackground"], M.PRIMARY)
+        self.assertEqual(M.plan("datepicker", {})["SelectedDateFill"], M.PRIMARY)
+        self.assertEqual(M.plan("toggle", {})["TrueFill"], M.PRIMARY)
+        self.assertEqual(M.plan("radio", {})["RadioSelectionFill"], M.PRIMARY)
+
+
 if __name__ == "__main__":
     unittest.main()

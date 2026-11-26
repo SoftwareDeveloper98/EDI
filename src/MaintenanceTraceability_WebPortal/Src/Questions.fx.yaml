@@ -94,7 +94,10 @@
                 ).Comment
             FocusedBorderColor: =RGBA(15, 118, 110, 1)
             FocusedBorderThickness: =3
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             OnSelect: =Select(Parent)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -134,7 +137,7 @@
             Size: =21
             TextPosition: =TextPosition.Left
             TrueFill: =RGBA(15, 118, 110, 1)
-            TrueHoverFill: =RGBA(15, 118, 110, 1)
+            TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
             Width: =73
             X: =627
             Y: =15
@@ -207,6 +210,9 @@
             BorderColor: =RGBA(15, 118, 110, 1)
             BorderThickness: =1
             Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(244, 247, 248, 1)
             Height: =106
             HoverColor: =Self.Color
@@ -277,7 +283,7 @@
     Label5_2 As label:
         Align: =Align.Center
         Color: =RGBA(62, 76, 89, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =45
         Size: =20
         Text: =Dropdown2.SelectedText.Value
@@ -289,7 +295,7 @@
     Label5_3 As label:
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =45
         Size: =20
         Text: =Radio2.Selected.Value
@@ -324,7 +330,10 @@
             AutoDisableOnSelect: =false
             BorderColor: =RGBA(15, 118, 110, 1)
             BorderThickness: =0
-            Color: =RGBA(31, 41, 51, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(62, 76, 89, 1)
             Height: =100
             HoverColor: =Self.Color
@@ -346,6 +355,10 @@
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         BorderThickness: =2
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =55
         HoverColor: =Self.Color
@@ -388,7 +401,7 @@
     Label5_4 As label:
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =45
         Size: =20
         Text: |

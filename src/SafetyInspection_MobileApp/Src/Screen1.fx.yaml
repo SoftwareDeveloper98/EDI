@@ -143,6 +143,10 @@
 
     Button5 As button:
         AccessibleLabel: =Self.Text
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
+        Fill: =RGBA(15, 118, 110, 1)
         Height: =70
         HoverColor: =Self.Color
         HoverFill: =ColorFade(Self.Fill, -10%)

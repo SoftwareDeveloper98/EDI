@@ -158,7 +158,9 @@ Screens:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(13, 132, 120, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)

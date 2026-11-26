@@ -224,7 +224,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(95, 107, 118, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =61
             Size: =30
             Text: ="تم الإنتهاء منه"
@@ -238,7 +238,7 @@ Screens:
             Align: =Align.Center
             BorderColor: =RGBA(15, 118, 110, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =49
             Size: =25
             Text: ="عدد الأجهزه"
@@ -350,7 +350,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(95, 107, 118, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =59
             Size: =30
             Text: ="لم يتم الإنتهاء منه"
@@ -364,7 +364,7 @@ Screens:
             Align: =Align.Center
             BorderColor: =RGBA(15, 118, 110, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =49
             Size: =25
             Text: ="عدد الأجهزه"

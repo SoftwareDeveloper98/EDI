@@ -11,6 +11,10 @@
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         BorderThickness: =2
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =86
         HoverColor: =Self.Color
@@ -57,7 +61,7 @@
     Label1_17 As label:
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =62
         Size: =35
         Text: ="IT Office"
@@ -86,6 +90,10 @@
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
         BorderThickness: =2
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =86
         HoverColor: =Self.Color
@@ -125,6 +133,9 @@
             BorderColor: =RGBA(15, 118, 110, 1)
             BorderThickness: =1
             Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(244, 247, 248, 1)
             Height: =144
             HoverColor: =Self.Color

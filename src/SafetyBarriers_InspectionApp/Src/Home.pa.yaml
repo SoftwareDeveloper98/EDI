@@ -65,7 +65,7 @@ Screens:
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(62, 76, 89, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =108
             Size: =30
             Text: ="فحص أنظمة الحماية"
@@ -139,7 +139,7 @@ Screens:
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =65
             Size: =30
             Text: ="SHE Department"
@@ -209,8 +209,10 @@ Screens:
             AccessibleLabel: =Self.Text
             BorderColor: =RGBA(62, 76, 89, 1)
             BorderThickness: =2
-            Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             DisplayMode: =If(CountRows(SBDevices)=0,DisplayMode.Disabled,DisplayMode.Edit)
             Fill: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
@@ -248,7 +250,7 @@ Screens:
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =73
             Size: =30
             Text: =User_location
@@ -262,7 +264,7 @@ Screens:
             BorderColor: =RGBA(11, 79, 74, 1)
             Color: =RGBA(255, 255, 255, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =80
             Size: =30
             Text: ="Safety barrier App"
@@ -286,8 +288,10 @@ Screens:
           Properties:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
-            Color: =RGBA(227, 154, 18, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(123, 135, 148, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
@@ -307,8 +311,10 @@ Screens:
           Properties:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
-            Color: =RGBA(227, 154, 18, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(123, 135, 148, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)

@@ -1,10 +1,16 @@
 Screen1 As screen:
 
     Dropdown1 As dropdown:
+        ChevronBackground: =RGBA(15, 118, 110, 1)
+        ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
         FocusedBorderColor: =RGBA(15, 118, 110, 1)
         FocusedBorderThickness: =3
         Height: =345
+        HoverFill: =RGBA(221, 243, 240, 1)
         Items: =Extinguishers_Ques
+        PressedColor: =RGBA(31, 41, 51, 1)
+        PressedFill: =RGBA(183, 224, 218, 1)
+        SelectionFill: =RGBA(15, 118, 110, 1)
         Size: =21
         Width: =575
         X: =40
@@ -89,6 +95,10 @@ Screen1 As screen:
 
     Button1 As button:
         AccessibleLabel: =Self.Text
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
+        Fill: =RGBA(15, 118, 110, 1)
         Height: =70
         HoverColor: =Self.Color
         HoverFill: =ColorFade(Self.Fill, -10%)

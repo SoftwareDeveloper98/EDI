@@ -83,7 +83,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(95, 107, 118, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =108
             Size: =30
             Text: ="فحص أنظمة الحماية"
@@ -157,7 +157,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =65
             Size: =30
             Text: ="SHE Department"
@@ -231,8 +231,10 @@ Screens:
             AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
             BorderThickness: =2
-            Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             DisplayMode: |-
               =If(
                   CountRows(BarrierAdminDevices) = 0,
@@ -275,7 +277,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =73
             Size: =30
             Text: =User_location
@@ -288,8 +290,10 @@ Screens:
             AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
             BorderThickness: =2
-            Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             DisplayMode: |-
               =If(
                   CountRows(BarrierAdminDevices) = 0,
@@ -322,7 +326,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(255, 255, 255, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =80
             Size: =25
             Text: ="Safety Barriers Admin"

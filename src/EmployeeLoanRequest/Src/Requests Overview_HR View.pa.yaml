@@ -426,8 +426,10 @@ Screens:
           Properties:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
-            Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
@@ -449,8 +451,10 @@ Screens:
           Properties:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
-            Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
@@ -472,8 +476,10 @@ Screens:
           Properties:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
-            Color: =RGBA(31, 41, 51, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(46, 125, 50, 1)
             Font: =Font.'Open Sans'
             HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
@@ -515,7 +521,7 @@ Screens:
             Font: =Font.'Open Sans'
             Height: =36
             HintText: ="Search here"
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
             PaddingLeft: =50
             RadiusBottomLeft: =8

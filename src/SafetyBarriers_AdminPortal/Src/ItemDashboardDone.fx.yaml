@@ -113,7 +113,7 @@
             ZIndex: =4
 
         Label6 As label:
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =80
             OnSelect: =Select(Parent)
             Size: =21

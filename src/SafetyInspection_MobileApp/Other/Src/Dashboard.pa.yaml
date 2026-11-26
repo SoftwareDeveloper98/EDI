@@ -447,9 +447,9 @@ Screens:
             BorderColor: =RGBA(95, 107, 118, 1)
             BorderStyle: =BorderStyle.None
             BorderThickness: =0
-            ChevronBackground: =RGBA(227, 154, 18, 1)
+            ChevronBackground: =RGBA(15, 118, 110, 1)
             ChevronFill: =RGBA(255, 255, 255, 1)
-            ChevronHoverBackground: =RGBA(227, 154, 18, 1)
+            ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             Default: ="Fire Pumps"
             Fill: =RGBA(255, 243, 214, 1)
@@ -458,8 +458,11 @@ Screens:
             Font: =Font.'Open Sans'
             Height: =59
             HoverBorderColor: =RGBA(227, 154, 18, 1)
-            HoverFill: =RGBA(255, 243, 214, 1)
+            HoverFill: =RGBA(221, 243, 240, 1)
             Items: '=DeviceType '
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(183, 224, 218, 1)
+            SelectionFill: =RGBA(15, 118, 110, 1)
             Items.Value: =Device_Name
             OnChange: |-
               =ClearCollect(DoneDeviceId,Distinct(

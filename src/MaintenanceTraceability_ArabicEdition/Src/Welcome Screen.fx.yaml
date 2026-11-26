@@ -15,7 +15,7 @@
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =25
         Text: ="نظام متابعة صيانة"
@@ -26,7 +26,10 @@
 
     Button1 As button:
         AccessibleLabel: =Self.Text
-        Color: =RGBA(15, 118, 110, 1)
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =70
         HoverColor: =Self.Color
@@ -62,7 +65,7 @@
         Align: =Align.Center
         Color: =RGBA(227, 154, 18, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =25
         Text: ="اهلا بك"
@@ -75,7 +78,7 @@
         Align: =Align.Center
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =40
         Text: =User().FullName

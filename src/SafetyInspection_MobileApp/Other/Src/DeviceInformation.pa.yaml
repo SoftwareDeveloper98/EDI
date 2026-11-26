@@ -247,7 +247,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(95, 107, 118, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =67
             Size: =25
             Text: |-
@@ -267,7 +267,7 @@ Screens:
             BorderColor: =RGBA(15, 118, 110, 1)
             Color: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =50
             Size: =25
             Text: =varitemdashboard
@@ -364,10 +364,11 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(183, 224, 218, 1)
                         MaxLength: =Parent.MaxLength
-                        PaddingLeft: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -456,10 +457,11 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(183, 224, 218, 1)
                         MaxLength: =Parent.MaxLength
-                        PaddingLeft: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -550,11 +552,12 @@ Screens:
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =84
-                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(183, 224, 218, 1)
                         MaxLength: =Parent.MaxLength
                         Mode: =TextMode.MultiLine
-                        PaddingLeft: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -643,10 +646,11 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(183, 224, 218, 1)
                         MaxLength: =Parent.MaxLength
-                        PaddingLeft: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -737,9 +741,10 @@ Screens:
                         Font: =Font.'Open Sans'
                         Format: =TextFormat.Number
                         Height: =58
-                        HoverBorderColor: =RGBA(15, 118, 110, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(183, 224, 218, 1)
-                        PaddingLeft: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -823,7 +828,8 @@ Screens:
                         FalseText: ="لا يوجد"
                         Font: =Font.'Open Sans'
                         Tooltip: =Parent.DisplayName
-                        TrueFill: =RGBA(13, 132, 120, 1)
+                        TrueFill: =RGBA(15, 118, 110, 1)
+                        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
                         TrueText: ="يوجد"
                         X: =Parent.Width  - Self.Width - 30
                         Y: =12
@@ -902,7 +908,8 @@ Screens:
                         FalseText: ="لا يوجد"
                         Font: =Font.'Open Sans'
                         Tooltip: =Parent.DisplayName
-                        TrueFill: =RGBA(13, 132, 120, 1)
+                        TrueFill: =RGBA(15, 118, 110, 1)
+                        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
                         TrueText: ="يوجد"
                         X: =Parent.Width  - Self.Width - 30
                         Y: =12
@@ -975,9 +982,9 @@ Screens:
                       Properties:
                         AccessibleLabel: ="1"
                         BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
-                        ChevronBackground: =RGBA(13, 132, 120, 1)
+                        ChevronBackground: =RGBA(15, 118, 110, 1)
                         ChevronFill: =RGBA(255, 255, 255, 1)
-                        ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+                        ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
                         ChevronHoverFill: =RGBA(255, 255, 255, 1)
                         DefaultSelectedItems: =Parent.Default
                         DisplayFields: =["Value"]
@@ -986,18 +993,18 @@ Screens:
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =75
-                        HoverFill: =RGBA(183, 224, 218, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
                         Items: =Choices([@DeviceslistProduction].'Device_Type:Device_Name')
                         PaddingBottom: =5
                         PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
                         PaddingRight: =5
                         PaddingTop: =5
-                        PressedColor: =RGBA(255, 255, 255, 1)
-                        PressedFill: =RGBA(15, 118, 110, 1)
+                        PressedColor: =RGBA(31, 41, 51, 1)
+                        PressedFill: =RGBA(183, 224, 218, 1)
                         SearchFields: =["Value"]
                         SelectMultiple: =false
                         SelectionColor: =RGBA(255, 255, 255, 1)
-                        SelectionFill: =RGBA(13, 132, 120, 1)
+                        SelectionFill: =RGBA(15, 118, 110, 1)
                         Size: =18
                         Width: =310
                         X: =DataCardKey4.X + DataCardKey4.Width
@@ -1072,9 +1079,9 @@ Screens:
                       Properties:
                         AccessibleLabel: ="1"
                         BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, RGBA(198, 40, 40, 1))
-                        ChevronBackground: =RGBA(13, 132, 120, 1)
+                        ChevronBackground: =RGBA(15, 118, 110, 1)
                         ChevronFill: =RGBA(255, 255, 255, 1)
-                        ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+                        ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
                         ChevronHoverFill: =RGBA(255, 255, 255, 1)
                         DefaultSelectedItems: =Parent.Default
                         DisplayFields: =["Value"]
@@ -1082,18 +1089,18 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverFill: =RGBA(183, 224, 218, 1)
+                        HoverFill: =RGBA(221, 243, 240, 1)
                         Items: =Choices([@DeviceslistProduction].Device_Type)
                         PaddingBottom: =5
                         PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
                         PaddingRight: =5
                         PaddingTop: =5
-                        PressedColor: =RGBA(255, 255, 255, 1)
-                        PressedFill: =RGBA(15, 118, 110, 1)
+                        PressedColor: =RGBA(31, 41, 51, 1)
+                        PressedFill: =RGBA(183, 224, 218, 1)
                         SearchFields: =["Value"]
                         SelectMultiple: =false
                         SelectionColor: =RGBA(255, 255, 255, 1)
-                        SelectionFill: =RGBA(13, 132, 120, 1)
+                        SelectionFill: =RGBA(15, 118, 110, 1)
                         Tooltip: =Parent.DisplayName
                         Width: =(Parent.Width - 60) * 0.6
                         X: =DataCardKey5.X + DataCardKey5.Width
@@ -1206,8 +1213,10 @@ Screens:
           Properties:
             AccessibleLabel: =Self.Text
             BorderColor: =RGBA(95, 107, 118, 1)
-            Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(154, 165, 177, 1)
+            Color: =RGBA(31, 41, 51, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(227, 154, 18, 1)
             Font: =Font.'Open Sans'
             Height: =64

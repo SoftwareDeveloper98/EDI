@@ -577,7 +577,7 @@
             Size: =21
             TextPosition: =TextPosition.Left
             TrueFill: =RGBA(15, 118, 110, 1)
-            TrueHoverFill: =RGBA(15, 118, 110, 1)
+            TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
             Width: =80
             X: =42
             Y: =8
@@ -585,7 +585,7 @@
 
         Subtitle3_3 As label:
             Align: =Align.Right
-            FontWeight: =FontWeight.Bold
+            FontWeight: =FontWeight.Semibold
             Height: =34
             OnSelect: =Select(Parent)
             PaddingBottom: =0
@@ -618,7 +618,7 @@
             FocusedBorderThickness: =3
             Height: =77
             HintText: ="تعليق "
-            HoverBorderColor: =RGBA(62, 76, 89, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(255, 255, 255, 1)
             Mode: =TextMode.MultiLine
             PaddingBottom: =15
@@ -651,6 +651,9 @@
     Button2_1 As button:
         AccessibleLabel: =Self.Text
         BorderColor: =RGBA(62, 76, 89, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(15, 118, 110, 1)
         FontWeight: =FontWeight.Bold
         Height: =64

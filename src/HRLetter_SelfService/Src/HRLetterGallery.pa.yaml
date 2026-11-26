@@ -336,9 +336,9 @@ Screens:
           Properties:
             BorderColor: =RGBA(46, 125, 50, 1)
             BorderThickness: =1
-            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronBackground: =RGBA(15, 118, 110, 1)
             ChevronFill: =RGBA(255, 255, 255, 1)
-            ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             Default: |-
               =//{Value: "New Request"}
@@ -356,12 +356,12 @@ Screens:
               =//Distinct('HR Letter List', RequestStatus)
               ["New Request","Accepted by Legal affairs"," Rejected by Legal affairs","Accepted by Remuneration","Rejected by Remuneration"]
             NoSelectionText: =
-            PressedColor: =RGBA(255, 255, 255, 1)
-            PressedFill: =RGBA(11, 79, 74, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(183, 224, 218, 1)
             SearchFields: =["Value"]
             SelectMultiple: =false
             SelectionColor: =RGBA(255, 255, 255, 1)
-            SelectionFill: =RGBA(13, 132, 120, 1)
+            SelectionFill: =RGBA(15, 118, 110, 1)
             Width: =264
             X: =1002
             Y: =77
@@ -401,7 +401,7 @@ Screens:
             Font: =Font.'Open Sans'
             Height: =36
             HintText: ="Search here"
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
             PaddingLeft: =50
             RadiusBottomLeft: =8
@@ -466,9 +466,9 @@ Screens:
           Properties:
             BorderColor: =RGBA(46, 125, 50, 1)
             BorderThickness: =1
-            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronBackground: =RGBA(15, 118, 110, 1)
             ChevronFill: =RGBA(255, 255, 255, 1)
-            ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             DisplayFields: =["Value"]
             FocusedBorderColor: =RGBA(15, 118, 110, 1)
@@ -479,12 +479,12 @@ Screens:
             InputTextPlaceholder: ="Select Location"
             Items: |+
               = ["Bank","Embassy","Gov. Entity","Other Location"]
-            PressedColor: =RGBA(255, 255, 255, 1)
-            PressedFill: =RGBA(11, 79, 74, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(183, 224, 218, 1)
             SearchFields: =["Value"]
             SelectMultiple: =false
             SelectionColor: =RGBA(255, 255, 255, 1)
-            SelectionFill: =RGBA(13, 132, 120, 1)
+            SelectionFill: =RGBA(15, 118, 110, 1)
             Width: =264
             X: =631
             Y: =77
@@ -507,9 +507,9 @@ Screens:
           Properties:
             BorderColor: =RGBA(46, 125, 50, 1)
             BorderThickness: =1
-            ChevronBackground: =RGBA(46, 125, 50, 1)
+            ChevronBackground: =RGBA(15, 118, 110, 1)
             ChevronFill: =RGBA(255, 255, 255, 1)
-            ChevronHoverBackground: =ColorFade(RGBA(13, 132, 120, 1), -20%)
+            ChevronHoverBackground: =ColorFade(Self.ChevronBackground, -15%)
             ChevronHoverFill: =RGBA(255, 255, 255, 1)
             DisplayFields: =["Value"]
             FocusedBorderColor: =RGBA(15, 118, 110, 1)
@@ -519,12 +519,12 @@ Screens:
             HoverFill: =RGBA(221, 243, 240, 1)
             InputTextPlaceholder: ="Select Department"
             Items: =Distinct('HR Letter List',Department)
-            PressedColor: =RGBA(255, 255, 255, 1)
-            PressedFill: =RGBA(11, 79, 74, 1)
+            PressedColor: =RGBA(31, 41, 51, 1)
+            PressedFill: =RGBA(183, 224, 218, 1)
             SearchFields: =["Value"]
             SelectMultiple: =false
             SelectionColor: =RGBA(255, 255, 255, 1)
-            SelectionFill: =RGBA(13, 132, 120, 1)
+            SelectionFill: =RGBA(15, 118, 110, 1)
             Width: =264
             X: =241
             Y: =77
@@ -562,7 +562,9 @@ Screens:
             AccessibleLabel: =Self.Text
             BorderColor: =ColorFade(Self.Fill, -15%)
             Color: =RGBA(255, 255, 255, 1)
-            DisabledBorderColor: =RGBA(203, 210, 217, 1)
+            DisabledBorderColor: =RGBA(228, 231, 235, 1)
+            DisabledColor: =RGBA(154, 165, 177, 1)
+            DisabledFill: =RGBA(228, 231, 235, 1)
             Fill: =RGBA(46, 125, 50, 1)
             Font: =Font.'Open Sans'
             Height: =35

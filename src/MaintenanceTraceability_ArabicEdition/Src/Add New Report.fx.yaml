@@ -18,7 +18,7 @@
     Label1_17 As label:
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =39
         Size: =20
         Text: =User().FullName
@@ -42,7 +42,7 @@
         Align: =Align.Center
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =25
         Text: ="فحص طفاية حريق"
@@ -55,7 +55,7 @@
         Align: =Align.Right
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =65
         Size: =22
         Text: ="طفاية حريق"
@@ -68,7 +68,7 @@
         Align: =Align.Right
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =64
         Size: =22
         Text: =DevID
@@ -81,7 +81,7 @@
         Align: =Align.Right
         Color: =RGBA(31, 41, 51, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="لا يوجد أي عوائق تمنع الوصول للطفاية"
@@ -95,6 +95,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -109,6 +111,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -136,7 +141,7 @@
         Align: =Align.Right
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="الطفاية مؤمنة (قاعدة ثابتة / حامل سليم)"
@@ -150,6 +155,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -164,6 +171,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -184,7 +194,7 @@
         Align: =Align.Right
         Color: =RGBA(31, 41, 51, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="بدن الطفاية سليم، لا يوجد صدأ علي الأجزاء المعدنية،لا توجد اّثار صدمات او كسر "
@@ -198,6 +208,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -212,6 +224,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -232,7 +247,7 @@
         Align: =Align.Right
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="لا يوجد شروخ او تسريب علي الخرطوم او المخرج"
@@ -246,6 +261,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -260,6 +277,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -279,7 +299,7 @@
     Label1_25 As label:
         Align: =Align.Right
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="المقبض سليم (لا يوجد كسر او شروخ او تسريب)"
@@ -293,6 +313,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -307,6 +329,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -327,7 +352,7 @@
         Align: =Align.Right
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="فتيل الأمان في مكانه و مؤمن بكبسولة"
@@ -341,6 +366,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -355,6 +382,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -375,7 +405,7 @@
         Align: =Align.Right
         Color: =RGBA(31, 41, 51, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="تأكد من ضغط الطفاية (مؤشر العداد عل العلامة الخضراء)"
@@ -389,6 +419,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -403,6 +435,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -423,7 +458,7 @@
         Align: =Align.Right
         Color: =RGBA(15, 118, 110, 1)
         Font: =Font.'Segoe UI'
-        FontWeight: =FontWeight.Bold
+        FontWeight: =FontWeight.Semibold
         Height: =70
         Size: =18
         Text: ="ملصق التعريف ثابت و مقروء لجهاز الكشف و لا يحتاج لاستبدال"
@@ -437,6 +472,8 @@
         Height: =49
         Size: =21
         TextPosition: =TextPosition.Left
+        TrueFill: =RGBA(15, 118, 110, 1)
+        TrueHoverFill: =ColorFade(Self.TrueFill, 15%)
         TrueText: ="Y"
         Width: =154
         X: =26
@@ -451,6 +488,9 @@
         FocusedBorderThickness: =3
         Height: =70
         HintText: ="تعليق"
+        HoverBorderColor: =RGBA(13, 132, 120, 1)
+        PaddingLeft: =12
+        PaddingRight: =12
         RadiusBottomLeft: =8
         RadiusBottomRight: =8
         RadiusTopLeft: =8
@@ -462,7 +502,10 @@
 
     Button1_7 As button:
         AccessibleLabel: =Self.Text
-        Color: =RGBA(15, 118, 110, 1)
+        Color: =RGBA(31, 41, 51, 1)
+        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+        DisabledColor: =RGBA(154, 165, 177, 1)
+        DisabledFill: =RGBA(228, 231, 235, 1)
         Fill: =RGBA(227, 154, 18, 1)
         Height: =70
         HoverColor: =Self.Color

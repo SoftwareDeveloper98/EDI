@@ -67,7 +67,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -155,7 +155,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -243,7 +243,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -331,7 +331,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -419,7 +419,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -508,7 +508,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -597,7 +597,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -685,7 +685,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -773,7 +773,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -861,7 +861,7 @@ Screens:
                         FocusedBorderColor: =RGBA(15, 118, 110, 1)
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         PaddingLeft: =5
@@ -1039,7 +1039,7 @@ Screens:
                         FocusedBorderThickness: =3
                         Font: =Font.'Open Sans'
                         Height: =80
-                        HoverBorderColor: =RGBA(11, 79, 74, 1)
+                        HoverBorderColor: =RGBA(13, 132, 120, 1)
                         HoverFill: =RGBA(221, 243, 240, 1)
                         MaxLength: =Parent.MaxLength
                         Mode: =TextMode.MultiLine
@@ -1103,7 +1103,9 @@ Screens:
                         AccessibleLabel: =Self.Text
                         BorderColor: =ColorFade(Self.Fill, -15%)
                         Color: =RGBA(255, 255, 255, 1)
-                        DisabledBorderColor: =RGBA(203, 210, 217, 1)
+                        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+                        DisabledColor: =RGBA(154, 165, 177, 1)
+                        DisabledFill: =RGBA(228, 231, 235, 1)
                         Fill: =RGBA(46, 125, 50, 1)
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
@@ -1149,7 +1151,9 @@ Screens:
                         AccessibleLabel: =Self.Text
                         BorderColor: =ColorFade(Self.Fill, -15%)
                         Color: =RGBA(255, 255, 255, 1)
-                        DisabledBorderColor: =RGBA(203, 210, 217, 1)
+                        DisabledBorderColor: =RGBA(228, 231, 235, 1)
+                        DisabledColor: =RGBA(154, 165, 177, 1)
+                        DisabledFill: =RGBA(228, 231, 235, 1)
                         Fill: =RGBA(198, 40, 40, 1)
                         Font: =Font.'Open Sans'
                         HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
@@ -1386,8 +1390,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1406,8 +1412,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1426,8 +1434,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1446,8 +1456,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1466,8 +1478,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1486,8 +1500,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1500,15 +1516,18 @@ Screens:
           Group: EmployeeDetailsGroup1_1
           Properties:
             BorderColor: =RGBA(11, 79, 74, 1)
+            CalendarHeaderFill: =RGBA(11, 79, 74, 1)
             DefaultDate: =legalGallery1_1.Selected.HiringDate
             DisplayMode: =DisplayMode.View
             FocusedBorderColor: =RGBA(15, 118, 110, 1)
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            IconBackground: =RGBA(46, 125, 50, 1)
+            HoverDateFill: =RGBA(183, 224, 218, 1)
+            IconBackground: =RGBA(15, 118, 110, 1)
             IconFill: =RGBA(255, 255, 255, 1)
             InputTextPlaceholder: =//If(IsBlank(Self.SelectedDate), Text(Date(2001,12,31), Self.Format, Self.Language))
+            SelectedDateFill: =RGBA(15, 118, 110, 1)
             Visible: =If(viewEmpDetails2 = true,true,false)
             Width: =320
             X: =858
@@ -1524,8 +1543,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
@@ -1538,6 +1559,7 @@ Screens:
           Properties:
             Align: =Align.Center
             BorderColor: =RGBA(11, 79, 74, 1)
+            Color: =RGBA(255, 255, 255, 1)
             Fill: =RGBA(13, 132, 120, 1)
             Font: =Font.'Open Sans'
             FontWeight: =FontWeight.Semibold
@@ -1583,8 +1605,10 @@ Screens:
             FocusedBorderThickness: =3
             Font: =Font.'Open Sans'
             Height: =33
-            HoverBorderColor: =RGBA(11, 79, 74, 1)
+            HoverBorderColor: =RGBA(13, 132, 120, 1)
             HoverFill: =RGBA(221, 243, 240, 1)
+            PaddingLeft: =12
+            PaddingRight: =12
             RadiusBottomLeft: =8
             RadiusBottomRight: =8
             RadiusTopLeft: =8
