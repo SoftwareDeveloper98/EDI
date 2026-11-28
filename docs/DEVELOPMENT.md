@@ -27,9 +27,9 @@ pac canvas pack --sources "src/MaintenanceTraceability_MobileApp" --msapp "Maint
 To refresh a packaged solution after editing an app:
 
 ```bash
-pac solution unpack --zipfile solutions/HRLetterSelfService_1_2_0_0.zip --folder build/hr --packagetype Unmanaged
+pac solution unpack --zipfile solutions/HRLetterSelfService_1_4_0_0.zip --folder build/hr --packagetype Unmanaged
 # replace build/hr/CanvasApps/*_DocumentUri.msapp with the msapp packed above
-pac solution pack --zipfile solutions/HRLetterSelfService_1_3_0_0.zip --folder build/hr --packagetype Unmanaged
+pac solution pack --zipfile solutions/HRLetterSelfService_1_5_0_0.zip --folder build/hr --packagetype Unmanaged
 ```
 
 Bump `<Version>` in `solution.xml` (and the file name) for every release, and record the change in
@@ -42,6 +42,8 @@ python -m unittest discover -s tests -t .      # unit tests and source conforman
 python scripts/retheme.py --src src --check    # colours and fonts match design/tokens.json
 python scripts/modernize.py --src src --check  # shape, state and accessibility standards
 python scripts/validate_repo.py                # packages, versions, placeholders, file sizes
+python scripts/validate_solutions.py           # every package is standalone and shares nothing
+python scripts/generate_deployment_settings.py --check   # settings templates are current
 python scripts/audit.py                        # code-quality report (informational)
 ruff check scripts tests                       # lint
 ```
@@ -58,10 +60,23 @@ listed in [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md#shape-and-interaction). When you
 
 1. Update `solution.xml` versions and package names, then `CHANGELOG.md`.
 2. Run the validation commands above.
-3. Tag the commit: `git tag v1.2.0.0 && git push origin v1.2.0.0`.
+3. Tag the commit: `git tag v1.4.0.0 && git push origin v1.4.0.0`.
+
+Run `python scripts/generate_deployment_settings.py` after any change to a package's connection references.
 
 The **Release** workflow re-runs the checks, verifies that the tag matches the package names, and publishes the
 packages plus `SHA256SUMS.txt` as a GitHub release.
+
+## Standalone packages
+
+Each solution must stay independent of the others:
+
+* **Connection references** are named `cr30a_<app>_<connector>` (for example `cr30a_hrletter_sharepointonline`) and are
+  never shared between solutions.
+* **Cloud flows** get their own workflow id in every solution, even when the flow logic is identical.
+* **Only standard connectors** (SharePoint, Office 365 Users, Office 365 Groups).
+
+`scripts/validate_solutions.py` enforces these rules and fails CI if a package breaks them.
 
 ## Line endings
 
@@ -70,7 +85,7 @@ Run `git add --renormalize .` once after changing it.
 
 ## Release checklist
 
-The 1.2.0 packages were rebuilt directly from the updated sources without a Studio round trip: the three
+The 1.4.0 packages were rebuilt directly from the updated sources without a Studio round trip: the three
 modern-format apps through their YAML and the five legacy-format apps through their control JSON. Before promoting
 any release to production:
 

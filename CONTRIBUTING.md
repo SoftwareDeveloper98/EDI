@@ -14,6 +14,8 @@ Thanks for helping improve these solutions. This guide keeps contributions easy 
    python scripts/retheme.py --src src --check    # colours and fonts
    python scripts/modernize.py --src src --check  # interaction and accessibility standards
    python scripts/validate_repo.py                # packages, versions, placeholders
+   python scripts/validate_solutions.py           # every package is standalone
+   python scripts/generate_deployment_settings.py --check
    ruff check scripts tests                       # lint (pip install ruff)
    ```
 
@@ -28,6 +30,8 @@ Thanks for helping improve these solutions. This guide keeps contributions easy 
 * **Follow the interaction standards.** Run `python scripts/modernize.py --src src` after adding controls; it applies
   the radius, focus, hover/pressed and accessibility rules for you.
 * **Keep connectors standard.** Changes must not introduce premium connectors or on-premises gateways.
+* **Keep packages standalone.** Give every solution its own connection references and flow ids; never share them
+  between solutions (`scripts/validate_solutions.py` checks this).
 * **No real data.** Use placeholders: `https://[YourTenant].sharepoint.com/...`, `@contoso.com` e-mails, zeroed GUIDs.
   Never commit tenant IDs, secrets, personal data, or brand assets you do not own.
 * **Small, focused pull requests.** One screen, one app or one concern at a time.

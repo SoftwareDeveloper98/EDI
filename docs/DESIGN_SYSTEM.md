@@ -88,10 +88,19 @@ Version 1.2 adds a shared set of shape, state and accessibility rules. They are 
 | **Decorative banners** | Disabled, text-less buttons used as banner strips are left untouched |
 | **Icons and arrows** | Clickable icons get an `AccessibleLabel` and a matching `Tooltip` (Back, Next, Refresh, Search...) |
 | **Buttons with text** | `AccessibleLabel = Self.Text`, so screen readers announce the visible label |
+| **Text contrast** | Any text-on-fill pair below 4.5:1 is switched to white or ink, whichever reads better |
+| **Disabled buttons** | Soft grey fill (`borderLight`) with `disabled` text, instead of a heavy dark grey |
+| **Input comfort** | 12 px left/right padding on inputs at least 120 px wide; teal hover border |
+| **Headings** | Bold labels are semibold |
+| **Pickers, toggles, radios** | Chevrons, selection, hover, selected dates, the "on" state and the radio dot use the brand colours instead of Studio's defaults |
 | **Errors** | Every app has an `App.OnError` handler that traces the technical message and shows a friendly notification |
 
 Corner radius scale: **8 px** for inputs and small buttons, **pill** (radius greater than half the height) for primary
 call-to-action buttons.
+
+> **Known limitation.** Classic drop-downs, combo boxes and date pickers have no corner-radius property, so they keep
+> square corners next to the rounded text inputs. Their colours, borders and focus rings match. Replacing them with the
+> modern controls in Studio removes the difference (see [`CODE_REVIEW.md`](CODE_REVIEW.md#9-replace-classic-pickers-with-modern-controls)).
 
 ### Imagery
 

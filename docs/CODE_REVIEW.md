@@ -1,7 +1,7 @@
 # Code review
 
 A static review of the Power Fx in `src/`, generated with [`scripts/audit.py`](../scripts/audit.py). The numbers
-below describe release 1.2.0.0; run the script to refresh them.
+below describe release 1.4.0.0; run the script to refresh them.
 
 ```bash
 python scripts/audit.py
@@ -9,20 +9,20 @@ python scripts/audit.py
 
 | App | Files | Lines | Default-named controls | Hard-coded colours | `Set()` globals | Collections | `Concurrent` | `IfError` | `OnError` | Notify after `SubmitForm` | Delegation candidates | Formulas > 40 lines | Accessible labels |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `EmployeeLoanRequest` | 12 | 14830 | 163 | 2188 | 19 | 21 | 3 | 0 | 1 | 1 | 8 | 1 | 34 |
-| `HRLetter_SelfService` | 8 | 12974 | 126 | 1726 | 34 | 16 | 2 | 0 | 1 | 3 | 2 | 3 | 27 |
-| `MaintenanceTraceability_ArabicEdition` | 7 | 2873 | 92 | 163 | 15 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 15 |
-| `MaintenanceTraceability_MobileApp` | 8 | 2355 | 127 | 230 | 10 | 9 | 0 | 0 | 1 | 0 | 0 | 0 | 12 |
-| `MaintenanceTraceability_WebPortal` | 7 | 4347 | 208 | 439 | 17 | 11 | 0 | 0 | 1 | 0 | 10 | 2 | 14 |
-| `SafetyBarriers_AdminPortal` | 8 | 5224 | 140 | 289 | 83 | 140 | 7 | 0 | 1 | 0 | 37 | 11 | 25 |
-| `SafetyBarriers_InspectionApp` | 7 | 2270 | 79 | 359 | 33 | 64 | 1 | 0 | 1 | 0 | 12 | 0 | 22 |
-| `SafetyInspection_MobileApp` | 9 | 5354 | 164 | 311 | 66 | 83 | 1 | 0 | 1 | 0 | 6 | 10 | 40 |
-| **Total** | **66** | **50227** | **1099** | **5705** | **277** | **344** | **14** | **0** | **8** | **4** | **77** | **27** | **189** |
+| `EmployeeLoanRequest` | 12 | 14920 | 163 | 2239 | 19 | 21 | 3 | 0 | 1 | 1 | 8 | 1 | 34 |
+| `HRLetter_SelfService` | 8 | 13100 | 126 | 1779 | 34 | 16 | 2 | 0 | 1 | 3 | 2 | 3 | 27 |
+| `MaintenanceTraceability_ArabicEdition` | 7 | 2964 | 92 | 229 | 15 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 15 |
+| `MaintenanceTraceability_MobileApp` | 8 | 2407 | 127 | 270 | 10 | 9 | 0 | 0 | 1 | 0 | 0 | 0 | 12 |
+| `MaintenanceTraceability_WebPortal` | 7 | 4431 | 208 | 496 | 17 | 11 | 0 | 0 | 1 | 0 | 10 | 2 | 14 |
+| `SafetyBarriers_AdminPortal` | 8 | 5253 | 140 | 313 | 83 | 140 | 7 | 0 | 1 | 0 | 37 | 11 | 25 |
+| `SafetyBarriers_InspectionApp` | 7 | 2286 | 79 | 370 | 33 | 64 | 1 | 0 | 1 | 0 | 12 | 0 | 22 |
+| `SafetyInspection_MobileApp` | 9 | 5410 | 164 | 352 | 66 | 83 | 1 | 0 | 1 | 0 | 6 | 10 | 40 |
+| **Total** | **66** | **50771** | **1099** | **6048** | **277** | **344** | **14** | **0** | **8** | **4** | **77** | **27** | **189** |
 
 > The checks are heuristics. "Delegation candidates" are formulas that *may* run into SharePoint delegation limits;
 > confirm each one in Studio, where the delegation warnings (blue underline) are authoritative.
 
-## Improved in 1.2
+## Improved in 1.2 to 1.4
 
 These were safe to apply mechanically and are enforced by `scripts/modernize.py` and CI.
 
@@ -30,7 +30,10 @@ These were safe to apply mechanically and are enforced by `scripts/modernize.py`
 |---|---|
 | **Error handling** | `App.OnError` in all eight apps traces the technical message and shows a friendly notification, so unhandled errors no longer surface as raw formula errors. |
 | **Accessibility** | 189 controls now carry an `AccessibleLabel`: buttons expose their text, clickable icons and arrows have labels and tooltips. Every input, drop-down, combo box and date picker has a 3 px focus ring. |
-| **Interaction** | One hover/pressed rule for all buttons, derived from each button's own fill. |
+| **Interaction** | One hover/pressed rule for all buttons, derived from each button's own fill, and a soft disabled state. |
+| **Readability** | 58 text-on-fill pairs that fell below 4.5:1 contrast after the first palette pass were repaired (for example ink text on a graphite fill, 1.7:1). |
+| **Palette completeness** | Drop-downs, combo boxes, date pickers, toggles and radios no longer fall back to Studio's blue/orange defaults; buttons without an explicit fill get the brand colour. |
+| **Standalone packaging** | Each solution owns its connection references and flows (the loan app no longer shares a flow with the HR app), and CI proves it. |
 | **Maintainability** | Heavy 5-10 px button borders reduced, corner radii normalised, and design standards covered by unit tests and a CI gate. |
 
 ## Backlog
@@ -132,3 +135,9 @@ would make future visual changes one edit instead of dozens.
 
 27 properties exceed 40 lines, mostly `OnSelect` handlers in `SafetyBarriers_AdminPortal` and
 `SafetyInspection_MobileApp`. Move reusable logic into named formulas or custom behaviour components.
+
+### 9. Replace classic pickers with modern controls
+
+Classic drop-downs, combo boxes and date pickers cannot have rounded corners, so they sit next to rounded text inputs
+with square corners (16 screens mix both). The modern Fluent controls support a radius and give a larger touch target.
+Replace them screen by screen in Studio and keep the data-card bindings.

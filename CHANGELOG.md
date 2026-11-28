@@ -3,6 +3,59 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and solution versions follow `major.minor.build.revision`.
 
+## [1.4.0.0] - 2026-11-28
+
+### Added
+- **Standalone packages.** Every solution carries its own canvas app, cloud flows and connection references and shares
+  nothing with another solution, so each can be imported, upgraded and removed on its own, in any order.
+- `scripts/validate_solutions.py` (run in CI, the release workflow and pre-commit) proves it: manifest consistency,
+  everything referenced is inside the package, standard connectors only, and no component shared between packages.
+- `solutions/settings/*.deploymentsettings.json`: one connection-reference template per solution for unattended
+  `pac solution import --settings-file`, kept current by `scripts/generate_deployment_settings.py --check`.
+- `scripts/import-solution.ps1` and `scripts/import-solution.sh`: import a single package by name.
+- `solutions/README.md`: what each package contains, how to import it, and upgrade notes.
+- Every solution now has a description in its manifest.
+
+### Changed
+- **Connection references are per solution** (`cr30a_<app>_<connector>`, for example `cr30a_hrletter_sharepointonline`)
+  with display names such as "SharePoint (HR Letter)". Previously all eight solutions shared `cr30a_sharepointonline`,
+  `cr30a_office365users` and `cr30a_office365groups`.
+- **The loan solution has its own copy of `GetSharepointActiveEmployees`** (new flow id). It used to share a flow id
+  with the HR solution, so importing one could overwrite the other.
+- Flow references in each canvas app's metadata now point at the flows bundled in the same package.
+- Solution packages are versioned `1.4.0.0`.
+
+### Upgrade notes
+- Importing 1.4 over an environment that already has 1.3 creates the new per-solution connection references; map a
+  connection to each (the maker portal prompts for it, or fill in the settings template). The old shared
+  `cr30a_*` references stay in the environment and can be deleted once no solution uses them.
+- If you imported the 1.3 loan solution, its old copy of the shared flow remains; delete it after confirming the loan
+  app works with its new flow.
+
+### Known limitations
+- Standalone-ness is verified by static analysis of the packages. Nothing has been imported into a live environment
+  yet, so run the release checklist in `docs/DEVELOPMENT.md` first.
+
+## [1.3.0.0] - 2026-11-26
+
+### Added
+- `docs/assets/ui-preview.png` and `scripts/generate_ui_preview.py`: an illustrative board of the design language,
+  now the README hero image.
+- New rules in `scripts/modernize.py`, covered by unit tests: contrast repair, soft disabled buttons, comfortable
+  input padding, teal hover border, semibold headings, and brand-coloured drop-downs, combo boxes, date pickers,
+  toggles and radios.
+
+### Fixed
+- **58 unreadable text/background pairs** introduced by the first palette pass (for example ink text on graphite,
+  1.7:1) now use white or ink, whichever has the higher contrast.
+- Buttons that relied on Studio's default fill no longer fall back to Studio's blue; pickers, toggles and radios no
+  longer fall back to Studio's blue/orange defaults.
+- Input padding and other template defaults are treated consistently between the source YAML and the packages.
+
+### Known limitations
+- Classic drop-downs, combo boxes and date pickers cannot be rounded (no radius property), so they keep square
+  corners beside the rounded inputs. See `docs/CODE_REVIEW.md`, item 9.
+
 ## [1.2.0.0] - 2026-11-25
 
 ### Added
