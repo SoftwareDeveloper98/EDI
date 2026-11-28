@@ -48,3 +48,9 @@ jobs:
 
       - name: Packages, versions and placeholders
         run: python scripts/validate_repo.py
+
+      - name: Every package is standalone
+        run: python scripts/validate_solutions.py
+
+      - name: Deployment-settings templates are current
+        run: python scripts/generate_deployment_settings.py --check

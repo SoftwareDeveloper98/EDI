@@ -39,3 +39,15 @@ repos:
         language: system
         pass_filenames: false
         files: ^(src|solutions)/
+      - id: standalone-packages
+        name: every package is standalone
+        entry: python scripts/validate_solutions.py
+        language: system
+        pass_filenames: false
+        files: ^solutions/
+      - id: deployment-settings
+        name: deployment-settings templates are current
+        entry: python scripts/generate_deployment_settings.py --check
+        language: system
+        pass_filenames: false
+        files: ^solutions/

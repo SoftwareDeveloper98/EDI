@@ -30,6 +30,8 @@ jobs:
           python scripts/retheme.py --src src --check
           python scripts/modernize.py --src src --check
           python scripts/validate_repo.py
+          python scripts/validate_solutions.py
+          python scripts/generate_deployment_settings.py --check
 
       - name: Create GitHub release
         env:
