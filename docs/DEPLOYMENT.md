@@ -17,7 +17,7 @@ Use a **development** environment first and run the release checklist in [DEVELO
    * **SharePoint**
    * **Office 365 Users** (if applicable)
    * **Office 365 Groups** (if applicable)
-8. Click **Import**. Once imported, all Canvas Apps and attached Cloud Flows will be active and ready to configure.
+8. Click **Import**. Import success only confirms the solution was accepted; it does not prove that apps, flows, connections, or SharePoint permissions are configured or operational. Map and configure each connection, set required environment-specific values, enable flows only after reviewing their owners and triggers, then complete the per-app runtime checks in the release checklist before publishing.
 
 ## Method 2: Deployment via Power Platform CLI (`pac`)
 Deploy solutions programmatically using the Power Platform CLI:
